@@ -18,8 +18,8 @@ public:
     Game(SDL_Renderer *renderer);
     ~Game() = default;
 
-    void handle_event(SDL_Event* event);
-
+    void handle_event(SDL_Event *event);
+    void update(float delta_time);
     void draw_game();
 };
 

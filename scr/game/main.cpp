@@ -7,6 +7,7 @@
 static SDL_Window *window = nullptr;
 static SDL_Renderer *renderer = nullptr;
 std::unique_ptr<Game> game;
+Uint64 last_time = SDL_GetTicksNS();
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char* argv[]) {
     if (SDL_Init(SDL_INIT_VIDEO) == false) {
@@ -14,7 +15,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char* argv[]) {
         return SDL_APP_FAILURE;
     }
 
-    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 800, 450, 0, &window, &renderer) == false) {
+    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 2000, 1000, 0, &window, &renderer) == false) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
         return SDL_APP_FAILURE;
     }
@@ -24,15 +25,13 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char* argv[]) {
     return SDL_APP_CONTINUE;
 }
 
-SDL_AppResult SDL_AppEvent(void *appstate, const SDL_Event *event) {
+SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
     switch (event->type) {
         case SDL_EVENT_QUIT:
             return SDL_APP_SUCCESS;
         case SDL_EVENT_KEY_DOWN:
-            // здесь мы должны перебрасывать кнопки в Game()
-            if (event->key.key == SDLK_ESCAPE) {
-                return SDL_APP_SUCCESS;
-            }
+            game->handle_event(event);
+            break;
         default:
             break;
     }
@@ -40,7 +39,12 @@ SDL_AppResult SDL_AppEvent(void *appstate, const SDL_Event *event) {
 }
 
 SDL_AppResult SDL_AppIterate(void *appstate) {
+    Uint64 current_time = SDL_GetTicksNS();
+    float delta_time = (current_time - last_time) / 1000000000.0f;
+    last_time = current_time;
+    game->update(delta_time);
     game->draw_game();
+
     SDL_RenderPresent(renderer);
     return SDL_APP_CONTINUE;
 }

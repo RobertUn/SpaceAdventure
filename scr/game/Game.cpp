@@ -19,7 +19,14 @@ void Game::draw_game() {
     player->draw_player();
 }
 
-void Game::handle_event(SDL_Event* event) {
-    //игра сама должна проверять ивенты типа паузы или еще чего
+void Game::update(float delta_time) {
+    player->update(delta_time);
+}
+
+void Game::handle_event(SDL_Event *event) {
+    if (event->key.key == SDLK_ESCAPE) {
+        return;
+        // обработка паузы
+    }
     player->handle_event(event);
 }

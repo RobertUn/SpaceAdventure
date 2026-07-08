@@ -14,13 +14,18 @@ class Player {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture* player_texture = nullptr;
-    SDL_FRect player_pos = {100, 100, 48, 48};
+    SDL_FRect player_pos = {100, 100, 144, 144};
+
+    //attributies
+    float player_health = 100;
+    float player_speed = 400;
 
 public:
     Player(SDL_Renderer *renderer);
     ~Player();
 
-    void handle_event(SDL_Event* event);
+    void handle_event(SDL_Event *event);
+    void update(float delta_time);
     void draw_player();
 };
 

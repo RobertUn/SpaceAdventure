@@ -17,8 +17,25 @@ Player::~Player() {
     }
 }
 
-void Player::handle_event(SDL_Event* event) {
-    std::cout << "Player::handle_events" << std::endl;
+void Player::handle_event(SDL_Event *event) {
+    if (event->key.key == SDLK_R) {
+        std::cerr << "Player::handle_event" << std::endl;
+    }
+}
+
+void Player::update(float delta_time) {
+    const bool *keys = SDL_GetKeyboardState(nullptr);
+
+    float move_x = 0.0f;
+    float move_y = 0.0f;
+
+    if (keys[SDL_SCANCODE_W]) move_y -= 1.0f;
+    if (keys[SDL_SCANCODE_S]) move_y += 1.0f;
+    if (keys[SDL_SCANCODE_A]) move_x -= 1.0f;
+    if (keys[SDL_SCANCODE_D]) move_x += 1.0f;
+
+    player_pos.x += move_x * player_speed * delta_time;
+    player_pos.y += move_y * player_speed * delta_time;
 }
 
 void Player::draw_player() {
