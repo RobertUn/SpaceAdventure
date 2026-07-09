@@ -13,6 +13,10 @@ private:
     SDL_Renderer *renderer = nullptr;
     std::unique_ptr<Player> player;
 
+    float camera_x;
+    float camera_y;
+    float camera_smooth_speed = 5.0f;
+
     void draw_backgroung();
 
 public:

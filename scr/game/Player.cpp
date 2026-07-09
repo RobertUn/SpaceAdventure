@@ -3,6 +3,7 @@
 //
 
 #include "Player.h"
+#include <cmath>
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
     player_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/Main Ship - Bases/Main Ship - Base - Full health.png");
@@ -40,12 +41,40 @@ void Player::update(float delta_time) {
         move_y *= 0.7071067f;
     }
 
-    player_pos.x += move_x * player_speed * delta_time;
-    player_pos.y += move_y * player_speed * delta_time;
+    world_pos.x += move_x * player_speed * delta_time;
+    world_pos.y += move_y * player_speed * delta_time;
 }
 
-void Player::draw_player() {
+void Player::draw_player(float camera_x, float camera_y) {
     if (player_texture) {
-        SDL_RenderTexture(renderer, player_texture, nullptr, &player_pos);
+        // Сначала переводим позицию корабля из мира на экран
+        SDL_FRect screen_pos = world_pos;
+        screen_pos.x -= camera_x;
+        screen_pos.y -= camera_y;
+
+        // Находим геометрический центр корабля на экране
+        float center_player_x = screen_pos.x + (world_pos.w / 2.0f);
+        float center_player_y = screen_pos.y + (world_pos.h / 2.0f);
+
+        // Вычисляем вектор ОТ игрока К мыши (Мышь - Игрок)
+        float mouse_x, mouse_y;
+        SDL_GetMouseState(&mouse_x, &mouse_y);
+
+        float delta_x = mouse_x - center_player_x;
+        float delta_y = mouse_y - center_player_y;
+
+        // Считаем угол
+        float radians = std::atan2(delta_y, delta_x);
+        double degrees = radians * (180.0f / M_PI);
+
+        // Коррекция на 90 градусов, если носик спрайта изначально смотрит вверх
+        degrees += 90.0;
+
+        SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, degrees, nullptr, SDL_FLIP_NONE);
+        std::cerr << world_pos.x << world_pos.y << std::endl;
     }
+}
+
+SDL_FRect Player::get_position() {
+    return world_pos;
 }
