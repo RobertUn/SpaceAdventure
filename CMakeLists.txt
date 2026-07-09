@@ -8,11 +8,15 @@ find_package(SDL3 CONFIG REQUIRED)
 find_package(SDL3_image CONFIG REQUIRED)
 
 add_executable(Space_Adventure
-        scr/game/main.cpp
-        scr/game/Game.cpp
+        scr/main.cpp
+        scr/Application.cpp
+        scr/Application.h
         scr/game/Game.h
+        scr/game/Game.cpp
         scr/game/Player.cpp
         scr/game/Player.h
+        scr/game/Game.cpp
+        scr/game/Game.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

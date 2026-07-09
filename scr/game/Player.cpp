@@ -34,6 +34,12 @@ void Player::update(float delta_time) {
     if (keys[SDL_SCANCODE_A]) move_x -= 1.0f;
     if (keys[SDL_SCANCODE_D]) move_x += 1.0f;
 
+    // НОРМАЛИЗАЦИЯ
+    if (move_x != 0.0f and move_y != 0.0f) {
+        move_x *= 0.7071067f;
+        move_y *= 0.7071067f;
+    }
+
     player_pos.x += move_x * player_speed * delta_time;
     player_pos.y += move_y * player_speed * delta_time;
 }

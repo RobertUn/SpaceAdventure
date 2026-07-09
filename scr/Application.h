@@ -1,0 +1,34 @@
+//
+// Created by unrob on 08.07.2026.
+//
+
+#ifndef SPACE_ADVENTURE_APPLICATION_H
+#define SPACE_ADVENTURE_APPLICATION_H
+
+
+#include <memory>
+#include <SDL3/SDL.h>
+#include "game/Game.h"
+
+class Application {
+private:
+    SDL_Window *window = nullptr;
+    SDL_Renderer *renderer = nullptr;
+    Uint64 last_time = SDL_GetTicksNS();
+
+    std::unique_ptr<Game> game;
+
+    void draw_backgroung();
+
+public:
+    Application() = default;
+    ~Application() = default;
+
+    SDL_AppResult SDL_AppInit();
+    SDL_AppResult SDL_AppEvent(SDL_Event* event);
+    SDL_AppResult SDL_AppIterate();
+    void SDL_AppQuit(SDL_AppResult result);
+};
+
+
+#endif //SPACE_ADVENTURE_GAME_H

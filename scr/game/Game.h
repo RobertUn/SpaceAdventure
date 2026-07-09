@@ -1,5 +1,5 @@
 //
-// Created by unrob on 08.07.2026.
+// Created by unrob on 09.07.2026.
 //
 
 #ifndef SPACE_ADVENTURE_GAME_H
@@ -11,17 +11,18 @@
 class Game {
 private:
     SDL_Renderer *renderer = nullptr;
-    void draw_backgroung();
     std::unique_ptr<Player> player;
+
+    void draw_backgroung();
 
 public:
     Game(SDL_Renderer *renderer);
     ~Game() = default;
 
     void handle_event(SDL_Event *event);
+
     void update(float delta_time);
     void draw_game();
 };
-
 
 #endif //SPACE_ADVENTURE_GAME_H
