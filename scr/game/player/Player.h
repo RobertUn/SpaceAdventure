@@ -14,7 +14,7 @@ class Player {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture* player_texture = nullptr;
-    SDL_FRect world_pos = {100, 100, 144, 144};
+    SDL_FRect world_pos = {0, 0, 144, 144};
 
     //attributies
     float player_health = 100;

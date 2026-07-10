@@ -16,7 +16,11 @@ SDL_AppResult Application::SDL_AppInit() {
         return SDL_APP_FAILURE;
     }
 
-    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 2000, 1000, 0, &window, &renderer) == false) {
+    // if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 1920, 1080, 0, &window, &renderer) == false || SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN) == false) {
+    //     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
+    //     return SDL_APP_FAILURE;
+    // }
+    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 1920, 1080, 0, &window, &renderer) == false) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
         return SDL_APP_FAILURE;
     }
@@ -40,10 +44,7 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
 }
 
 SDL_AppResult Application::SDL_AppIterate() {
-    SDL_SetRenderDrawColor(renderer, 135, 206, 235, 255);
-    SDL_RenderClear(renderer);
-
-    Uint64 current_time = SDL_GetTicksNS();
+ Uint64 current_time = SDL_GetTicksNS();
     float delta_time = (current_time - last_time) / 1000000000.0f;
     last_time = current_time;
 

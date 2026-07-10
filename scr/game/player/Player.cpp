@@ -71,7 +71,6 @@ void Player::draw_player(float camera_x, float camera_y) {
         degrees += 90.0;
 
         SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, degrees, nullptr, SDL_FLIP_NONE);
-        std::cerr << world_pos.x << world_pos.y << std::endl;
     }
 }
 

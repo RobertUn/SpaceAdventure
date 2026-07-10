@@ -13,10 +13,12 @@ add_executable(Space_Adventure
         scr/Application.h
         scr/game/Game.h
         scr/game/Game.cpp
-        scr/game/Player.cpp
-        scr/game/Player.h
+        scr/game/player/Player.cpp
+        scr/game/player/Player.h
         scr/game/Game.cpp
         scr/game/Game.h
+        scr/game/background/Background.cpp
+        scr/game/background/Background.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

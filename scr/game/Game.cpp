@@ -7,32 +7,17 @@
 
 Game::Game(SDL_Renderer *renderer) : renderer(renderer) {
     player = std::make_unique<Player>(renderer);
-}
-
-void Game::draw_backgroung() {
-    std::cout << "Game Draw" << std::endl;
+    background = std::make_unique<Background>(renderer);
 }
 
 void Game::draw_game() {
-    SDL_SetRenderDrawColor(renderer, 135, 206, 235, 255);
-    SDL_RenderClear(renderer);
-
-
-    //test
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_FRect a_w = {100, 100, 144, 144};
-    SDL_FRect a_s = a_w;
-    a_s.x -= camera_x;
-    a_s.y -= camera_y;
-    SDL_RenderFillRect(renderer, &a_s);
-    //
-
-
+    background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
 }
 
 void Game::update(float delta_time) {
     player->update(delta_time);
+    background->update(delta_time, player->get_position());
 
     //camera
     SDL_FRect player_pos = player->get_position();

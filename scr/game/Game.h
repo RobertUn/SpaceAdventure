@@ -5,19 +5,19 @@
 #ifndef SPACE_ADVENTURE_GAME_H
 #define SPACE_ADVENTURE_GAME_H
 
-#include "player.h"
+#include "player/Player.h"
+#include "background/Background.h"
 #include <memory>
 
 class Game {
 private:
     SDL_Renderer *renderer = nullptr;
+    std::unique_ptr<Background> background;
     std::unique_ptr<Player> player;
 
     float camera_x;
     float camera_y;
     float camera_smooth_speed = 5.0f;
-
-    void draw_backgroung();
 
 public:
     Game(SDL_Renderer *renderer);
