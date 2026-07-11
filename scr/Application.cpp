@@ -24,6 +24,7 @@ SDL_AppResult Application::SDL_AppInit() {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
         return SDL_APP_FAILURE;
     }
+    SDL_SetRenderVSync(renderer, 1);
 
     game = std::make_unique<Game>(renderer);
 
@@ -44,7 +45,7 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
 }
 
 SDL_AppResult Application::SDL_AppIterate() {
- Uint64 current_time = SDL_GetTicksNS();
+    Uint64 current_time = SDL_GetTicksNS();
     float delta_time = (current_time - last_time) / 1000000000.0f;
     last_time = current_time;
 
@@ -52,6 +53,7 @@ SDL_AppResult Application::SDL_AppIterate() {
     game->draw_game();
 
     SDL_RenderPresent(renderer);
+    SDL_RenderClear(renderer);
     return SDL_APP_CONTINUE;
 }
 
