@@ -16,14 +16,13 @@ void Game::draw_game() {
 }
 
 void Game::update(float delta_time) {
-    player->update(delta_time);
-    background->update(delta_time, player->get_position());
-
-    //camera
     SDL_FRect player_pos = player->get_position();
 
-    float target_x = player_pos.x + (player_pos.w / 2.0f) - (2000.0f / 2.0f);
-    float target_y = player_pos.y + (player_pos.h / 2.0f) - (1000.0f / 2.0f);
+    player->update(delta_time);
+    background->update(camera_x, camera_y);
+
+    float target_x = player_pos.x + (player_pos.w / 2.0f) - (1920.0f / 2.0f);
+    float target_y = player_pos.y + (player_pos.h / 2.0f) - (1080.0f / 2.0f);
 
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
