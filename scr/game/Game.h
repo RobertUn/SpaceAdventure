@@ -7,17 +7,24 @@
 
 #include "player/Player.h"
 #include "background/Background.h"
+#include "player/shot/Shot.h"
 #include <memory>
+#include <vector>
 
 class Game {
 private:
     SDL_Renderer *renderer = nullptr;
     std::unique_ptr<Background> background;
     std::unique_ptr<Player> player;
+    std::vector<std::unique_ptr<Shot>> shots;
+
+    std::vector<GameEvent> event_queue;
 
     float camera_x;
     float camera_y;
     float camera_smooth_speed = 5.0f;
+
+    void spawn_bullet();
 
 public:
     Game(SDL_Renderer *renderer);
@@ -26,6 +33,7 @@ public:
     void handle_event(SDL_Event *event);
 
     void update(float delta_time);
+    void process_events();
     void draw_game();
 };
 

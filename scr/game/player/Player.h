@@ -6,6 +6,9 @@
 #define SPACE_ADVENTURE_PLAYER_H
 
 #include <iostream>
+#include <vector>
+
+#include "../GameEvent.h"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
@@ -14,21 +17,22 @@ class Player {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture* player_texture = nullptr;
-    SDL_FRect world_pos = {0, 0, 144, 144};
+    SDL_FRect player_position = {0, 0, 144, 144};
 
-    //attributies
     float player_health = 100;
     float player_speed = 1000;
+    double degrees;
 
 public:
     Player(SDL_Renderer *renderer);
     ~Player();
 
     void handle_event(SDL_Event *event);
-    void update(float delta_time);
+    void update(float delta_time, std::vector<GameEvent> &events);
     void draw_player(float camera_x, float camera_y);
 
     SDL_FRect get_position();
+    double get_degrees() const;
 };
 
 

@@ -24,7 +24,7 @@ void Player::handle_event(SDL_Event *event) {
     }
 }
 
-void Player::update(float delta_time) {
+void Player::update(float delta_time, std::vector<GameEvent> &events) {
     const bool *keys = SDL_GetKeyboardState(nullptr);
 
     float move_x = 0.0f;
@@ -41,20 +41,28 @@ void Player::update(float delta_time) {
         move_y *= 0.7071067f;
     }
 
-    world_pos.x += move_x * player_speed * delta_time;
-    world_pos.y += move_y * player_speed * delta_time;
+    player_position.x += move_x * player_speed * delta_time;
+    player_position.y += move_y * player_speed * delta_time;
+
+    if (SDL_GetMouseState(nullptr, nullptr) & SDL_BUTTON_MASK(SDL_BUTTON_LEFT)) {
+        GameEvent shot_event;
+        shot_event.type = GameEventType::SPAWN_PLAYER_BULLET;
+        shot_event.rect_data = player_position;
+
+        events.push_back(shot_event);
+    }
 }
 
 void Player::draw_player(float camera_x, float camera_y) {
     if (player_texture) {
         // Сначала переводим позицию корабля из мира на экран
-        SDL_FRect screen_pos = world_pos;
+        SDL_FRect screen_pos = player_position;
         screen_pos.x -= camera_x;
         screen_pos.y -= camera_y;
 
         // Находим геометрический центр корабля на экране
-        float center_player_x = screen_pos.x + (world_pos.w / 2.0f);
-        float center_player_y = screen_pos.y + (world_pos.h / 2.0f);
+        float center_player_x = screen_pos.x + (player_position.w / 2.0f);
+        float center_player_y = screen_pos.y + (player_position.h / 2.0f);
 
         // Вычисляем вектор ОТ игрока К мыши (Мышь - Игрок)
         float mouse_x, mouse_y;
@@ -65,7 +73,7 @@ void Player::draw_player(float camera_x, float camera_y) {
 
         // Считаем угол
         float radians = std::atan2(delta_y, delta_x);
-        double degrees = radians * (180.0f / M_PI);
+        degrees = radians * (180.0f / M_PI);
 
         // Коррекция на 90 градусов, если носик спрайта изначально смотрит вверх
         degrees += 90.0;
@@ -75,5 +83,9 @@ void Player::draw_player(float camera_x, float camera_y) {
 }
 
 SDL_FRect Player::get_position() {
-    return world_pos;
+    return player_position;
+}
+
+double Player::get_degrees() const {
+    return degrees;
 }
