@@ -19,9 +19,10 @@ add_executable(Space_Adventure
         scr/game/Game.h
         scr/game/background/Background.cpp
         scr/game/background/Background.h
-        scr/game/player/shot/Shot.cpp
-        scr/game/player/shot/Shot.h
+        scr/game/player/Shot.cpp
+        scr/game/player/Shot.h
         scr/game/GameEvent.h
+        scr/game/player/WeaponSystem.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

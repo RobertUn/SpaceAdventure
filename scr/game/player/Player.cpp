@@ -10,6 +10,22 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
     if (!player_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
+
+    weapon_system = WeaponSystem {
+        { 0.2f, [this, renderer]() {
+            return std::make_unique<BasicShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png");;
+        }},
+        { 0.8f, [this, renderer]() {
+            return std::make_unique<BigGunShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
+        }},
+        { 0.6f, [this, renderer]() {
+            return std::make_unique<RocketShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png");;
+        }},
+        { 0.4f, [this, renderer]() {
+            return std::make_unique<LaserShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png");;
+        }},
+    };
+    attack_interval = weapon_system.get_interval_by_name(current_weapon);
 }
 
 Player::~Player() {
@@ -44,12 +60,17 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
     player_position.x += move_x * player_speed * delta_time;
     player_position.y += move_y * player_speed * delta_time;
 
-    if (SDL_GetMouseState(nullptr, nullptr) & SDL_BUTTON_MASK(SDL_BUTTON_LEFT)) {
+
+    //attack
+    attack_timer += delta_time;
+
+    if (SDL_GetMouseState(nullptr, nullptr) && SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && attack_timer >= attack_interval) {
         GameEvent shot_event;
         shot_event.type = GameEventType::SPAWN_PLAYER_BULLET;
         shot_event.rect_data = player_position;
 
         events.push_back(shot_event);
+        attack_timer -= attack_interval;
     }
 }
 
@@ -73,12 +94,12 @@ void Player::draw_player(float camera_x, float camera_y) {
 
         // Считаем угол
         float radians = std::atan2(delta_y, delta_x);
-        degrees = radians * (180.0f / M_PI);
+        player_degrees = radians * (180.0f / M_PI);
 
         // Коррекция на 90 градусов, если носик спрайта изначально смотрит вверх
-        degrees += 90.0;
+        player_degrees += 90.0;
 
-        SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, degrees, nullptr, SDL_FLIP_NONE);
+        SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, player_degrees, nullptr, SDL_FLIP_NONE);
     }
 }
 
@@ -87,5 +108,5 @@ SDL_FRect Player::get_position() {
 }
 
 double Player::get_degrees() const {
-    return degrees;
+    return player_degrees;
 }

@@ -18,9 +18,6 @@ enum class GameEventType {
 // Сама команда/событие, несущая данные
 struct GameEvent {
     GameEventType type;
-
-    // Универсальные данные для разных событий.
-    // Нам понадобятся координаты, размеры и, например, угол или тип улучшения.
     SDL_FRect rect_data{0, 0, 0, 0};
     double double_data{0.0};
     int int_data{0};

@@ -23,15 +23,17 @@ void Game::draw_game() {
 }
 
 void Game::spawn_bullet() {
-    auto new_shot = std::make_unique<Shot>(renderer, player->get_position(), player->get_degrees());
-    shots.push_back(std::move(new_shot));
+    std::unique_ptr<Shot> new_shot = player->spawn_shot();
+    if (new_shot) {
+        shots.push_back(std::move(new_shot));
+    }
 }
 
 void Game::update(float delta_time) {
-    SDL_FRect player_pos = player->get_position();
-
     player->update(delta_time, event_queue);
     background->update(camera_x, camera_y);
+
+    SDL_FRect player_pos = player->get_position();
 
     for (auto& shot : shots) {
         shot->update(delta_time);

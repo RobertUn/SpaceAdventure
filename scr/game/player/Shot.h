@@ -1,0 +1,67 @@
+//
+// Created by unrob on 11.07.2026.
+//
+
+#ifndef SPACE_ADVENTURE_SHOT_H
+#define SPACE_ADVENTURE_SHOT_H
+#include <SDL3/SDL_render.h>
+#include <string>
+
+// Shot.h
+class Shot {
+protected:
+    SDL_Renderer* renderer = nullptr;
+    SDL_Texture* shot_texture = nullptr;
+    SDL_FRect shot_position;
+    float shot_texture_width;
+    float shot_texture_height;
+    double degrees;
+    int total_frame;
+    int current_frame = 0;
+    float frame_duration = 0.3f;
+    float timer = 0.0f;
+
+    float speed;
+    float damage = 25.0f;
+    double velocity_x = 0.0;
+    double velocity_y = 0.0;
+    float life_time = 3.0f;
+    bool is_shot_dead = false;
+
+    void init_shot(const SDL_FRect& player_position, const char* file_path);
+
+public:
+    Shot(SDL_Renderer *renderer, const SDL_FRect& player_position, double degrees,
+         const char* file_path, float width, float height, float total_frame, float speed);
+    virtual ~Shot();
+
+    void update(float delta_time);
+    void draw_shot(float camera_x, float camera_y);
+    bool is_dead() const { return is_shot_dead; }
+
+    SDL_FRect get_position() const { return shot_position; }
+};
+
+
+class BasicShot : public Shot {
+public:
+    BasicShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+};
+
+class BigGunShot : public Shot {
+public:
+    BigGunShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+};
+
+class RocketShot : public Shot {
+public:
+    RocketShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+};
+
+class LaserShot : public Shot {
+public:
+    LaserShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+};
+
+
+#endif //SPACE_ADVENTURE_SHOT_H

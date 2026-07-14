@@ -7,7 +7,7 @@
 
 #include "player/Player.h"
 #include "background/Background.h"
-#include "player/shot/Shot.h"
+
 #include <memory>
 #include <vector>
 
