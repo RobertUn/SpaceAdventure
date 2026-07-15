@@ -26,6 +26,9 @@ void Game::spawn_shot(const GameEvent& event) {
         player_shots.push_back(std::move(new_shot));
     }
     else if (event.type == GameEventType::SPAWN_ENEMY_BULLET) {
+        std::cout << "Creating enemy shot at: ("
+              << event.rect_data.x << ", " << event.rect_data.y << ")"
+              << std::endl;
         new_shot = factory.create_weapon(
             event.string_data,
             renderer,
@@ -65,7 +68,6 @@ void Game::draw_game() {
     }
     for (auto& enemy_shot : enemies_shots) {
         enemy_shot->draw_shot(camera_x, camera_y);
-        std::cout << enemies_shots.size() << std::endl;
     }
 }
 
@@ -75,12 +77,15 @@ void Game::update(float delta_time) {
 
     SDL_FRect player_pos = player->get_position();
 
-    for (auto& shot : player_shots) {
-        shot->update(delta_time);
+    for (auto& player_shot : player_shots) {
+        player_shot->update(delta_time);
     }
 
     for (auto& enemy : enemies) {
         enemy->update(delta_time, player_pos);
+    }
+    for (auto& enemy_shot : enemies_shots) {
+        enemy_shot->update(delta_time);
     }
 
     enemy_spawn_timer += delta_time;
@@ -105,13 +110,14 @@ void Game::update(float delta_time) {
         ).begin(),
         player_shots.end()
     );
+
     enemies_shots.erase(
-    std::ranges::remove_if(player_shots,
+    std::ranges::remove_if(enemies_shots,
                            [](const std::unique_ptr<Shot>& shot) {
                                return shot->is_dead();
                            }
     ).begin(),
-    player_shots.end()
+    enemies_shots.end()
     );
 }
 

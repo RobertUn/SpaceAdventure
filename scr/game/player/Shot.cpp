@@ -74,20 +74,20 @@ void Shot::draw_shot(float camera_x, float camera_y) {
 
 BasicShot::BasicShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
     Shot(renderer, player_position, degrees, file_path, 32.0f, 32.0f, 4, 2000.0f) {
-    init_shot(player_position, file_path);
+    //init_shot(player_position, file_path);
 }
 
 PlasmaShot::PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
     Shot(renderer, player_position, degrees, file_path, 256.0f, 256.0f, 10, 1000.0f) {
-    init_shot(player_position, file_path);
+    //init_shot(player_position, file_path);
 }
 
 RocketShot::RocketShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
     Shot(renderer, player_position, degrees, file_path, 64.0f, 64.0f, 3, 750.0f) {
-    init_shot(player_position, file_path);
+    //init_shot(player_position, file_path);
 }
 
 LaserShot::LaserShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
     Shot(renderer, player_position, degrees, file_path, 96.0f, 96.0f, 8, 1500.0f) {
-    init_shot(player_position, file_path);
+    //init_shot(player_position, file_path);
 }
