@@ -25,7 +25,7 @@ private:
     float player_health = 100;
     float player_speed = 1000;
 
-    std::string current_weapon = "rocket";
+    std::string current_weapon = "plasma";
     float attack_interval;
     float attack_timer = 0.0f;
 
@@ -36,10 +36,9 @@ public:
     void handle_event(SDL_Event *event);
     void update(float delta_time, std::vector<GameEvent> &events);
     void draw_player(float camera_x, float camera_y);
-    std::unique_ptr<Shot> spawn_shot() { return weapon_system.create_by_name(current_weapon); }
 
     SDL_FRect get_position();
-    double get_degrees() const;
+    double get_player_angle() const;
     std::string get_current_weapon() const { return current_weapon; }
     void set_current_weapon(std::string& new_weapon) { current_weapon = new_weapon; }
 };

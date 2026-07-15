@@ -21,6 +21,7 @@ struct GameEvent {
     SDL_FRect rect_data{0, 0, 0, 0};
     double double_data{0.0};
     int int_data{0};
+    std::string string_data{""};
 };
 
 #endif //SPACE_ADVENTURE_GAMEEVENT_H

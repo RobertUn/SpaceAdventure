@@ -12,17 +12,41 @@ Game::Game(SDL_Renderer *renderer) : renderer(renderer) {
     background = std::make_unique<Background>(renderer);
 }
 
-void Game::spawn_shot() {
-    std::unique_ptr<Shot> new_shot = player->spawn_shot();
-    if (new_shot) {
-        shots.push_back(std::move(new_shot));
+void Game::spawn_shot(const GameEvent& event) {
+    std::unique_ptr<Shot> new_shot;
+    auto& factory = WeaponFactory::get_instance();
+
+    if (event.type == GameEventType::SPAWN_PLAYER_BULLET) {
+        new_shot = factory.create_weapon(
+            player->get_current_weapon(),
+            renderer,
+            player->get_position(),
+            player->get_player_angle()
+        );
+        player_shots.push_back(std::move(new_shot));
     }
+    else if (event.type == GameEventType::SPAWN_ENEMY_BULLET) {
+        new_shot = factory.create_weapon(
+            event.string_data,
+            renderer,
+            event.rect_data,
+            event.double_data
+        );
+        enemies_shots.push_back(std::move(new_shot));
+    }
+
 }
 
 void Game::spawn_enemy() {
-    auto new_enemy = std::make_unique<Enemy>(renderer, player->get_position(), "basic",
+    auto new_enemy = std::make_unique<Enemy>(
+        renderer,
+        player->get_position(),
+        "basic",
         "../assets/entities/Enemy Ship/Nautolan Ship - Battlecruiser - Base.png",
-        128.0f, 128.0f, 1, 2000.0f);
+        128.0f, 128.0f, 1, 750.0f,
+        &event_queue
+    );
+
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
@@ -32,12 +56,16 @@ void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
 
-    for (auto& shot : shots) {
-        shot->draw_shot(camera_x, camera_y);
+    for (auto& player_shot : player_shots) {
+        player_shot->draw_shot(camera_x, camera_y);
     }
 
     for (auto& enemy : enemies) {
         enemy->draw_enemy(camera_x, camera_y);
+    }
+    for (auto& enemy_shot : enemies_shots) {
+        enemy_shot->draw_shot(camera_x, camera_y);
+        std::cout << enemies_shots.size() << std::endl;
     }
 }
 
@@ -47,7 +75,7 @@ void Game::update(float delta_time) {
 
     SDL_FRect player_pos = player->get_position();
 
-    for (auto& shot : shots) {
+    for (auto& shot : player_shots) {
         shot->update(delta_time);
     }
 
@@ -69,13 +97,21 @@ void Game::update(float delta_time) {
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
 
     //clear
-    shots.erase(
-        std::ranges::remove_if(shots,
+    player_shots.erase(
+        std::ranges::remove_if(player_shots,
                                [](const std::unique_ptr<Shot>& shot) {
                                    return shot->is_dead();
                                }
         ).begin(),
-        shots.end()
+        player_shots.end()
+    );
+    enemies_shots.erase(
+    std::ranges::remove_if(player_shots,
+                           [](const std::unique_ptr<Shot>& shot) {
+                               return shot->is_dead();
+                           }
+    ).begin(),
+    player_shots.end()
     );
 }
 
@@ -83,7 +119,8 @@ void Game::process_events() {
     for (const auto& event : event_queue) {
         switch (event.type) {
             case GameEventType::SPAWN_PLAYER_BULLET:
-                spawn_shot();
+            case GameEventType::SPAWN_ENEMY_BULLET:
+                spawn_shot(event);
                 break;
             default:
                 break;

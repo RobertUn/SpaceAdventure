@@ -16,7 +16,7 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
             return std::make_unique<BasicShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png");;
         }},
         { 0.8f, [this, renderer]() {
-            return std::make_unique<BigGunShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
+            return std::make_unique<PlasmaShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
         }},
         { 0.6f, [this, renderer]() {
             return std::make_unique<RocketShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png");;
@@ -106,6 +106,6 @@ SDL_FRect Player::get_position() {
     return player_position;
 }
 
-double Player::get_degrees() const {
+double Player::get_player_angle() const {
     return player_angle;
 }

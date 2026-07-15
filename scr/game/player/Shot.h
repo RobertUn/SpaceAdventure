@@ -48,9 +48,9 @@ public:
     BasicShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
 };
 
-class BigGunShot : public Shot {
+class PlasmaShot : public Shot {
 public:
-    BigGunShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+    PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
 };
 
 class RocketShot : public Shot {

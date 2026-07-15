@@ -8,11 +8,25 @@
 #include <cmath>
 #include <utility>
 
-Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position, std::string enemy_weapon_type,
-                const char* file_path, float width, float height, float total_frame, float speed)
-    : renderer(renderer), enemy_weapon_type(std::move(enemy_weapon_type)), enemy_texture_width(width),
-        enemy_texture_height(height), total_frame(total_frame), speed(speed) {
+Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
+             std::string enemy_weapon_type, const char* file_path,
+             float width, float height, float total_frame, float speed,
+             std::vector<GameEvent>* event_queue)
+    : renderer(renderer),
+      enemy_weapon_type(std::move(enemy_weapon_type)),
+      enemy_texture_width(width),
+      enemy_texture_height(height),
+      total_frame(total_frame),
+      speed(speed),
+      event_queue(event_queue) {
+
     init_enemy(player_position, file_path);
+
+    if (enemy_weapon_type == "basic") attack_interval = 0.2f;
+    else if (enemy_weapon_type == "plasma") attack_interval = 0.8f;
+    else if (enemy_weapon_type == "rocket") attack_interval = 0.6f;
+    else if (enemy_weapon_type == "laser") attack_interval = 0.4f;
+    else attack_interval = 1.0f;
 }
 
 void Enemy::init_enemy(const SDL_FRect& player_position, const char* file_path) {
@@ -53,8 +67,14 @@ void Enemy::update(float delta_time, SDL_FRect player_position) {
         float radians = std::atan2(delta_y, delta_x);
         enemy_angle = radians * (180.0f / M_PI) + 90.0f;
 
-        enemy_position.x += std::cos(radians);
-        enemy_position.y += std::sin(radians);
+        enemy_position.x += std::cos(radians) * delta_time * speed;
+        enemy_position.y += std::sin(radians) * delta_time * speed;
+    }
+
+    attack_timer += delta_time;
+    if (attack_timer >= attack_interval) {
+        shoot();
+        attack_timer -= attack_interval;
     }
 }
 
@@ -66,4 +86,16 @@ void Enemy::draw_enemy(float camera_x, float camera_y) {
 
         SDL_RenderTextureRotated(renderer, enemy_texture, nullptr, &screen_pos, enemy_angle, nullptr, SDL_FLIP_NONE);
     }
+}
+
+void Enemy::shoot() {
+    if (!event_queue) { return; }
+
+    GameEvent event;
+    event.type = GameEventType::SPAWN_ENEMY_BULLET;
+    event.rect_data = enemy_position;
+    event.double_data = enemy_angle;
+    event.string_data = enemy_weapon_type;
+
+    event_queue->push_back(event);
 }

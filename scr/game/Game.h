@@ -17,7 +17,8 @@ private:
     SDL_Renderer *renderer = nullptr;
     std::unique_ptr<Background> background;
     std::unique_ptr<Player> player;
-    std::vector<std::unique_ptr<Shot>> shots;
+    std::vector<std::unique_ptr<Shot>> player_shots;
+    std::vector<std::unique_ptr<Shot>> enemies_shots;
 
     std::vector<GameEvent> event_queue;
 
@@ -30,7 +31,7 @@ private:
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
 
-    void spawn_shot();
+    void spawn_shot(const GameEvent& event);
     void spawn_enemy();
 
 public:

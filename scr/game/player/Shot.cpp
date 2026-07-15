@@ -77,7 +77,7 @@ BasicShot::BasicShot(SDL_Renderer* renderer, const SDL_FRect& player_position, d
     init_shot(player_position, file_path);
 }
 
-BigGunShot::BigGunShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
+PlasmaShot::PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path) :
     Shot(renderer, player_position, degrees, file_path, 256.0f, 256.0f, 10, 1000.0f) {
     init_shot(player_position, file_path);
 }
