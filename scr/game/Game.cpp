@@ -52,7 +52,7 @@ void Game::update(float delta_time) {
     }
 
     for (auto& enemy : enemies) {
-        enemy->update(delta_time);
+        enemy->update(delta_time, player_pos);
     }
 
     enemy_spawn_timer += delta_time;

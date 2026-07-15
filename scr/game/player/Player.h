@@ -21,7 +21,7 @@ private:
     WeaponSystem weapon_system;
 
     SDL_FRect player_position = {0, 0, 144, 144};;
-    double player_degrees;
+    double player_angle;
     float player_health = 100;
     float player_speed = 1000;
 

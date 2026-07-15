@@ -39,8 +39,23 @@ Enemy::~Enemy() {
     }
 }
 
-void Enemy::update(float delta_time) {
+void Enemy::update(float delta_time, SDL_FRect player_position) {
+    float enemy_center_x = enemy_position.x + (enemy_position.w / 2.0f);
+    float enemy_center_y = enemy_position.y + (enemy_position.h / 2.0f);
 
+    float player_center_x = player_position.x + (player_position.w / 2.0f);
+    float player_center_y = player_position.y + (player_position.h / 2.0f);
+
+    float delta_x = player_center_x - enemy_center_x;
+    float delta_y = player_center_y - enemy_center_y;
+
+    if (std::sqrt(delta_x * delta_x + delta_y * delta_y) > 10.0f) {
+        float radians = std::atan2(delta_y, delta_x);
+        enemy_angle = radians * (180.0f / M_PI) + 90.0f;
+
+        enemy_position.x += std::cos(radians);
+        enemy_position.y += std::sin(radians);
+    }
 }
 
 void Enemy::draw_enemy(float camera_x, float camera_y) {
@@ -49,6 +64,6 @@ void Enemy::draw_enemy(float camera_x, float camera_y) {
         screen_pos.x -= camera_x;
         screen_pos.y -= camera_y;
 
-        SDL_RenderTexture(renderer, enemy_texture, nullptr, &screen_pos);
+        SDL_RenderTextureRotated(renderer, enemy_texture, nullptr, &screen_pos, enemy_angle, nullptr, SDL_FLIP_NONE);
     }
 }

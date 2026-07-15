@@ -9,7 +9,7 @@
 
 Shot::Shot(SDL_Renderer *renderer, const SDL_FRect& player_position, double degrees,
            const char* file_path, float width, float height, float total_frame, float speed)
-    : renderer(renderer), shot_degrees(degrees), shot_texture_width(width),
+    : renderer(renderer), shot_angle(degrees), shot_texture_width(width),
       shot_texture_height(height), total_frame(total_frame), speed(speed) {
 
     init_shot(player_position, file_path);
@@ -27,7 +27,7 @@ void Shot::init_shot(const SDL_FRect &player_position, const char* file_path) {
         shot_texture_width, shot_texture_height
     };
 
-    double radians = (shot_degrees - 90.0f) * (M_PI / 180.0f);
+    double radians = (shot_angle - 90.0f) * (M_PI / 180.0f);
     velocity_x = std::cos(radians) * speed;
     velocity_y = std::sin(radians) * speed;
 }
@@ -67,7 +67,7 @@ void Shot::draw_shot(float camera_x, float camera_y) {
         sprite_rect.w = 32;
         sprite_rect.h = 32;
 
-        SDL_RenderTextureRotated(renderer, shot_texture, &sprite_rect, &screen_pos, shot_degrees, nullptr, SDL_FLIP_NONE);
+        SDL_RenderTextureRotated(renderer, shot_texture, &sprite_rect, &screen_pos, shot_angle, nullptr, SDL_FLIP_NONE);
     }
 }
 

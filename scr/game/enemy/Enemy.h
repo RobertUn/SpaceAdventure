@@ -16,6 +16,7 @@ private:
     SDL_Texture* enemy_texture = nullptr;
 
     SDL_FRect enemy_position;
+    double enemy_angle;
     float enemy_texture_width;
     float enemy_texture_height;
     float spawn_dist = 150.0f;
@@ -30,7 +31,7 @@ public:
         const char* file_path, float width, float height, float total_frame, float speed);
     virtual ~Enemy();
 
-    void update(float delta_time);
+    void update(float delta_time, SDL_FRect player_position);
     void draw_enemy(float camera_x, float camera_y);
 
     SDL_FRect get_position() const { return  enemy_position; }

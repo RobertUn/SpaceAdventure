@@ -13,16 +13,16 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
 
     weapon_system = WeaponSystem {
         { 0.2f, [this, renderer]() {
-            return std::make_unique<BasicShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png");;
+            return std::make_unique<BasicShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png");;
         }},
         { 0.8f, [this, renderer]() {
-            return std::make_unique<BigGunShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
+            return std::make_unique<BigGunShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
         }},
         { 0.6f, [this, renderer]() {
-            return std::make_unique<RocketShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png");;
+            return std::make_unique<RocketShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png");;
         }},
         { 0.4f, [this, renderer]() {
-            return std::make_unique<LaserShot>(renderer, player_position, player_degrees, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png");;
+            return std::make_unique<LaserShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png");;
         }},
     };
     attack_interval = weapon_system.get_interval_by_name(current_weapon);
@@ -96,12 +96,9 @@ void Player::draw_player(float camera_x, float camera_y) {
 
         // Считаем угол
         float radians = std::atan2(delta_y, delta_x);
-        player_degrees = radians * (180.0f / M_PI);
+        player_angle = radians * (180.0f / M_PI) + 90.0;
 
-        // Коррекция на 90 градусов, если носик спрайта изначально смотрит вверх
-        player_degrees += 90.0;
-
-        SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, player_degrees, nullptr, SDL_FLIP_NONE);
+        SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
     }
 }
 
@@ -110,5 +107,5 @@ SDL_FRect Player::get_position() {
 }
 
 double Player::get_degrees() const {
-    return player_degrees;
+    return player_angle;
 }
