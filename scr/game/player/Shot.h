@@ -15,7 +15,7 @@ protected:
     SDL_FRect shot_position;
     float shot_texture_width;
     float shot_texture_height;
-    double degrees;
+    double shot_degrees;
     int total_frame;
     int current_frame = 0;
     float frame_duration = 0.3f;

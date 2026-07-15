@@ -7,6 +7,7 @@
 
 #include "player/Player.h"
 #include "background/Background.h"
+#include "enemy/Enemy.h"
 
 #include <memory>
 #include <vector>
@@ -24,7 +25,13 @@ private:
     float camera_y;
     float camera_smooth_speed = 5.0f;
 
-    void spawn_bullet();
+    float enemy_spawn_timer = 0.0f;
+    float enemy_spawn_cooldown = 3.0f;
+    int enemy_limit = 100;
+    std::vector<std::unique_ptr<Enemy>> enemies;
+
+    void spawn_shot();
+    void spawn_enemy();
 
 public:
     Game(SDL_Renderer *renderer);

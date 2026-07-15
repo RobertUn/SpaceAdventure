@@ -12,20 +12,32 @@ Game::Game(SDL_Renderer *renderer) : renderer(renderer) {
     background = std::make_unique<Background>(renderer);
 }
 
+void Game::spawn_shot() {
+    std::unique_ptr<Shot> new_shot = player->spawn_shot();
+    if (new_shot) {
+        shots.push_back(std::move(new_shot));
+    }
+}
+
+void Game::spawn_enemy() {
+    auto new_enemy = std::make_unique<Enemy>(renderer, player->get_position(), "basic",
+        "../assets/entities/Enemy Ship/Nautolan Ship - Battlecruiser - Base.png",
+        128.0f, 128.0f, 1, 2000.0f);
+    if (new_enemy) {
+        enemies.push_back(std::move(new_enemy));
+    }
+}
+
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
 
     for (auto& shot : shots) {
         shot->draw_shot(camera_x, camera_y);
-        std::cout << shots.size() << std::endl;
     }
-}
 
-void Game::spawn_bullet() {
-    std::unique_ptr<Shot> new_shot = player->spawn_shot();
-    if (new_shot) {
-        shots.push_back(std::move(new_shot));
+    for (auto& enemy : enemies) {
+        enemy->draw_enemy(camera_x, camera_y);
     }
 }
 
@@ -37,6 +49,16 @@ void Game::update(float delta_time) {
 
     for (auto& shot : shots) {
         shot->update(delta_time);
+    }
+
+    for (auto& enemy : enemies) {
+        enemy->update(delta_time);
+    }
+
+    enemy_spawn_timer += delta_time;
+    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() <= enemy_limit) {
+        spawn_enemy();
+        enemy_spawn_timer -= enemy_spawn_cooldown;
     }
 
     process_events();
@@ -61,7 +83,7 @@ void Game::process_events() {
     for (const auto& event : event_queue) {
         switch (event.type) {
             case GameEventType::SPAWN_PLAYER_BULLET:
-                spawn_bullet();
+                spawn_shot();
                 break;
             default:
                 break;

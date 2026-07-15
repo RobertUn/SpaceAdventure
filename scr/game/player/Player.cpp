@@ -62,7 +62,9 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
 
 
     //attack
-    attack_timer += delta_time;
+    if (attack_timer < attack_interval) {
+        attack_timer += delta_time;
+    }
 
     if (SDL_GetMouseState(nullptr, nullptr) && SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && attack_timer >= attack_interval) {
         GameEvent shot_event;
