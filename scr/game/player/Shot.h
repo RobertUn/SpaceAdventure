@@ -22,7 +22,7 @@ protected:
     float timer = 0.0f;
 
     float speed;
-    float damage = 25.0f;
+    float damage;
     double velocity_x = 0.0;
     double velocity_y = 0.0;
     float life_time = 3.0f;
@@ -32,7 +32,8 @@ protected:
 
 public:
     Shot(SDL_Renderer *renderer, const SDL_FRect& player_position, double degrees,
-         const char* file_path, float width, float height, float total_frame, float speed);
+         const char* file_path, float width, float height, float total_frame,
+         float speed, float damage);
     virtual ~Shot();
 
     void update(float delta_time);
@@ -40,6 +41,8 @@ public:
     bool is_dead() const { return is_shot_dead; }
 
     SDL_FRect get_position() const { return shot_position; }
+    //for test
+    float get_damage() const { return damage; }
 };
 
 

@@ -25,6 +25,8 @@ add_executable(Space_Adventure
         scr/game/player/WeaponSystem.h
         scr/game/enemy/Enemy.cpp
         scr/game/enemy/Enemy.h
+        scr/game/enemy/Mobs.cpp
+        scr/game/enemy/Mobs.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

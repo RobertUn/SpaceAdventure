@@ -6,7 +6,6 @@
 #define SPACE_ADVENTURE_PLAYER_H
 
 #include <iostream>
-#include "WeaponSystem.h"
 #include <vector>
 #include <string>
 #include "../GameEvent.h"
@@ -18,14 +17,13 @@ class Player {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture* player_texture = nullptr;
-    WeaponSystem weapon_system;
 
     SDL_FRect player_position = {0, 0, 144, 144};;
     double player_angle;
     float player_health = 100;
     float player_speed = 1000;
 
-    std::string current_weapon = "plasma";
+    std::string current_weapon_type;
     float attack_interval;
     float attack_timer = 0.0f;
 
@@ -39,8 +37,8 @@ public:
 
     SDL_FRect get_position();
     double get_player_angle() const;
-    std::string get_current_weapon() const { return current_weapon; }
-    void set_current_weapon(std::string& new_weapon) { current_weapon = new_weapon; }
+    std::string get_current_weapon() const { return current_weapon_type; }
+    void set_current_weapon(std::string& new_weapon) { current_weapon_type = new_weapon; }
 };
 
 

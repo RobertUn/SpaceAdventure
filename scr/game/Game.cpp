@@ -26,9 +26,6 @@ void Game::spawn_shot(const GameEvent& event) {
         player_shots.push_back(std::move(new_shot));
     }
     else if (event.type == GameEventType::SPAWN_ENEMY_BULLET) {
-        std::cout << "Creating enemy shot at: ("
-              << event.rect_data.x << ", " << event.rect_data.y << ")"
-              << std::endl;
         new_shot = factory.create_weapon(
             event.string_data,
             renderer,
@@ -41,15 +38,7 @@ void Game::spawn_shot(const GameEvent& event) {
 }
 
 void Game::spawn_enemy() {
-    auto new_enemy = std::make_unique<Enemy>(
-        renderer,
-        player->get_position(),
-        "basic",
-        "../assets/entities/Enemy Ship/Nautolan Ship - Battlecruiser - Base.png",
-        128.0f, 128.0f, 1, 750.0f,
-        &event_queue
-    );
-
+    auto new_enemy = std::make_unique<Torpedo>(renderer, player->get_position(), &event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }

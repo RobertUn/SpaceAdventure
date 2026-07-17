@@ -11,21 +11,12 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 
-    weapon_system = WeaponSystem {
-        { 0.2f, [this, renderer]() {
-            return std::make_unique<BasicShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png");;
-        }},
-        { 0.8f, [this, renderer]() {
-            return std::make_unique<PlasmaShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png");;
-        }},
-        { 0.6f, [this, renderer]() {
-            return std::make_unique<RocketShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png");;
-        }},
-        { 0.4f, [this, renderer]() {
-            return std::make_unique<LaserShot>(renderer, player_position, player_angle, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png");;
-        }},
-    };
-    attack_interval = weapon_system.get_interval_by_name(current_weapon);
+    current_weapon_type = "plasma";
+    if (current_weapon_type == "basic") attack_interval = 0.2f;
+    else if (current_weapon_type == "plasma") attack_interval = 0.8f;
+    else if (current_weapon_type == "rocket") attack_interval = 0.6f;
+    else if (current_weapon_type == "laser") attack_interval = 0.4f;
+    else attack_interval = 1.0f;
 }
 
 Player::~Player() {

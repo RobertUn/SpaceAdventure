@@ -9,7 +9,7 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
 #include <string>
-#include "../player/WeaponSystem.h"
+#include <vector>
 #include "../GameEvent.h"
 
 class Enemy {
@@ -22,6 +22,7 @@ private:
     float enemy_texture_height;
     float spawn_dist = 150.0f;
     float speed;
+    float health;
     std::string enemy_weapon_type;
     float total_frame;
     float attack_timer = 0.0f;
@@ -33,9 +34,9 @@ private:
 
 public:
     Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
+        std::vector<GameEvent>* event_queue,
         std::string enemy_weapon_type, const char* file_path,
-        float width, float height, float total_frame, float speed,
-        std::vector<GameEvent>* event_queue);
+        float width, float height, float total_frame, float speed, float health);
     virtual ~Enemy();
 
     void update(float delta_time, SDL_FRect player_position);
