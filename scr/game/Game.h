@@ -8,7 +8,7 @@
 #include "player/Player.h"
 #include "background/Background.h"
 #include "enemy/Mobs.h"
-#include "player/WeaponSystem.h"
+#include "player/WeaponSystem.hpp"
 #include <memory>
 #include <vector>
 
@@ -27,7 +27,7 @@ private:
     float camera_smooth_speed = 5.0f;
 
     float enemy_spawn_timer = 0.0f;
-    float enemy_spawn_cooldown = 3.0f;
+    float enemy_spawn_cooldown = 1.0f;
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
 

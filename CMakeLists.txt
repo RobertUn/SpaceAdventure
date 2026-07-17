@@ -22,11 +22,12 @@ add_executable(Space_Adventure
         scr/game/player/Shot.cpp
         scr/game/player/Shot.h
         scr/game/GameEvent.h
-        scr/game/player/WeaponSystem.h
+        scr/game/player/WeaponSystem.hpp
         scr/game/enemy/Enemy.cpp
         scr/game/enemy/Enemy.h
         scr/game/enemy/Mobs.cpp
         scr/game/enemy/Mobs.h
+        scr/game/enemy/MobsFactory.hpp
 )
 
 target_link_libraries(Space_Adventure PRIVATE

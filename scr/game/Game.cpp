@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <iostream>
 
+#include "enemy/MobsFactory.hpp"
+
 Game::Game(SDL_Renderer *renderer) : renderer(renderer) {
     player = std::make_unique<Player>(renderer);
     background = std::make_unique<Background>(renderer);
@@ -17,7 +19,7 @@ void Game::spawn_shot(const GameEvent& event) {
     auto& factory = WeaponFactory::get_instance();
 
     if (event.type == GameEventType::SPAWN_PLAYER_BULLET) {
-        new_shot = factory.create_weapon(
+        new_shot = factory.create_shot(
             player->get_current_weapon(),
             renderer,
             player->get_position(),
@@ -26,7 +28,7 @@ void Game::spawn_shot(const GameEvent& event) {
         player_shots.push_back(std::move(new_shot));
     }
     else if (event.type == GameEventType::SPAWN_ENEMY_BULLET) {
-        new_shot = factory.create_weapon(
+        new_shot = factory.create_shot(
             event.string_data,
             renderer,
             event.rect_data,
@@ -38,7 +40,11 @@ void Game::spawn_shot(const GameEvent& event) {
 }
 
 void Game::spawn_enemy() {
-    auto new_enemy = std::make_unique<Torpedo>(renderer, player->get_position(), &event_queue);
+    std::unique_ptr<Enemy> new_enemy;
+    auto& factory = MobsFactory::get_instance();
+
+    int mob_index = (static_cast<uint64_t>(xorshift32()) * 6) >> 32;
+    new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
@@ -64,14 +70,12 @@ void Game::update(float delta_time) {
     player->update(delta_time, event_queue);
     background->update(camera_x, camera_y);
 
-    SDL_FRect player_pos = player->get_position();
-
     for (auto& player_shot : player_shots) {
         player_shot->update(delta_time);
     }
 
     for (auto& enemy : enemies) {
-        enemy->update(delta_time, player_pos);
+        enemy->update(delta_time, player->get_position());
     }
     for (auto& enemy_shot : enemies_shots) {
         enemy_shot->update(delta_time);
@@ -85,6 +89,7 @@ void Game::update(float delta_time) {
 
     process_events();
 
+    SDL_FRect player_pos = player->get_position();
     float target_x = player_pos.x + (player_pos.w / 2.0f) - (1920.0f / 2.0f);
     float target_y = player_pos.y + (player_pos.h / 2.0f) - (1080.0f / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;

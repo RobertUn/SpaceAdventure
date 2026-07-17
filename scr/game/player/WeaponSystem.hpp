@@ -50,7 +50,7 @@ struct WeaponSystem {
 class WeaponFactory {
 private:
     std::unordered_map<std::string,
-        std::function<std::unique_ptr<Shot>(SDL_Renderer*, const SDL_FRect&, double)>> creators;
+        std::function<std::unique_ptr<Shot>(SDL_Renderer*, const SDL_FRect&, double angle)>> creators;
 
     WeaponFactory() {
         register_all_weapons();
@@ -93,18 +93,18 @@ public:
         return instance;
     }
 
-    std::unique_ptr<Shot> create_weapon(
-        const std::string& weapon_name,
+    std::unique_ptr<Shot> create_shot(
+        const std::string& shot_name,
         SDL_Renderer* renderer,
         const SDL_FRect& position,
         double angle) {
 
-        auto it = creators.find(weapon_name);
+        auto it = creators.find(shot_name);
         if (it != creators.end()) {
             return it->second(renderer, position, angle);
         }
 
-        std::cerr << "Warning: Weapon type '" << weapon_name << "' not found!" << std::endl;
+        std::cerr << "Warning: Weapon type '" << shot_name << "' not found!" << std::endl;
         return nullptr;
     }
 
