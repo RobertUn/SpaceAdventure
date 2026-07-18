@@ -38,10 +38,10 @@ public:
 
     void update(float delta_time);
     void draw_shot(float camera_x, float camera_y);
-    bool is_dead() const { return is_shot_dead; }
 
     SDL_FRect get_position() const { return shot_position; }
-    //for test
+    bool is_dead() const { return is_shot_dead; }
+    void destroy() { is_shot_dead = true; };
     float get_damage() const { return damage; }
 };
 

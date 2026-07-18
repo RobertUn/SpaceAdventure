@@ -39,6 +39,9 @@ public:
     double get_player_angle() const;
     std::string get_current_weapon() const { return current_weapon_type; }
     void set_current_weapon(std::string& new_weapon) { current_weapon_type = new_weapon; }
+
+    void take_damage(float damage) { player_health -= damage; }
+    float get_health() const { return player_health; }
 };
 
 

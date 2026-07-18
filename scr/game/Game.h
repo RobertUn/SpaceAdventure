@@ -27,7 +27,7 @@ private:
     float camera_smooth_speed = 5.0f;
 
     float enemy_spawn_timer = 0.0f;
-    float enemy_spawn_cooldown = 1.0f;
+    float enemy_spawn_cooldown = 5.0f;
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
 

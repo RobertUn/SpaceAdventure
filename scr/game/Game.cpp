@@ -89,11 +89,52 @@ void Game::update(float delta_time) {
 
     process_events();
 
+
+    //collisions
+    for (auto& player_shot : player_shots) {
+        if (player_shot->is_dead()) { continue; }
+
+        for (auto& enemy : enemies) {
+            if (enemy->is_dead()) { continue; }
+
+            SDL_FRect s_rect = player_shot->get_position();
+            SDL_FRect e_rect = enemy->get_position();
+
+            if (SDL_HasRectIntersectionFloat(&s_rect, &e_rect)) {
+                enemy->take_damage(player_shot->get_damage());
+                player_shot->destroy();
+
+                if (enemy->get_health() <= 0.0f) {
+                    enemy->destroy();
+                }
+                break;
+            }
+        }
+    }
+
     SDL_FRect player_pos = player->get_position();
+    for (auto& enemy_shot: enemies_shots) {
+        if (enemy_shot->is_dead()) { continue; }
+
+        SDL_FRect s_rect = enemy_shot->get_position();
+
+        if (SDL_HasRectIntersectionFloat(&s_rect, &player_pos)) {
+            player->take_damage(enemy_shot->get_damage());
+            enemy_shot->destroy();
+            if (player->get_health() <= 0.0f) {
+                //обработка конца игры
+                std::cout << player->get_health() << std::endl;
+            }
+        }
+    }
+
+
+    //move
     float target_x = player_pos.x + (player_pos.w / 2.0f) - (1920.0f / 2.0f);
     float target_y = player_pos.y + (player_pos.h / 2.0f) - (1080.0f / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
+
 
     //clear
     player_shots.erase(
@@ -112,6 +153,15 @@ void Game::update(float delta_time) {
                            }
     ).begin(),
     enemies_shots.end()
+    );
+
+    enemies.erase(
+    std::ranges::remove_if(enemies,
+                           [](const std::unique_ptr<Enemy>& enemy) {
+                               return enemy->is_dead();
+                           }
+    ).begin(),
+    enemies.end()
     );
 }
 

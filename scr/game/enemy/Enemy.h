@@ -27,6 +27,7 @@ private:
     float total_frame;
     float attack_timer = 0.0f;
     float attack_interval = 1.0f;
+    bool is_enemy_dead = false;
 
     std::vector<GameEvent>* event_queue = nullptr;
 
@@ -46,6 +47,11 @@ public:
     SDL_FRect get_position() const { return enemy_position; }
     double get_angle() const { return enemy_angle; }
     std::string get_weapon_type() const { return enemy_weapon_type; }
+
+    void take_damage(float damage) { health -= damage; }
+    float get_health() const { return health; };
+    bool is_dead() const { return is_enemy_dead; }
+    void destroy() { is_enemy_dead = true; }
 };
 
 
