@@ -72,12 +72,4 @@ public:
     MobsFactory& operator=(const MobsFactory&) = delete;
 };
 
-uint32_t xorshift32() {
-    static uint32_t x = 2463534242;
-    x ^= x << 13;
-    x ^= x >> 17;
-    x ^= x << 5;
-    return static_cast<int>(x);
-}
-
 #endif //SPACE_ADVENTURE_MOBSSYSTEM_HPP

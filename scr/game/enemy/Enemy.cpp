@@ -10,11 +10,11 @@
 
 Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
              std::vector<GameEvent>* event_queue,
-             std::string enemy_weapon_type, const char* file_path,
+             std::string weapon_type, const char* file_path,
              float width, float height, float total_frame, float speed, float health)
     : renderer(renderer),
       event_queue(event_queue),
-      enemy_weapon_type(std::move(enemy_weapon_type)),
+      enemy_weapon_type(std::move(weapon_type)),
       enemy_texture_width(width),
       enemy_texture_height(height),
       total_frame(total_frame),

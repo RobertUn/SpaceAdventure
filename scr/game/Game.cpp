@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <random>
 
 #include "enemy/MobsFactory.hpp"
 
@@ -43,7 +44,11 @@ void Game::spawn_enemy() {
     std::unique_ptr<Enemy> new_enemy;
     auto& factory = MobsFactory::get_instance();
 
-    int mob_index = (static_cast<uint64_t>(xorshift32()) * 6) >> 32;
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(0, 5);
+    int mob_index = distrib(gen);
+
     new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
@@ -82,7 +87,7 @@ void Game::update(float delta_time) {
     }
 
     enemy_spawn_timer += delta_time;
-    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() <= enemy_limit) {
+    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
         spawn_enemy();
         enemy_spawn_timer -= enemy_spawn_cooldown;
     }
@@ -97,28 +102,36 @@ void Game::update(float delta_time) {
         for (auto& enemy : enemies) {
             if (enemy->is_dead()) { continue; }
 
-            SDL_FRect s_rect = player_shot->get_position();
-            SDL_FRect e_rect = enemy->get_position();
+            SDL_FPoint ps_center = player_shot->get_texture_center();
+            SDL_FPoint e_center = enemy->get_texture_center();
+            float dx = ps_center.x - e_center.x;
+            float dy = ps_center.y - e_center.y;
+            float distance = (dx * dx) + (dy * dy);
+            float sum_radius = ((player_shot->get_texture_radius() + enemy->get_texture_radius())
+                * (player_shot->get_texture_radius() + enemy->get_texture_radius()));
 
-            if (SDL_HasRectIntersectionFloat(&s_rect, &e_rect)) {
+            if (distance <= sum_radius) {
                 enemy->take_damage(player_shot->get_damage());
                 player_shot->destroy();
-
-                if (enemy->get_health() <= 0.0f) {
-                    enemy->destroy();
-                }
+                if (enemy->get_health() <= 0.0f) { enemy->destroy(); }
                 break;
             }
         }
     }
 
-    SDL_FRect player_pos = player->get_position();
+    SDL_FPoint p_center = player->get_texture_center();
+    float p_radius = player->get_texture_radius();
     for (auto& enemy_shot: enemies_shots) {
         if (enemy_shot->is_dead()) { continue; }
 
-        SDL_FRect s_rect = enemy_shot->get_position();
+        SDL_FPoint es_center = enemy_shot->get_texture_center();
+        float es_radius = enemy_shot->get_texture_radius();
+        float dx = p_center.x - es_center.x;
+        float dy = p_center.y - es_center.y;
+        float distance = (dx * dx) + (dy * dy);
+        float sum_radius = (p_radius + es_radius) * (p_radius + es_radius);
 
-        if (SDL_HasRectIntersectionFloat(&s_rect, &player_pos)) {
+        if (distance <= sum_radius) {
             player->take_damage(enemy_shot->get_damage());
             enemy_shot->destroy();
             if (player->get_health() <= 0.0f) {
@@ -130,6 +143,8 @@ void Game::update(float delta_time) {
 
 
     //move
+    SDL_FRect player_pos = player->get_position();
+
     float target_x = player_pos.x + (player_pos.w / 2.0f) - (1920.0f / 2.0f);
     float target_y = player_pos.y + (player_pos.h / 2.0f) - (1080.0f / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;

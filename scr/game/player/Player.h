@@ -37,6 +37,9 @@ public:
 
     SDL_FRect get_position();
     double get_player_angle() const;
+    float get_texture_radius() const { return ((player_position.h + player_position.w) / 4.0f) * 0.7f; }
+    SDL_FPoint get_texture_center() const { return SDL_FPoint{ player_position.x + (player_position.w / 2.0f), player_position.y + (player_position.h / 2.0f) }; }
+
     std::string get_current_weapon() const { return current_weapon_type; }
     void set_current_weapon(std::string& new_weapon) { current_weapon_type = new_weapon; }
 

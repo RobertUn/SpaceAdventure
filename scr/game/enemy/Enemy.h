@@ -36,7 +36,7 @@ private:
 public:
     Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
         std::vector<GameEvent>* event_queue,
-        std::string enemy_weapon_type, const char* file_path,
+        std::string weapon_type, const char* file_path,
         float width, float height, float total_frame, float speed, float health);
     virtual ~Enemy();
 
@@ -46,6 +46,9 @@ public:
 
     SDL_FRect get_position() const { return enemy_position; }
     double get_angle() const { return enemy_angle; }
+    float get_texture_radius() const { return ((enemy_position.h + enemy_position.w) / 4.0f) * 0.7f; }
+    SDL_FPoint get_texture_center() const { return SDL_FPoint{ enemy_position.x + (enemy_position.w / 2.0f), enemy_position.y + (enemy_position.h / 2.0f) }; }
+
     std::string get_weapon_type() const { return enemy_weapon_type; }
 
     void take_damage(float damage) { health -= damage; }

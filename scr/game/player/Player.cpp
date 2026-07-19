@@ -11,7 +11,7 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 
-    current_weapon_type = "plasma";
+    current_weapon_type = "basic";
     if (current_weapon_type == "basic") attack_interval = 0.2f;
     else if (current_weapon_type == "plasma") attack_interval = 0.8f;
     else if (current_weapon_type == "rocket") attack_interval = 0.6f;

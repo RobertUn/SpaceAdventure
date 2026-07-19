@@ -25,7 +25,7 @@ protected:
     float damage;
     double velocity_x = 0.0;
     double velocity_y = 0.0;
-    float life_time = 3.0f;
+    float life_time = 7.0f;
     bool is_shot_dead = false;
 
     void init_shot(const SDL_FRect& player_position, const char* file_path);
@@ -40,6 +40,9 @@ public:
     void draw_shot(float camera_x, float camera_y);
 
     SDL_FRect get_position() const { return shot_position; }
+    float get_texture_radius() const { return ((shot_position.h + shot_position.w) / 4.0f) * 0.7f; }
+    SDL_FPoint get_texture_center() const { return SDL_FPoint{ shot_position.x + (shot_position.w / 2.0f), shot_position.y + (shot_position.h / 2.0f) }; }
+
     bool is_dead() const { return is_shot_dead; }
     void destroy() { is_shot_dead = true; };
     float get_damage() const { return damage; }
