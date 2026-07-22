@@ -8,13 +8,16 @@
 #include "player/Player.h"
 #include "background/Background.h"
 #include "enemy/Mobs.h"
-#include "player/WeaponSystem.hpp"
+#include "weapon/WeaponSystem.hpp"
 #include <memory>
 #include <vector>
 
 class Game {
 private:
     SDL_Renderer *renderer = nullptr;
+    int window_width;
+    int window_height;
+
     std::unique_ptr<Background> background;
     std::unique_ptr<Player> player;
     std::vector<std::unique_ptr<Shot>> player_shots;
@@ -22,8 +25,8 @@ private:
 
     std::vector<GameEvent> event_queue;
 
-    float camera_x;
-    float camera_y;
+    float camera_x = 0.0f;
+    float camera_y = 0.0f;
     float camera_smooth_speed = 5.0f;
 
     float enemy_spawn_timer = 0.0f;
@@ -35,7 +38,7 @@ private:
     void spawn_enemy();
 
 public:
-    Game(SDL_Renderer *renderer);
+    Game(SDL_Renderer *renderer, int window_width, int window_height);
     ~Game() = default;
 
     void handle_event(SDL_Event *event);

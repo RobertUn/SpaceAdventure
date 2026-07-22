@@ -10,7 +10,8 @@
 
 #include "enemy/MobsFactory.hpp"
 
-Game::Game(SDL_Renderer *renderer) : renderer(renderer) {
+Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : renderer(renderer),
+        window_width(window_width), window_height(window_height) {
     player = std::make_unique<Player>(renderer);
     background = std::make_unique<Background>(renderer);
 }
@@ -145,8 +146,8 @@ void Game::update(float delta_time) {
     //move
     SDL_FRect player_pos = player->get_position();
 
-    float target_x = player_pos.x + (player_pos.w / 2.0f) - (1920.0f / 2.0f);
-    float target_y = player_pos.y + (player_pos.h / 2.0f) - (1080.0f / 2.0f);
+    float target_x = player_pos.x + (player_pos.w / 2.0f) - (static_cast<float>(window_width) / 2.0f);
+    float target_y = player_pos.y + (player_pos.h / 2.0f) - (static_cast<float>(window_height) / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
 

@@ -10,6 +10,9 @@
 #include <SDL3/SDL.h>
 #include "game/Game.h"
 
+constexpr int WINDOW_WIDTH = 1920;
+constexpr int WINDOW_HEIGHT = 1080;
+
 class Application {
 private:
     SDL_Window *window = nullptr;

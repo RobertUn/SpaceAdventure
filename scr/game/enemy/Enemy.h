@@ -11,20 +11,24 @@
 #include <string>
 #include <vector>
 #include "../GameEvent.h"
+#include "../weapon/WeaponService.hpp"
 
 class Enemy {
 private:
     SDL_Renderer* renderer;
     SDL_Texture* enemy_texture = nullptr;
+    float spawn_dist = 150.0f;
+
     SDL_FRect enemy_position;
     double enemy_angle = 0.0;
     float enemy_texture_width;
     float enemy_texture_height;
-    float spawn_dist = 150.0f;
+    float total_frame;
+
     float speed;
     float health;
+
     std::string enemy_weapon_type;
-    float total_frame;
     float attack_timer = 0.0f;
     float attack_interval = 1.0f;
     bool is_enemy_dead = false;

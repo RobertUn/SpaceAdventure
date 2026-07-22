@@ -12,11 +12,7 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
     }
 
     current_weapon_type = "basic";
-    if (current_weapon_type == "basic") attack_interval = 0.2f;
-    else if (current_weapon_type == "plasma") attack_interval = 0.8f;
-    else if (current_weapon_type == "rocket") attack_interval = 0.6f;
-    else if (current_weapon_type == "laser") attack_interval = 0.4f;
-    else attack_interval = 1.0f;
+    attack_interval = WeaponService::get_attack_interval_by_type(current_weapon_type);
 }
 
 Player::~Player() {

@@ -9,6 +9,7 @@
 #include <vector>
 #include <string>
 #include "../GameEvent.h"
+#include "../weapon/WeaponService.hpp"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
@@ -41,7 +42,7 @@ public:
     SDL_FPoint get_texture_center() const { return SDL_FPoint{ player_position.x + (player_position.w / 2.0f), player_position.y + (player_position.h / 2.0f) }; }
 
     std::string get_current_weapon() const { return current_weapon_type; }
-    void set_current_weapon(std::string& new_weapon) { current_weapon_type = new_weapon; }
+    void set_current_weapon(std::string& new_weapon) { current_weapon_type = std::move(new_weapon); }
 
     void take_damage(float damage) { player_health -= damage; }
     float get_health() const { return player_health; }

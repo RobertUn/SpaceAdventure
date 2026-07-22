@@ -20,13 +20,13 @@ SDL_AppResult Application::SDL_AppInit() {
     //     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
     //     return SDL_APP_FAILURE;
     // }
-    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 1920, 1080, 0, &window, &renderer) == false) {
+    if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", WINDOW_WIDTH, WINDOW_HEIGHT, 0, &window, &renderer) == false) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
         return SDL_APP_FAILURE;
     }
     SDL_SetRenderVSync(renderer, 1);
 
-    game = std::make_unique<Game>(renderer);
+    game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
 
     return SDL_APP_CONTINUE;
 }
