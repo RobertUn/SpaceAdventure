@@ -1,9 +1,5 @@
-//
-// Created by unrob on 14.07.2026.
-//
-
-#ifndef SPACE_ADVENTURE_WEAPONSYSTEM_H
-#define SPACE_ADVENTURE_WEAPONSYSTEM_H
+#ifndef SPACE_ADVENTURE_WEAPONSYSTEM_HPP
+#define SPACE_ADVENTURE_WEAPONSYSTEM_HPP
 
 #include <iostream>
 #include <string>
@@ -13,108 +9,145 @@
 
 #include "Shot.h"
 
+// Данные о конкретном типе оружия: интервал + лямбда-фабрика
 struct ShotConfig {
-    float attack_interval; // Интервал атак (уникальный для каждого типа)
-    std::function<std::unique_ptr<Shot>()> create; // Функция создания объекта
+    float attack_interval{};
+    std::function<std::unique_ptr<Shot>(SDL_Renderer*, const SDL_FRect&, double)> create;
 };
 
-// Основная структура с 4 членами
-struct WeaponSystem {
-    ShotConfig basic_shot;
-    ShotConfig plasma_shot;
-    ShotConfig rocket_shot;
-    ShotConfig laser_shot;
-
-    // Метод вызова конструктора по имени (в runtime)
-    std::unique_ptr<Shot> create_by_name(const std::string& name) {
-        if (name == "basic" && basic_shot.create) return basic_shot.create();
-        if (name == "plasma" && plasma_shot.create) return plasma_shot.create();
-        if (name == "rocket" && rocket_shot.create) return rocket_shot.create();
-        if (name == "laser" && laser_shot.create) return laser_shot.create();
-
-        std::cerr << "Warning: Weapon name '" << name << "' not found or not initialized!" << std::endl;
-        return nullptr; // Если имя не распознано
-    }
-
-    // Метод для получения интервала атаки по имени оружия
-    float get_interval_by_name(const std::string& name) {
-        if (name == "basic") return basic_shot.attack_interval;
-        if (name == "plasma") return plasma_shot.attack_interval;
-        if (name == "rocket") return rocket_shot.attack_interval;
-        if (name == "laser") return laser_shot.attack_interval;
-        return 0.0f;
-    }
-};
-
-// WeaponSystem.h
-class WeaponFactory {
+class WeaponSystem {
 private:
-    std::unordered_map<std::string,
-        std::function<std::unique_ptr<Shot>(SDL_Renderer*, const SDL_FRect&, double angle)>> creators;
+    // Хранилище всей конфигурации и фабрик оружия
+    std::unordered_map<std::string, ShotConfig> weapons;
 
-    WeaponFactory() {
+    WeaponSystem() {
         register_all_weapons();
     }
 
     void register_all_weapons() {
-        creators["basic"] = [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-            return std::make_unique<BasicShot>(
-                renderer, position, angle,
-                "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png"
-            );
+        //PLAYER_SHOTS
+        weapons["basic"] = {
+            0.15f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BasicShot>(
+                    renderer, position, angle);
+            }
         };
 
-        creators["plasma"] = [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-            return std::make_unique<PlasmaShot>(
-                renderer, position, angle,
-                "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png"
-            );
+        weapons["plasma"] = {
+            1.1f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<PlasmaShot>(
+                    renderer, position, angle);
+            }
         };
 
-        creators["rocket"] = [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-            return std::make_unique<RocketShot>(
-                renderer, position, angle,
-                "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png"
-            );
+        weapons["rocket"] = {
+            0.6f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<RocketShot>(
+                    renderer, position, angle);
+            }
         };
 
-        creators["laser"] = [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-            return std::make_unique<LaserShot>(
-                renderer, position, angle,
-                "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png"
-            );
+        weapons["laser"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<LaserShot>(
+                    renderer, position, angle);
+            }
+        };
+
+
+        //ENEMY_SHOTS
+        weapons["bomb"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BombShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["bullet"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BulletShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["ray"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<RayShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["enemy_rocket"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<EnemyRocketShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["spinning_bullet"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<SpinningBulletShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["wave"] = {
+            0.08f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<WaveShot>(
+                    renderer, position, angle);
+            }
         };
     }
 
 public:
-    // Делаем методы публичными!
-    static WeaponFactory& get_instance() {
-        static WeaponFactory instance;
+    // Единая точка доступа (Синглтон)
+    static WeaponSystem& get_instance() {
+        static WeaponSystem instance;
         return instance;
     }
 
+    // 1. Выстрел (создание снаряда)
     std::unique_ptr<Shot> create_shot(
-        const std::string& shot_name,
+        const std::string& name,
         SDL_Renderer* renderer,
         const SDL_FRect& position,
-        double angle) {
-
-        auto it = creators.find(shot_name);
-        if (it != creators.end()) {
-            return it->second(renderer, position, angle);
+        double angle) 
+    {
+        auto it = weapons.find(name);
+        if (it != weapons.end() && it->second.create) {
+            return it->second.create(renderer, position, angle);
         }
 
-        std::cerr << "Warning: Weapon type '" << shot_name << "' not found!" << std::endl;
+        std::cerr << "Warning: Weapon type '" << name << "' not found or not initialized!" << std::endl;
         return nullptr;
     }
 
-    bool has_weapon(const std::string& weapon_name) const {
-        return creators.contains(weapon_name);
+    // 2. Получение интервала атаки
+    float get_interval_by_name(const std::string& name) const {
+        auto it = weapons.find(name);
+        if (it != weapons.end()) {
+            return it->second.attack_interval;
+        }
+        return 1.0f; // Дефолтный интервал, если имя не найдено
     }
 
-    WeaponFactory(const WeaponFactory&) = delete;
-    WeaponFactory& operator=(const WeaponFactory&) = delete;
+    // 3. Проверка существования пушки
+    bool has_weapon(const std::string& name) const {
+        return weapons.contains(name);
+    }
+
+    WeaponSystem(const WeaponSystem&) = delete;
+    WeaponSystem& operator=(const WeaponSystem&) = delete;
 };
 
-
-#endif //SPACE_ADVENTURE_WEAPONSYSTEM_H
+#endif //SPACE_ADVENTURE_WEAPONSYSTEM_HPP

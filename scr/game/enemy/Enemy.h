@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 #include "../GameEvent.h"
-#include "../weapon/WeaponService.hpp"
+#include "../weapon/WeaponSystem.hpp"
 
 class Enemy {
 private:

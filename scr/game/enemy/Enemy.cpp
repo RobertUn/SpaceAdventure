@@ -22,7 +22,7 @@ Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
       health(health) {
 
     init_enemy(player_position, file_path);
-    attack_interval = WeaponService::get_attack_interval_by_type(enemy_weapon_type);
+    attack_interval = WeaponSystem::get_instance().get_interval_by_name(enemy_weapon_type);
 }
 
 void Enemy::init_enemy(const SDL_FRect& player_position, const char* file_path) {

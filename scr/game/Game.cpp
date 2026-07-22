@@ -8,17 +8,17 @@
 #include <iostream>
 #include <random>
 
-#include "enemy/MobsFactory.hpp"
+#include "enemy/MobsSystem.hpp"
 
 Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : renderer(renderer),
-        window_width(window_width), window_height(window_height) {
+                                                                          window_width(window_width), window_height(window_height) {
     player = std::make_unique<Player>(renderer);
     background = std::make_unique<Background>(renderer);
 }
 
 void Game::spawn_shot(const GameEvent& event) {
     std::unique_ptr<Shot> new_shot;
-    auto& factory = WeaponFactory::get_instance();
+    auto& factory = WeaponSystem::get_instance();
 
     if (event.type == GameEventType::SPAWN_PLAYER_BULLET) {
         new_shot = factory.create_shot(
@@ -43,7 +43,7 @@ void Game::spawn_shot(const GameEvent& event) {
 
 void Game::spawn_enemy() {
     std::unique_ptr<Enemy> new_enemy;
-    auto& factory = MobsFactory::get_instance();
+    auto& factory = MobsSystem::get_instance();
 
     std::random_device rd;
     std::mt19937 gen(rd());

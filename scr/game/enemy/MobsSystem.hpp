@@ -13,12 +13,12 @@
 
 
 //for test 2 enemy
-class MobsFactory {
+class MobsSystem {
 private:
     std::array<std::function<std::unique_ptr<Enemy>(SDL_Renderer* renderer,
             const SDL_FRect& player_position, std::vector<GameEvent>* event_queue)>, 6> creators;
 
-    MobsFactory() {
+    MobsSystem() {
         register_all_mobs();
     }
 
@@ -52,8 +52,8 @@ private:
     }
 
 public:
-    static MobsFactory& get_instance() {
-        static MobsFactory instance;
+    static MobsSystem& get_instance() {
+        static MobsSystem instance;
         return instance;
     }
 
@@ -68,8 +68,8 @@ public:
         return nullptr;
     }
 
-    MobsFactory(const MobsFactory&) = delete;
-    MobsFactory& operator=(const MobsFactory&) = delete;
+    MobsSystem(const MobsSystem&) = delete;
+    MobsSystem& operator=(const MobsSystem&) = delete;
 };
 
 #endif //SPACE_ADVENTURE_MOBSSYSTEM_HPP

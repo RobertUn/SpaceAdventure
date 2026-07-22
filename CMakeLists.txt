@@ -27,8 +27,7 @@ add_executable(Space_Adventure
         scr/game/enemy/Enemy.h
         scr/game/enemy/Mobs.cpp
         scr/game/enemy/Mobs.h
-        scr/game/enemy/MobsFactory.hpp
-        scr/game/Weapon/WeaponService.hpp
+        scr/game/enemy/MobsSystem.hpp
         scr/game/player/HUD.cpp
         scr/game/player/HUD.h
 )

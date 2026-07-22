@@ -28,11 +28,11 @@ protected:
     float life_time = 7.0f;
     bool is_shot_dead = false;
 
-    void init_shot(const SDL_FRect& player_position, const char* file_path);
+    void init_shot(const SDL_FRect& source_position, const char* file_path);
 
 public:
-    Shot(SDL_Renderer *renderer, const SDL_FRect& player_position, double degrees,
-         const char* file_path, float width, float height, float total_frame,
+    Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
+         const char* file_path, float width, float height, int total_frame,
          float speed, float damage);
     virtual ~Shot();
 
@@ -49,25 +49,57 @@ public:
 };
 
 
+//PLAYER_SHOTS
 class BasicShot : public Shot {
 public:
-    BasicShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+    BasicShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 class PlasmaShot : public Shot {
 public:
-    PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+    PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 class RocketShot : public Shot {
 public:
-    RocketShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+    RocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 class LaserShot : public Shot {
 public:
-    LaserShot(SDL_Renderer* renderer, const SDL_FRect& player_position, double degrees, const char* file_path);
+    LaserShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
+
+//ENEMY_SHOTS
+class BombShot : public Shot {
+public:
+    BombShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class BulletShot : public Shot {
+public:
+    BulletShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class RayShot : public Shot {
+public:
+    RayShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class EnemyRocketShot : public Shot {
+public:
+    EnemyRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class SpinningBulletShot : public Shot {
+public:
+    SpinningBulletShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class WaveShot : public Shot {
+public:
+    WaveShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
 
 #endif //SPACE_ADVENTURE_SHOT_H
