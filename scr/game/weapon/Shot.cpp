@@ -8,10 +8,10 @@
 #include <SDL3_image/SDL_image.h>
 
 Shot::Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
-           const char* file_path, float width, float height, int total_frame,
+           const char* file_path, float width, float height, int total_frame, int size_frame,
            float speed, float damage)
     : renderer(renderer), shot_angle(degrees), shot_texture_width(width),
-      shot_texture_height(height), total_frame(total_frame), speed(speed), damage(damage)  {
+      shot_texture_height(height), total_frame(total_frame), size_frame(size_frame), speed(speed), damage(damage)  {
 
     init_shot(source_position, file_path);
 }
@@ -63,10 +63,10 @@ void Shot::draw_shot(float camera_x, float camera_y) {
 
         // ВНИМАНИЕ!!! РАЗМЕР ТЕКСТУРЫ В shot_position И ЗДЕСЬ РАЗНЫЕ ВЕЩИ! ЗДЕСЬ РЕЧЬ ИДЕТ О РАЗМЕРЕ СПРАЙТА ТЕКСТУРЫ ДЛЯ ОТОБРАЖЕНИЯ АНИМАЦИИ
         SDL_FRect sprite_rect;
-        sprite_rect.x = static_cast<float>(current_frame * 32);
+        sprite_rect.x = static_cast<float>(current_frame * size_frame);
         sprite_rect.y = 0;
-        sprite_rect.w = 32;
-        sprite_rect.h = 32;
+        sprite_rect.w = static_cast<float>(size_frame);
+        sprite_rect.h = static_cast<float>(size_frame);
 
         SDL_RenderTextureRotated(renderer, shot_texture, &sprite_rect, &screen_pos, shot_angle, nullptr, SDL_FLIP_NONE);
     }
@@ -77,60 +77,68 @@ void Shot::draw_shot(float camera_x, float camera_y) {
 BasicShot::BasicShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png",
-        32.0f, 32.0f, 4, 800.0f, 15.0f) {
+        96.0f, 96.0f, 4, 32, 1100.0f, 15.0f) {
 }
 
 PlasmaShot::PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png",
-        256.0f, 256.0f, 10, 1000.0f, 100.0f) {
+        120.0f, 120.0f, 10, 32, 600.0f, 80.0f) {
 }
 
-RocketShot::RocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
+PlayerRocketShot::PlayerRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png",
-        64.0f, 64.0f, 3, 500.0f, 60.0f) {
+        128.0f, 128.0f, 3, 32, 750.0f, 55.0f) {
 }
 
 LaserShot::LaserShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png",
-        64.0f, 64.0f, 8, 1500.0f, 8.0f) {
+        16.0f, 128.0f, 8, 32, 1500.0f, 16.0f) {
 }
 
 //ENEMY_SHOTS
 BombShot::BombShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/entities/Enemy ship weapons/Bomb.png",
-        96.0f, 96.0f, 16, 500.0f, 10.0f) {
-}
-
-BulletShot::BulletShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
-    Shot(renderer, source_position, degrees,
-        "../assets/entities/Enemy ship weapons/Bullet.png",
-        96.0f, 96.0f, 8, 1500.0f, 150.0f) {
+        64.0f, 64.0f, 16, 16, 900.0f, 25.0f) {
 }
 
 RayShot::RayShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/entities/Enemy ship weapons/Ray.png",
-        96.0f, 96.0f, 4, 1500.0f, 150.0f) {
+        16.0f, 160.0f, 4, 19, 1750.0f, 15.0f) {
 }
 
 EnemyRocketShot::EnemyRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/entities/Enemy ship weapons/Rocket.png",
-        96.0f, 96.0f, 6, 1500.0f, 150.0f) {
+        48.0f, 80.0f, 3, 32, 1600.0f, 20.0f) {
 }
 
 SpinningBulletShot::SpinningBulletShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/entities/Enemy ship weapons/Spinning Bullet.png",
-        96.0f, 96.0f, 8, 1500.0f, 150.0f) {
+        56.0f, 56.0f, 8, 8, 1500.0f, 12.0f) {
 }
 
 WaveShot::WaveShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/entities/Enemy ship weapons/Wave.png",
-        96.0f, 96.0f, 6, 1500.0f, 150.0f) {
+        128.0f, 48.0f, 6, 64, 750.0f, 18.0f) {
+}
+
+
+//BOSS_SHOTS
+BossRocketShot::BossRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
+    Shot(renderer, source_position, degrees,
+        "../assets/entities/Enemy ship weapons/Rocket.png",
+        144.0f, 240.0f, 3, 32, 900.0f, 60.0f) {
+}
+
+BossWaveShot::BossWaveShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
+    Shot(renderer, source_position, degrees,
+        "../assets/entities/Enemy ship weapons/Wave.png",
+        384.0f, 144.0f, 6, 64, 350.0f, 40.0f) {
 }

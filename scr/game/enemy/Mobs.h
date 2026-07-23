@@ -40,5 +40,16 @@ public:
     Torpedo(SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue);
 };
 
+//BOSS
+class BattleCruiser : public Enemy {
+public:
+    BattleCruiser(SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue);
+};
+
+class Dreadnought : public Enemy {
+public:
+    Dreadnought(SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue);
+};
+
 
 #endif //SPACE_ADVENTURE_MOBS_H

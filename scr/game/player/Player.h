@@ -22,7 +22,7 @@ private:
     SDL_FRect player_position = {0, 0, 144, 144};;
     double player_angle;
     float player_health = 100;
-    float player_speed = 1000;
+    float player_speed = 1200;
 
     std::string current_weapon_type;
     float attack_interval;

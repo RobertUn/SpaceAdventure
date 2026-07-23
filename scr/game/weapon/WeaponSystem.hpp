@@ -35,23 +35,23 @@ private:
         };
 
         weapons["plasma"] = {
-            1.1f, // attack_interval
+            0.8f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<PlasmaShot>(
                     renderer, position, angle);
             }
         };
 
-        weapons["rocket"] = {
-            0.6f, // attack_interval
+        weapons["player_rocket"] = {
+            0.5f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-                return std::make_unique<RocketShot>(
+                return std::make_unique<PlayerRocketShot>(
                     renderer, position, angle);
             }
         };
 
         weapons["laser"] = {
-            0.08f, // attack_interval
+            0.2f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<LaserShot>(
                     renderer, position, angle);
@@ -61,23 +61,15 @@ private:
 
         //ENEMY_SHOTS
         weapons["bomb"] = {
-            0.08f, // attack_interval
+            1.5f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<BombShot>(
                     renderer, position, angle);
             }
         };
 
-        weapons["bullet"] = {
-            0.08f, // attack_interval
-            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
-                return std::make_unique<BulletShot>(
-                    renderer, position, angle);
-            }
-        };
-
         weapons["ray"] = {
-            0.08f, // attack_interval
+            2.2f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<RayShot>(
                     renderer, position, angle);
@@ -85,7 +77,7 @@ private:
         };
 
         weapons["enemy_rocket"] = {
-            0.08f, // attack_interval
+            1.5f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<EnemyRocketShot>(
                     renderer, position, angle);
@@ -93,7 +85,7 @@ private:
         };
 
         weapons["spinning_bullet"] = {
-            0.08f, // attack_interval
+            1.2f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<SpinningBulletShot>(
                     renderer, position, angle);
@@ -101,9 +93,27 @@ private:
         };
 
         weapons["wave"] = {
-            0.08f, // attack_interval
+            1.9f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
                 return std::make_unique<WaveShot>(
+                    renderer, position, angle);
+            }
+        };
+
+
+        //BOSS_SHOTS
+        weapons["boss_rocket"] = {
+            0.4f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BossRocketShot>(
+                    renderer, position, angle);
+            }
+        };
+
+        weapons["boss_wave"] = {
+            0.25f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BossWaveShot>(
                     renderer, position, angle);
             }
         };

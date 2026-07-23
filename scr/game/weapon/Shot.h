@@ -17,6 +17,7 @@ protected:
     float shot_texture_height;
     double shot_angle;
     int total_frame;
+    int size_frame;
     int current_frame = 0;
     float frame_duration = 0.3f;
     float timer = 0.0f;
@@ -32,7 +33,7 @@ protected:
 
 public:
     Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
-         const char* file_path, float width, float height, int total_frame,
+         const char* file_path, float width, float height, int total_frame, int size_frame,
          float speed, float damage);
     virtual ~Shot();
 
@@ -60,9 +61,9 @@ public:
     PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
-class RocketShot : public Shot {
+class PlayerRocketShot : public Shot {
 public:
-    RocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+    PlayerRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 class LaserShot : public Shot {
@@ -75,11 +76,6 @@ public:
 class BombShot : public Shot {
 public:
     BombShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
-};
-
-class BulletShot : public Shot {
-public:
-    BulletShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 class RayShot : public Shot {
@@ -100,6 +96,18 @@ public:
 class WaveShot : public Shot {
 public:
     WaveShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+
+//BOSS_SHOTS
+class BossRocketShot : public Shot {
+public:
+    BossRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
+};
+
+class BossWaveShot : public Shot {
+public:
+    BossWaveShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees);
 };
 
 #endif //SPACE_ADVENTURE_SHOT_H

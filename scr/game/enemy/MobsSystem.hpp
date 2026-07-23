@@ -16,7 +16,7 @@
 class MobsSystem {
 private:
     std::array<std::function<std::unique_ptr<Enemy>(SDL_Renderer* renderer,
-            const SDL_FRect& player_position, std::vector<GameEvent>* event_queue)>, 6> creators;
+            const SDL_FRect& player_position, std::vector<GameEvent>* event_queue)>, 8> creators;
 
     MobsSystem() {
         register_all_mobs();
@@ -47,6 +47,15 @@ private:
             [](SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue) {
                 return std::make_unique<Torpedo>(
                     renderer, player_position, event_queue);
+            },
+            //boss
+            [](SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue) {
+                return std::make_unique<BattleCruiser>(
+                    renderer, player_position, event_queue);
+            },
+            [](SDL_Renderer* renderer, const SDL_FRect& player_position, std::vector<GameEvent>* event_queue) {
+                return std::make_unique<Dreadnought>(
+                    renderer, player_position, event_queue);
             }
         };
     }
@@ -60,7 +69,7 @@ public:
     std::unique_ptr<Enemy> create_mob(int mod_index, SDL_Renderer* renderer,
         const SDL_FRect& player_position, std::vector<GameEvent>* event_queue) {
 
-        if (mod_index >= 0 && mod_index < 6) {
+        if (mod_index >= 0 && mod_index < 8) {
             auto it = creators[mod_index](renderer, player_position, event_queue);
             return it;
         }

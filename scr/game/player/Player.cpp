@@ -11,7 +11,7 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 
-    current_weapon_type = "laser";
+    current_weapon_type = "player_rocket";
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
 }
 
