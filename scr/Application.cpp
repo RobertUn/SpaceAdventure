@@ -45,15 +45,29 @@ SDL_AppResult Application::SDL_AppIterate() {
     float delta_time = (current_time - last_time) / 1000000000.0f;
     last_time = current_time;
 
+    // очищаем прошлый кадр
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+
     game->update(delta_time);
     game->draw_game();
 
     SDL_RenderPresent(renderer);
-    SDL_RenderClear(renderer);
+
     return SDL_APP_CONTINUE;
 }
 
 void Application::SDL_AppQuit(SDL_AppResult result) {
-    // SDL will clean up the window/renderer for us.
-    std::cout << "Game Quit" << std::endl;
+    game.reset();
+
+    if (renderer) {
+        SDL_DestroyRenderer(renderer);
+        renderer = nullptr;
+    }
+    if (window) {
+        SDL_DestroyWindow(window);
+        window = nullptr;
+    }
+
+    std::cout << "Game Quit cleanly" << std::endl;
 }

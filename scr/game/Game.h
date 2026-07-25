@@ -39,15 +39,18 @@ private:
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
 
+    void update_collisions();
+    void update_player_move(float delta_time);
+    void update_clen();
+
 public:
     Game(SDL_Renderer *renderer, int window_width, int window_height);
     ~Game() = default;
 
-    void handle_event(SDL_Event *event);
-
     void update(float delta_time);
     void process_events();
-    void draw_game();
+    void handle_event(SDL_Event *event) const;
+    void draw_game() const;
 };
 
 #endif //SPACE_ADVENTURE_GAME_H

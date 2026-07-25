@@ -15,11 +15,10 @@ Background::Background(SDL_Renderer *renderer) : renderer(renderer) {
 }
 
 Background::~Background() {
-    SDL_DestroyTexture(background_texture_1);
-    SDL_DestroyTexture(background_texture_2);
-    SDL_DestroyTexture(background_texture_3);
-    SDL_DestroyTexture(background_texture_4);
-
+    if (background_texture_1) SDL_DestroyTexture(background_texture_1);
+    if (background_texture_2) SDL_DestroyTexture(background_texture_2);
+    if (background_texture_3) SDL_DestroyTexture(background_texture_3);
+    if (background_texture_4) SDL_DestroyTexture(background_texture_4);
 }
 
 void Background::draw_background(float camera_x, float camera_y) {

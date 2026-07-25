@@ -93,13 +93,20 @@ SDL_FRect Player::get_position() const {
     return player_position;
 }
 
-WeaponType Player::get_current_weapon() const {
-    return current_weapon_type;
+double Player::get_player_angle() const {
+    return player_angle;
 }
 
-void Player::set_current_weapon(const WeaponType new_weapon) {
-    current_weapon_type = new_weapon;
-    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+float Player::get_texture_radius() const {
+    return ((player_position.h + player_position.w) / 4.0f) * 0.7f;
+}
+
+SDL_FPoint Player::get_texture_center() const {
+    return SDL_FPoint{ player_position.x + (player_position.w / 2.0f), player_position.y + (player_position.h / 2.0f) };
+}
+
+WeaponType Player::get_current_weapon() const {
+    return current_weapon_type;
 }
 
 bool Player::is_weapon_unlocked(const WeaponType weapon) {
@@ -112,6 +119,7 @@ void Player::unlocked_weapon(const WeaponType weapon) {
     }
 }
 
-double Player::get_player_angle() const {
-    return player_angle;
+void Player::set_current_weapon(const WeaponType new_weapon) {
+    current_weapon_type = new_weapon;
+    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
 }

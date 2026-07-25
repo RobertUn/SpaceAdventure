@@ -57,47 +57,7 @@ void Game::spawn_enemy() {
     }
 }
 
-void Game::draw_game() {
-    background->draw_background(camera_x, camera_y);
-    player->draw_player(camera_x, camera_y);
-    hotbar->draw_hotbar(player->get_current_weapon());
-
-    for (auto& player_shot : player_shots) {
-        player_shot->draw_shot(camera_x, camera_y);
-    }
-
-    for (auto& enemy : enemies) {
-        enemy->draw_enemy(camera_x, camera_y);
-    }
-    for (auto& enemy_shot : enemies_shots) {
-        enemy_shot->draw_shot(camera_x, camera_y);
-    }
-}
-
-void Game::update(float delta_time) {
-    player->update(delta_time, event_queue);
-    background->update(camera_x, camera_y);
-
-    for (auto& player_shot : player_shots) {
-        player_shot->update(delta_time);
-    }
-
-    for (auto& enemy : enemies) {
-        enemy->update(delta_time, player->get_position());
-    }
-    for (auto& enemy_shot : enemies_shots) {
-        enemy_shot->update(delta_time);
-    }
-
-    enemy_spawn_timer += delta_time;
-    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
-        spawn_enemy();
-        enemy_spawn_timer -= enemy_spawn_cooldown;
-    }
-
-    process_events();
-
-
+void Game::update_collisions() {
     //collisions
     for (auto& player_shot : player_shots) {
         if (player_shot->is_dead()) { continue; }
@@ -143,8 +103,9 @@ void Game::update(float delta_time) {
             }
         }
     }
+}
 
-
+void Game::update_player_move(float delta_time) {
     //move
     SDL_FRect player_pos = player->get_position();
 
@@ -152,8 +113,9 @@ void Game::update(float delta_time) {
     float target_y = player_pos.y + (player_pos.h / 2.0f) - (static_cast<float>(window_height) / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
+}
 
-
+void Game::update_clen() {
     //clear
     player_shots.erase(
         std::ranges::remove_if(player_shots,
@@ -183,6 +145,34 @@ void Game::update(float delta_time) {
     );
 }
 
+void Game::update(float delta_time) {
+    player->update(delta_time, event_queue);
+    background->update(camera_x, camera_y);
+
+    for (auto& player_shot : player_shots) {
+        player_shot->update(delta_time);
+    }
+
+    for (auto& enemy : enemies) {
+        enemy->update(delta_time, player->get_position());
+    }
+    for (auto& enemy_shot : enemies_shots) {
+        enemy_shot->update(delta_time);
+    }
+
+    enemy_spawn_timer += delta_time;
+    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
+        spawn_enemy();
+        enemy_spawn_timer -= enemy_spawn_cooldown;
+    }
+
+    process_events();
+
+    update_collisions();
+    update_player_move(delta_time);
+    update_clen();
+}
+
 void Game::process_events() {
     for (const auto& event : event_queue) {
         switch (event.event_type) {
@@ -200,11 +190,28 @@ void Game::process_events() {
     event_queue.clear();
 }
 
-void Game::handle_event(SDL_Event *event) {
+void Game::handle_event(SDL_Event *event) const {
     if (event->key.key == SDLK_ESCAPE) {
         return;
         // обработка паузы
     }
     //player->handle_event(event);
     hotbar->handle_event(event);
+}
+
+void Game::draw_game() const {
+    background->draw_background(camera_x, camera_y);
+    player->draw_player(camera_x, camera_y);
+    hotbar->draw_hotbar(player->get_current_weapon());
+
+    for (auto& player_shot : player_shots) {
+        player_shot->draw_shot(camera_x, camera_y);
+    }
+
+    for (auto& enemy : enemies) {
+        enemy->draw_enemy(camera_x, camera_y);
+    }
+    for (auto& enemy_shot : enemies_shots) {
+        enemy_shot->draw_shot(camera_x, camera_y);
+    }
 }

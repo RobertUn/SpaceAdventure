@@ -39,15 +39,16 @@ public:
 
     SDL_FRect get_position() const;
     double get_player_angle() const;
-    float get_texture_radius() const { return ((player_position.h + player_position.w) / 4.0f) * 0.7f; }
-    SDL_FPoint get_texture_center() const { return SDL_FPoint{ player_position.x + (player_position.w / 2.0f), player_position.y + (player_position.h / 2.0f) }; }
+    float get_texture_radius() const;
+    float get_health() const { return player_health; }
+    SDL_FPoint get_texture_center() const;
     WeaponType get_current_weapon() const;
-    void set_current_weapon(WeaponType new_weapon);
     static bool is_weapon_unlocked(WeaponType weapon);
-    static void unlocked_weapon(WeaponType weapon);
 
     void take_damage(float damage) { player_health -= damage; }
-    float get_health() const { return player_health; }
+    static void unlocked_weapon(WeaponType weapon);
+    void set_current_weapon(WeaponType new_weapon);
+
 };
 
 
