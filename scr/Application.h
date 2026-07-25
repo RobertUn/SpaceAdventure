@@ -21,8 +21,6 @@ private:
 
     std::unique_ptr<Game> game;
 
-    void draw_backgroung();
-
 public:
     Application() = default;
     ~Application() = default;

@@ -28,8 +28,8 @@ add_executable(Space_Adventure
         scr/game/enemy/Mobs.cpp
         scr/game/enemy/Mobs.h
         scr/game/enemy/MobsSystem.hpp
-        scr/game/player/HUD.cpp
-        scr/game/player/HUD.h
+        scr/game/player/HotBar.cpp
+        scr/game/player/HotBar.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

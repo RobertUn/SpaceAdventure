@@ -14,13 +14,14 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
                                                                           window_width(window_width), window_height(window_height) {
     player = std::make_unique<Player>(renderer);
     background = std::make_unique<Background>(renderer);
+    hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
 }
 
 void Game::spawn_shot(const GameEvent& event) {
     std::unique_ptr<Shot> new_shot;
     auto& factory = WeaponSystem::get_instance();
 
-    if (event.type == GameEventType::SPAWN_PLAYER_BULLET) {
+    if (event.event_type == GameEventType::SPAWN_PLAYER_BULLET) {
         new_shot = factory.create_shot(
             player->get_current_weapon(),
             renderer,
@@ -29,9 +30,9 @@ void Game::spawn_shot(const GameEvent& event) {
         );
         player_shots.push_back(std::move(new_shot));
     }
-    else if (event.type == GameEventType::SPAWN_ENEMY_BULLET) {
+    else if (event.event_type == GameEventType::SPAWN_ENEMY_BULLET) {
         new_shot = factory.create_shot(
-            event.string_data,
+            event.weapon_type,
             renderer,
             event.rect_data,
             event.double_data
@@ -59,6 +60,7 @@ void Game::spawn_enemy() {
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
+    hotbar->draw_hotbar(player->get_current_weapon());
 
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);
@@ -183,10 +185,13 @@ void Game::update(float delta_time) {
 
 void Game::process_events() {
     for (const auto& event : event_queue) {
-        switch (event.type) {
+        switch (event.event_type) {
             case GameEventType::SPAWN_PLAYER_BULLET:
             case GameEventType::SPAWN_ENEMY_BULLET:
                 spawn_shot(event);
+                break;
+            case GameEventType::PLAYER_SWAP_WEAPON:
+                if (weapon_unlocked_list[event.weapon_type].is_unlocked) { player->set_current_weapon(event.weapon_type); }
                 break;
             default:
                 break;
@@ -200,5 +205,6 @@ void Game::handle_event(SDL_Event *event) {
         return;
         // обработка паузы
     }
-    player->handle_event(event);
+    //player->handle_event(event);
+    hotbar->handle_event(event);
 }

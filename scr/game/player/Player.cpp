@@ -11,7 +11,7 @@ Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 
-    current_weapon_type = "player_rocket";
+    current_weapon_type = WeaponType::Basic;
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
 }
 
@@ -55,7 +55,7 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
 
     if (SDL_GetMouseState(nullptr, nullptr) && SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && attack_timer >= attack_interval) {
         GameEvent shot_event;
-        shot_event.type = GameEventType::SPAWN_PLAYER_BULLET;
+        shot_event.event_type = GameEventType::SPAWN_PLAYER_BULLET;
         shot_event.rect_data = player_position;
 
         events.push_back(shot_event);
@@ -89,8 +89,27 @@ void Player::draw_player(float camera_x, float camera_y) {
     }
 }
 
-SDL_FRect Player::get_position() {
+SDL_FRect Player::get_position() const {
     return player_position;
+}
+
+WeaponType Player::get_current_weapon() const {
+    return current_weapon_type;
+}
+
+void Player::set_current_weapon(const WeaponType new_weapon) {
+    current_weapon_type = new_weapon;
+    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+}
+
+bool Player::is_weapon_unlocked(const WeaponType weapon) {
+    return weapon_unlocked_list[weapon].is_unlocked;
+}
+
+void Player::unlocked_weapon(const WeaponType weapon) {
+    if (weapon_unlocked_list.contains(weapon)) {
+        weapon_unlocked_list[weapon].is_unlocked = true;
+    }
 }
 
 double Player::get_player_angle() const {

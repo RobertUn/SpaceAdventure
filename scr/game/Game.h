@@ -9,6 +9,7 @@
 #include "background/Background.h"
 #include "enemy/Mobs.h"
 #include "weapon/WeaponSystem.hpp"
+#include "player/HotBar.h"
 #include <memory>
 #include <vector>
 
@@ -20,6 +21,7 @@ private:
 
     std::unique_ptr<Background> background;
     std::unique_ptr<Player> player;
+    std::unique_ptr<HotBar> hotbar;
     std::vector<std::unique_ptr<Shot>> player_shots;
     std::vector<std::unique_ptr<Shot>> enemies_shots;
 

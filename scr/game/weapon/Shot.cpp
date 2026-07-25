@@ -83,7 +83,7 @@ BasicShot::BasicShot(SDL_Renderer* renderer, const SDL_FRect& source_position, d
 PlasmaShot::PlasmaShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png",
-        120.0f, 120.0f, 10, 32, 600.0f, 80.0f) {
+        160.0f, 160.0f, 10, 32, 600.0f, 80.0f) {
 }
 
 PlayerRocketShot::PlayerRocketShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :

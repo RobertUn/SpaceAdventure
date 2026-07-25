@@ -10,11 +10,11 @@
 
 Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
              std::vector<GameEvent>* event_queue,
-             std::string weapon_type, const char* file_path,
+             WeaponType weapon_type, const char* file_path,
              float width, float height, float total_frame, float speed, float health)
     : renderer(renderer),
       event_queue(event_queue),
-      enemy_weapon_type(std::move(weapon_type)),
+      enemy_weapon_type(weapon_type),
       enemy_texture_width(width),
       enemy_texture_height(height),
       total_frame(total_frame),
@@ -87,11 +87,11 @@ void Enemy::draw_enemy(float camera_x, float camera_y) {
 void Enemy::shoot() {
     if (!event_queue) { return; }
 
-    GameEvent event;
-    event.type = GameEventType::SPAWN_ENEMY_BULLET;
-    event.rect_data = enemy_position;
-    event.double_data = enemy_angle;
-    event.string_data = enemy_weapon_type;
+    GameEvent shot_event;
+    shot_event.event_type = GameEventType::SPAWN_ENEMY_BULLET;
+    shot_event.rect_data = enemy_position;
+    shot_event.double_data = enemy_angle;
+    shot_event.weapon_type = enemy_weapon_type;
 
-    event_queue->push_back(event);
+    event_queue->push_back(shot_event);
 }

@@ -6,10 +6,6 @@
 #include <iostream>
 #include "game/Game.h"
 
-void Application::draw_backgroung() {
-    std::cout << "Game Draw" << std::endl;
-}
-
 SDL_AppResult Application::SDL_AppInit() {
     if (SDL_Init(SDL_INIT_VIDEO) == false) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't initialize SDL!", SDL_GetError(), nullptr);
