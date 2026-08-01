@@ -35,7 +35,7 @@ void HotBar::draw_hotbar(WeaponType current_player_weapon) {
     for (int i = 0; i < weapon_icon_texture.size(); i++) {
         SDL_FRect current_icon_position = {hotbar_start_position.x + static_cast<float>(i) * (slot_size + padding),
             hotbar_start_position.y, hotbar_start_position.w, hotbar_start_position.h};
-        if (weapon_unlocked_list[weapon_icon_texture[i].weapon_type].is_unlocked) {
+        if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, weapon_icon_texture[i].weapon_type)->is_unlocked) {
             if (weapon_icon_texture[i].weapon_type == current_player_weapon) {
                 SDL_RenderTexture(renderer, select_icon_texture, nullptr, &current_icon_position);
             }

@@ -7,29 +7,7 @@
 #include <memory>
 #include <unordered_map>
 #include "Shot.h"
-#include <map>
-
-enum class WeaponType {
-    //player
-    Basic, Plasma, PlayerRocket, Laser,
-    //enemy
-    Bomb, Ray, EnemyRocket, SpinningBullet, Wave,
-    //boss
-    BossRocket, BossWave
-};
-
-//for player
-struct WeaponInfo {
-    bool is_unlocked;
-    char* upgrade_file_path;
-};
-
-inline std::map<WeaponType, WeaponInfo> weapon_unlocked_list = {
-    {WeaponType::Basic, WeaponInfo{true, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Auto cannon bullet.png"}},
-    {WeaponType::Plasma, WeaponInfo{true, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png"}},
-    {WeaponType::PlayerRocket, WeaponInfo{true, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png"}},
-    {WeaponType::Laser, WeaponInfo{false, "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png"}}
-};
+#include "../player/UpgradeDataManager.h"
 
 // Данные о конкретном типе оружия: интервал + лямбда-фабрика
 struct ShotConfig {

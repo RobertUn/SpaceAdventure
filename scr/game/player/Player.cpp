@@ -6,13 +6,14 @@
 #include <cmath>
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
-    player_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/Main Ship - Bases/Main Ship - Base - Full health.png");
+    current_weapon_type = WeaponType::Basic;
+    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+
+    player_texture = IMG_LoadTexture(
+        renderer, "../assets/player/Main Ship/Main Ship - Bases/Main Ship - Base - Full health.png");
     if (!player_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
-
-    current_weapon_type = WeaponType::Basic;
-    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
 }
 
 Player::~Player() {
@@ -110,12 +111,12 @@ WeaponType Player::get_current_weapon() const {
 }
 
 bool Player::is_weapon_unlocked(const WeaponType weapon) {
-    return weapon_unlocked_list[weapon].is_unlocked;
+    return UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, weapon)->is_unlocked;
 }
 
 void Player::unlocked_weapon(const WeaponType weapon) {
-    if (weapon_unlocked_list.contains(weapon)) {
-        weapon_unlocked_list[weapon].is_unlocked = true;
+    if (static_cast<size_t>(weapon) <= 3) {
+        UpgradeDataManager::get_instance().update_upgrade_info(UpgradeType::Weapon, weapon, true);
     }
 }
 

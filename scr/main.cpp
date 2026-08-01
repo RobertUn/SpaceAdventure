@@ -4,7 +4,6 @@
 #include "Application.h"
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char* argv[]) {
-    // Создаем экземпляр Application в куче и сохраняем в appstate
     auto* app = new Application();
     *appstate = app;
     return app->SDL_AppInit();

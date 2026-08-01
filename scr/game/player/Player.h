@@ -10,10 +10,12 @@
 #include <string>
 #include "../GameEvent.h"
 #include "../weapon/WeaponSystem.hpp"
+#include "UpgradeDataManager.h"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
 #include <map>
+#include "UpgradeDataManager.h"
 
 class Player {
 private:
@@ -21,7 +23,7 @@ private:
     SDL_Texture* player_texture = nullptr;
 
     SDL_FRect player_position = {0, 0, 160, 160};;
-    double player_angle;
+    double player_angle = 0.0;
     float player_health = 100;
     float player_speed = 1200;
 

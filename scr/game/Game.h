@@ -9,7 +9,7 @@
 #include "background/Background.h"
 #include "enemy/Mobs.h"
 #include "weapon/WeaponSystem.hpp"
-#include "player/HotBar.h"
+#include "hud/HotBar.h"
 #include <memory>
 #include <vector>
 

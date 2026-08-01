@@ -181,7 +181,7 @@ void Game::process_events() {
                 spawn_shot(event);
                 break;
             case GameEventType::PLAYER_SWAP_WEAPON:
-                if (weapon_unlocked_list[event.weapon_type].is_unlocked) { player->set_current_weapon(event.weapon_type); }
+                if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, event.weapon_type)->is_unlocked) { player->set_current_weapon(event.weapon_type); }
                 break;
             default:
                 break;
