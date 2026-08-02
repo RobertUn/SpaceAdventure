@@ -10,12 +10,12 @@
 #include <string>
 #include "../GameEvent.h"
 #include "../weapon/WeaponSystem.hpp"
-#include "UpgradeDataManager.h"
+#include "UpgradeDataManager.hpp"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
 #include <map>
-#include "UpgradeDataManager.h"
+#include "UpgradesManager.h"
 
 class Player {
 private:
@@ -27,9 +27,15 @@ private:
     float player_health = 100;
     float player_speed = 1200;
 
-    WeaponType current_weapon_type;
+    WeaponType current_weapon_type = WeaponType::Basic;
+    EngineType current_engine_type = EngineType::Basic;
+    ShieldType current_shield_type = ShieldType::Basic;
     float attack_interval;
     float attack_timer = 0.0f;
+
+    bool is_attacking = false;
+    bool is_moving = false;
+    UpgradesManager upgrades_manager;
 
 public:
     Player(SDL_Renderer *renderer);

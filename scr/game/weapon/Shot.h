@@ -19,7 +19,7 @@ protected:
     int total_frame;
     int size_frame;
     int current_frame = 0;
-    float frame_duration = 0.3f;
+    float frame_duration = 0.09f;
     float timer = 0.0f;
 
     float speed;

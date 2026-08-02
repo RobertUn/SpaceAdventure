@@ -11,7 +11,7 @@
 #include "../weapon/WeaponSystem.hpp"
 #include <vector>
 #include "../GameEvent.h"
-#include "../player/UpgradeDataManager.h"
+#include "../player/UpgradeDataManager.hpp"
 
 class HotBar {
 private:

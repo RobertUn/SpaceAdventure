@@ -6,14 +6,12 @@
 #define SPACE_ADVENTURE_WEAPONUPGRADE_H
 
 #include <SDL3/SDL_events.h>
-#include <SDL3/SDL_rect.h>
-#include <SDL3_image/SDL_image.h>
 #include <map>
-#include <concepts>
 #include <type_traits>
 #include <memory>
 #include <array>
 #include <optional>
+#include "iostream"
 
 enum class UpgradeType {
     Weapon, Engine, Shield
@@ -116,13 +114,13 @@ private:
     "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Auto Cannon.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Plasma,
         CreateUpgrade(true, 12, 48,
-    "../assets/player/Main ship weapons/Main ship weapon - Projectile - Big Space Gun.png"));
+    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Big Space Gun.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::PlayerRocket,
         CreateUpgrade(true, 17, 48,
-    "../assets/player/Main ship weapons/Main ship weapon - Projectile - Rocket.png"));
+    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Rockets.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
         CreateUpgrade(false, 14, 48,
-    "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png"));
+    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Zapper.png"));
 
         // Все двигатели
         set_upgrade_info(UpgradeType::Engine, EngineType::Basic,

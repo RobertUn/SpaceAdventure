@@ -5,8 +5,8 @@
 #include "Player.h"
 #include <cmath>
 
-Player::Player(SDL_Renderer *renderer) : renderer(renderer) {
-    current_weapon_type = WeaponType::Basic;
+Player::Player(SDL_Renderer *renderer) : renderer(renderer),
+    upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
 
     player_texture = IMG_LoadTexture(
@@ -40,14 +40,16 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
     if (keys[SDL_SCANCODE_D]) move_x += 1.0f;
 
     // НОРМАЛИЗАЦИЯ
-    if (move_x != 0.0f and move_y != 0.0f) {
+    if (move_x != 0.0f && move_y != 0.0f) {
         move_x *= 0.7071067f;
         move_y *= 0.7071067f;
     }
 
-    player_position.x += move_x * player_speed * delta_time;
-    player_position.y += move_y * player_speed * delta_time;
-
+    if (move_x != 0.0f || move_y != 0.0f) {
+        player_position.x += move_x * player_speed * delta_time;
+        player_position.y += move_y * player_speed * delta_time;
+        is_moving = true;
+    }
 
     //attack
     if (attack_timer < attack_interval) {
@@ -61,7 +63,14 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
 
         events.push_back(shot_event);
         attack_timer -= attack_interval;
+        is_attacking = true;
     }
+
+    //update upgrades
+    upgrades_manager.update(delta_time, is_attacking);
+
+    is_attacking = false;
+    is_moving = false;
 }
 
 void Player::draw_player(float camera_x, float camera_y) {
@@ -87,6 +96,7 @@ void Player::draw_player(float camera_x, float camera_y) {
         player_angle = radians * (180.0f / M_PI) + 90.0;
 
         SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+        upgrades_manager.draw_weapon(screen_pos, player_angle);
     }
 }
 
@@ -123,4 +133,5 @@ void Player::unlocked_weapon(const WeaponType weapon) {
 void Player::set_current_weapon(const WeaponType new_weapon) {
     current_weapon_type = new_weapon;
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+    upgrades_manager.swap_weapon_upgrade(current_weapon_type);
 }
