@@ -14,6 +14,8 @@ private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *weapon_texture = nullptr;
     SDL_Texture *engine_texture = nullptr;
+    SDL_Texture *engine_effects_idle_texture = nullptr;
+    SDL_Texture *engine_effects_powering_texture = nullptr;
     SDL_Texture *shield_texture = nullptr;
 
     WeaponType current_weapon_upgrade;

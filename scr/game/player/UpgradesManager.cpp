@@ -14,18 +14,26 @@ UpgradesManager::UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path);
     engine_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path);
+    engine_effects_idle_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path);
+    engine_effects_powering_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path);
     shield_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path);
 
-    if (!weapon_texture || !engine_texture || !shield_texture) {
+    if (!weapon_texture || !engine_texture || !engine_effects_idle_texture
+        || !engine_effects_powering_texture || !shield_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 }
 
 UpgradesManager::~UpgradesManager() {
-    if (weapon_texture && engine_texture && shield_texture) {
+    if (weapon_texture && engine_texture && engine_effects_idle_texture
+        && engine_effects_powering_texture && shield_texture) {
         SDL_DestroyTexture(weapon_texture);
         SDL_DestroyTexture(engine_texture);
+        SDL_DestroyTexture(engine_effects_idle_texture);
+        SDL_DestroyTexture(engine_effects_powering_texture);
         SDL_DestroyTexture(shield_texture);
     }
 }
@@ -36,10 +44,24 @@ void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path);
 }
 
+void UpgradesManager::swap_engine_upgrade(EngineType new_engine) {
+    current_engine_upgrade = new_engine;
+    engine_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path);
+    engine_effects_idle_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path);
+    engine_effects_powering_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path);
+}
+
+void UpgradesManager::swap_shield_upgrade(ShieldType new_shield) {
+    current_shield_upgrade = new_shield;
+    shield_texture = IMG_LoadTexture(renderer,
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path);
+}
+
 void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool is_player_moving) {
     if (is_player_attacking) { is_attack_animation = true; }
-    if (is_player_moving) { is_moving_animation = true; }
-
     if (is_attack_animation) {
         weapon_timer += delta_time;
         if (weapon_timer >= frame_duration) {
@@ -53,12 +75,20 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
         }
     }
 
+    if (is_player_moving != is_moving_animation) {
+        current_engine_frame = 0;
+        engine_timer = 0.0f;
+        is_moving_animation = is_player_moving;
+    }
+
     engine_timer += delta_time;
     if (engine_timer >= frame_duration) {
         engine_timer -= frame_duration;
         current_engine_frame++;
-        if (current_engine_frame >=
-            UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->total_frames) {
+        EngineEffects effects = UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade);
+
+        int max_frames = is_moving_animation ? effects.powering_total_frames : effects.idle_total_frames;
+        if (current_engine_frame >= max_frames) {
             current_engine_frame = 0;
         }
     }
@@ -77,12 +107,32 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
 void UpgradesManager::draw_weapon(SDL_FRect screen_pos, double player_angle) {
     if (weapon_texture) {
         SDL_FRect sprite_rect;
-        float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->size_frame;
-        sprite_rect.x = current_weapon_frame * size_frame;
+        const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->size_frame;
+        sprite_rect.x = static_cast<float>(current_weapon_frame) * size_frame;
         sprite_rect.y = 0;
         sprite_rect.w = size_frame;
         sprite_rect.h = size_frame;
 
         SDL_RenderTextureRotated(renderer, weapon_texture, &sprite_rect, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+    }
+}
+
+void UpgradesManager::draw_engine(SDL_FRect screen_pos, double player_angle) {
+    if (engine_texture && engine_effects_idle_texture) {
+        //engine
+        SDL_RenderTextureRotated(renderer, engine_texture, nullptr, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+
+        //engine effect
+        SDL_FRect sprite_rect;
+        EngineEffects effects = UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade);
+        float size_frame = is_moving_animation ? effects.size_powering_frame : effects.size_idle_frame;
+
+        sprite_rect.x = static_cast<float>(current_engine_frame) * size_frame;
+        sprite_rect.y = 0;
+        sprite_rect.w = size_frame;
+        sprite_rect.h = size_frame;
+
+        SDL_RenderTextureRotated(renderer, is_moving_animation ? engine_effects_powering_texture : engine_effects_idle_texture,
+            &sprite_rect, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
     }
 }

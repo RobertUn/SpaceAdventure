@@ -28,7 +28,7 @@ private:
     float player_speed = 1200;
 
     WeaponType current_weapon_type = WeaponType::Basic;
-    EngineType current_engine_type = EngineType::Basic;
+    EngineType current_engine_type = EngineType::Burst;
     ShieldType current_shield_type = ShieldType::Basic;
     float attack_interval;
     float attack_timer = 0.0f;

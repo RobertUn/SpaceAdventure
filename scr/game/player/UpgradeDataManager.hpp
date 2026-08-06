@@ -14,7 +14,7 @@
 #include "iostream"
 
 enum class UpgradeType {
-    Weapon, Engine, Shield
+    Weapon = 0, Engine = 1, Shield = 2
 };
 
 enum class WeaponType {
@@ -37,7 +37,7 @@ enum class ShieldType {
 struct UpgradeInfo {
     bool is_unlocked;
     int total_frames;
-    int size_frame;
+    float size_frame;
     char* upgrade_file_path;
 
     //необязательные параметры
@@ -48,6 +48,16 @@ struct UpgradeInfo {
     float damage_reduce_bonus = 0.0f;
     float score_bonus = 0.0f;
     float health_bonus = 0.0f;
+};
+
+struct EngineEffects {
+    char* idle_file_path;
+    int idle_total_frames;
+    float size_idle_frame;
+
+    char* powering_file_path;
+    int powering_total_frames;
+    float size_powering_frame;
 };
 
 struct PlayerUpgrades {
@@ -63,10 +73,12 @@ concept UpgradeSubtype = std::is_same_v<T, WeaponType> ||
 
 class UpgradeDataManager {
 private:
-    std::array<std::array<std::unique_ptr<UpgradeInfo>, 4>, 3> data;
+    std::array<std::array<std::unique_ptr<UpgradeInfo>, 4>, 3> upgrades_data;
+    std::array<EngineEffects, 4> engine_effects_data;
 
     UpgradeDataManager() {
         set_default_upgrade();
+        set_default_engines_effects();
     }
 
     ~UpgradeDataManager() = default;
@@ -79,10 +91,10 @@ private:
         return static_cast<size_t>(subtype);
     }
 
-    static std::unique_ptr<UpgradeInfo> CreateUpgrade(
+    static std::unique_ptr<UpgradeInfo> create_upgrade(
         bool unlocked,
         int frames,
-        int size,
+        float size,
         const char* path,
         float speed = 0.0f,
         float damage = 0.0f,
@@ -110,45 +122,55 @@ private:
     void set_default_upgrade() {
         // Все оружие
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Basic,
-        CreateUpgrade(true, 7, 48,
+        create_upgrade(true, 7, 48,
     "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Auto Cannon.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Plasma,
-        CreateUpgrade(true, 12, 48,
+        create_upgrade(true, 12, 48,
     "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Big Space Gun.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::PlayerRocket,
-        CreateUpgrade(true, 17, 48,
+        create_upgrade(true, 17, 48,
     "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Rockets.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
-        CreateUpgrade(false, 14, 48,
+        create_upgrade(false, 14, 48,
     "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Zapper.png"));
 
         // Все двигатели
         set_upgrade_info(UpgradeType::Engine, EngineType::Basic,
-            CreateUpgrade(true, 1, 48,
+            create_upgrade(true, 1, 48,
                 "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Base Engine.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Plasma,
-            CreateUpgrade(false, 1, 48,
+            create_upgrade(false, 1, 48,
                 "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Big Pulse Engine.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Burst,
-        CreateUpgrade(false, 1, 48,
+        create_upgrade(false, 1, 48,
             "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Burst Engine.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Supercharged,
-        CreateUpgrade(false, 1, 48,
+        create_upgrade(false, 1, 48,
             "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Supercharged Engine.png"));
 
         // Все щиты
         set_upgrade_info(UpgradeType::Shield, ShieldType::Basic,
-        CreateUpgrade(true, 10, 64,
+        create_upgrade(true, 10, 64,
             "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Front Shield.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Sphere,
-        CreateUpgrade(false, 6, 64,
+        create_upgrade(false, 6, 64,
             "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Front and Side Shield.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::God,
-        CreateUpgrade(false, 10, 64,
+        create_upgrade(false, 10, 64,
             "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Invincibility Shield.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Round,
-        CreateUpgrade(false, 12, 64,
+        create_upgrade(false, 12, 64,
             "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Round Shield.png"));
+    }
+    void set_default_engines_effects() {
+        engine_effects_data[0] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Base Engine - Idle.png", 3, 48,
+            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Base Engine - Powering.png", 4, 48};
+        engine_effects_data[1] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Big Pulse Engine - Idle.png", 4, 48,
+            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Big Pulse Engine - Powering.png", 4, 48};
+        engine_effects_data[2] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Burst Engine - Idle.png", 7, 48,
+            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Burst Engine - Powering.png", 6, 48};
+        engine_effects_data[3] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Supercharged Engine - Idle.png", 4, 48,
+            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Supercharged Engine - Powering.png", 4, 48};
     }
 
 public:
@@ -160,14 +182,24 @@ public:
     // Шаблонный метод для любого типа подтипа
     template<UpgradeSubtype T>
     const UpgradeInfo* get_upgrade_info(UpgradeType type, T subtype) const {
-        size_t typeIndex = static_cast<size_t>(type);
-        size_t subtypeIndex = get_subtype_index(subtype);
+        size_t type_index = static_cast<size_t>(type);
+        size_t subtype_index = get_subtype_index(subtype);
 
-        if (typeIndex >= data.size() || subtypeIndex >= data[typeIndex].size()) {
+        if (type_index >= upgrades_data.size() || subtype_index >= upgrades_data[type_index].size()) {
             return nullptr;
         }
 
-        return data[typeIndex][subtypeIndex].get();
+        return upgrades_data[type_index][subtype_index].get();
+    }
+
+    EngineEffects get_engine_effects_info(EngineType type) const {
+        size_t type_index = static_cast<size_t>(type);
+
+        if (type_index >= engine_effects_data.size()) {
+            return engine_effects_data[0];
+        }
+
+        return engine_effects_data[type_index];
     }
 
     template<UpgradeSubtype Weapon, UpgradeSubtype Engine, UpgradeSubtype Shield>
@@ -184,11 +216,11 @@ public:
         size_t type_index = static_cast<size_t>(type);
         size_t subtype_index = static_cast<size_t>(subtype);
 
-        if (type_index >= data.size() || subtype_index >= data[type_index].size()) {
+        if (type_index >= upgrades_data.size() || subtype_index >= upgrades_data[type_index].size()) {
             return ;
         }
 
-        data[type_index][subtype_index] = std::move(info);
+        upgrades_data[type_index][subtype_index] = std::move(info);
     }
 
     template<UpgradeSubtype T>
@@ -197,7 +229,7 @@ public:
         T subtype,
         std::optional<bool> is_unlocked = std::nullopt,
         std::optional<int> total_frames = std::nullopt,
-        std::optional<int> size_frame = std::nullopt,
+        std::optional<float> size_frame = std::nullopt,
         std::optional<const char*> upgrade_file_path = std::nullopt,
         std::optional<float> speed_bonus = std::nullopt,
         std::optional<float> damage_bonus = std::nullopt,
