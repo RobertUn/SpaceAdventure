@@ -96,8 +96,7 @@ void Player::draw_player(float camera_x, float camera_y) {
         player_angle = radians * (180.0f / M_PI) + 90.0;
 
         SDL_RenderTextureRotated(renderer, player_texture, nullptr, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
-        upgrades_manager.draw_engine(screen_pos, player_angle);
-        upgrades_manager.draw_weapon(screen_pos, player_angle);
+        upgrades_manager.draw_upgrades(screen_pos, player_angle);
     }
 }
 

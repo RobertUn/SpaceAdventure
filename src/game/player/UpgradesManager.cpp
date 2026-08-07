@@ -38,6 +38,59 @@ UpgradesManager::~UpgradesManager() {
     }
 }
 
+void UpgradesManager::draw_weapon(SDL_FRect player_screen_pos, double player_angle) {
+    if (weapon_texture) {
+        SDL_FRect sprite_rect;
+        const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->size_frame;
+        sprite_rect.x = static_cast<float>(current_weapon_frame) * size_frame;
+        sprite_rect.y = 0;
+        sprite_rect.w = size_frame;
+        sprite_rect.h = size_frame;
+
+        SDL_RenderTextureRotated(renderer, weapon_texture, &sprite_rect, &player_screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+    }
+}
+
+void UpgradesManager::draw_engine(SDL_FRect player_screen_pos, double player_angle) {
+    if (engine_texture && engine_effects_idle_texture) {
+        //engine
+        SDL_RenderTextureRotated(renderer, engine_texture, nullptr, &player_screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+
+        //engine effect
+        SDL_FRect sprite_rect;
+        EngineEffects effects = UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade);
+        float size_frame = is_moving_animation ? effects.size_powering_frame : effects.size_idle_frame;
+
+        sprite_rect.x = static_cast<float>(current_engine_frame) * size_frame;
+        sprite_rect.y = 0;
+        sprite_rect.w = size_frame;
+        sprite_rect.h = size_frame;
+
+        SDL_RenderTextureRotated(renderer, is_moving_animation ? engine_effects_powering_texture : engine_effects_idle_texture,
+            &sprite_rect, &player_screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+    }
+}
+
+void UpgradesManager::draw_shield(SDL_FRect player_screen_pos, double player_angle) {
+    if (shield_texture) {
+        SDL_FRect sprite_rect;
+        const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->size_frame;
+        const float shield_offset = 32.0f;
+        sprite_rect.x = static_cast<float>(current_shield_frame) * size_frame;
+        sprite_rect.y = 0;
+        sprite_rect.w = size_frame;
+        sprite_rect.h = size_frame;
+
+        //  4 - глобальный коэффицент всех текстур для игрока(его самого, оружия двигателей)
+        player_screen_pos.x -= shield_offset;
+        player_screen_pos.y -= shield_offset;
+        player_screen_pos.w = size_frame * 4;
+        player_screen_pos.h = size_frame * 4;
+
+        SDL_RenderTextureRotated(renderer, shield_texture, &sprite_rect, &player_screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
+    }
+}
+
 void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
     current_weapon_upgrade = new_weapon;
     weapon_texture = IMG_LoadTexture(renderer,
@@ -100,39 +153,12 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
         if (current_shield_frame >=
             UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->total_frames) {
             current_shield_frame = 0;
-            }
+        }
     }
 }
 
-void UpgradesManager::draw_weapon(SDL_FRect screen_pos, double player_angle) {
-    if (weapon_texture) {
-        SDL_FRect sprite_rect;
-        const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->size_frame;
-        sprite_rect.x = static_cast<float>(current_weapon_frame) * size_frame;
-        sprite_rect.y = 0;
-        sprite_rect.w = size_frame;
-        sprite_rect.h = size_frame;
-
-        SDL_RenderTextureRotated(renderer, weapon_texture, &sprite_rect, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
-    }
-}
-
-void UpgradesManager::draw_engine(SDL_FRect screen_pos, double player_angle) {
-    if (engine_texture && engine_effects_idle_texture) {
-        //engine
-        SDL_RenderTextureRotated(renderer, engine_texture, nullptr, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
-
-        //engine effect
-        SDL_FRect sprite_rect;
-        EngineEffects effects = UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade);
-        float size_frame = is_moving_animation ? effects.size_powering_frame : effects.size_idle_frame;
-
-        sprite_rect.x = static_cast<float>(current_engine_frame) * size_frame;
-        sprite_rect.y = 0;
-        sprite_rect.w = size_frame;
-        sprite_rect.h = size_frame;
-
-        SDL_RenderTextureRotated(renderer, is_moving_animation ? engine_effects_powering_texture : engine_effects_idle_texture,
-            &sprite_rect, &screen_pos, player_angle, nullptr, SDL_FLIP_NONE);
-    }
+void UpgradesManager::draw_upgrades(SDL_FRect player_screen_pos, double player_angle) {
+    draw_engine(player_screen_pos, player_angle);
+    draw_weapon(player_screen_pos, player_angle);
+    draw_shield(player_screen_pos, player_angle);
 }

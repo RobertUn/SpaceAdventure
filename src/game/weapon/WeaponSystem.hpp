@@ -26,6 +26,14 @@ private:
 
     void register_all_weapons() {
         //PLAYER_SHOTS
+        weapons[WeaponType::None] = {
+            0.6f, // attack_interval
+            [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {
+                return std::make_unique<BasicShot>(
+                    renderer, position, angle);
+            }
+        };
+
         weapons[WeaponType::Basic] = {
             0.15f, // attack_interval
             [](SDL_Renderer* renderer, const SDL_FRect& position, double angle) {

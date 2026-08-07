@@ -8,31 +8,31 @@ find_package(SDL3 CONFIG REQUIRED)
 find_package(SDL3_image CONFIG REQUIRED)
 
 add_executable(Space_Adventure
-        scr/main.cpp
-        scr/Application.cpp
-        scr/Application.h
-        scr/game/Game.h
-        scr/game/Game.cpp
-        scr/game/player/Player.cpp
-        scr/game/player/Player.h
-        scr/game/Game.cpp
-        scr/game/Game.h
-        scr/game/background/Background.cpp
-        scr/game/background/Background.h
-        scr/game/Weapon/Shot.cpp
-        scr/game/Weapon/Shot.h
-        scr/game/GameEvent.h
-        scr/game/Weapon/WeaponSystem.hpp
-        scr/game/enemy/Enemy.cpp
-        scr/game/enemy/Enemy.h
-        scr/game/enemy/Mobs.cpp
-        scr/game/enemy/Mobs.h
-        scr/game/enemy/MobsSystem.hpp
-        scr/game/hud/HotBar.cpp
-        scr/game/hud/HotBar.h
-        scr/game/player/UpgradeDataManager.hpp
-        scr/game/player/UpgradesManager.cpp
-        scr/game/player/UpgradesManager.h
+        src/main.cpp
+        src/Application.cpp
+        src/Application.h
+        src/game/Game.h
+        src/game/Game.cpp
+        src/game/player/Player.cpp
+        src/game/player/Player.h
+        src/game/Game.cpp
+        src/game/Game.h
+        src/game/background/Background.cpp
+        src/game/background/Background.h
+        src/game/Weapon/Shot.cpp
+        src/game/Weapon/Shot.h
+        src/game/GameEvent.h
+        src/game/Weapon/WeaponSystem.hpp
+        src/game/enemy/Enemy.cpp
+        src/game/enemy/Enemy.h
+        src/game/enemy/Mobs.cpp
+        src/game/enemy/Mobs.h
+        src/game/enemy/MobsSystem.hpp
+        src/game/hud/HotBar.cpp
+        src/game/hud/HotBar.h
+        src/game/player/UpgradeDataManager.hpp
+        src/game/player/UpgradesManager.cpp
+        src/game/player/UpgradesManager.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

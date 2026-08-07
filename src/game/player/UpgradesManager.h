@@ -33,6 +33,10 @@ private:
     bool is_attack_animation = false;
     bool is_moving_animation = false;
 
+    void draw_weapon(SDL_FRect player_screen_pos, double player_angle);
+    void draw_engine(SDL_FRect player_screen_pos, double player_angle);
+    void draw_shield(SDL_FRect player_screen_pos, double player_angle);
+
 public:
     UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
         EngineType engine_type, ShieldType shield_type);
@@ -43,10 +47,7 @@ public:
     void swap_shield_upgrade(ShieldType new_shield);
 
     void update(float delta_time, bool is_player_attacking, bool is_player_moving);
-
-    void draw_weapon(SDL_FRect screen_pos, double player_angle);
-    void draw_engine(SDL_FRect screen_pos, double player_angle);
-    void draw_shield(SDL_FRect screen_pos, double player_angle);
+    void draw_upgrades(SDL_FRect player_screen_pos, double player_angle);
 };
 
 

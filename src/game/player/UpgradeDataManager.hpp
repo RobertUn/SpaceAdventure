@@ -19,7 +19,7 @@ enum class UpgradeType {
 
 enum class WeaponType {
     //player нумеруются только его пушки, остальным нумерация не нужна
-    Basic = 0, Plasma = 1, PlayerRocket = 2, Laser = 3,
+    None = 0, Basic = 1, Plasma = 2, PlayerRocket = 3, Laser = 4,
     //enemy
     Bomb, Ray, EnemyRocket, SpinningBullet, Wave,
     //boss
@@ -27,11 +27,11 @@ enum class WeaponType {
 };
 
 enum class EngineType {
-    Basic = 0, Plasma = 1, Burst = 2, Supercharged = 3
+    None = 0, Basic = 1, Plasma = 2, Burst = 3, Supercharged = 4
 };
 
 enum class ShieldType {
-    Basic = 0, Sphere = 1, God = 2, Round = 3
+    None = 0, Basic = 1, Sphere = 2, God = 3, Round = 4
 };
 
 struct UpgradeInfo {
@@ -73,8 +73,8 @@ concept UpgradeSubtype = std::is_same_v<T, WeaponType> ||
 
 class UpgradeDataManager {
 private:
-    std::array<std::array<std::unique_ptr<UpgradeInfo>, 4>, 3> upgrades_data;
-    std::array<EngineEffects, 4> engine_effects_data;
+    std::array<std::array<std::unique_ptr<UpgradeInfo>, 5>, 3> upgrades_data;
+    std::array<EngineEffects, 5> engine_effects_data;
 
     UpgradeDataManager() {
         set_default_upgrade();
@@ -121,56 +121,67 @@ private:
 
     void set_default_upgrade() {
         // Все оружие
+        set_upgrade_info(UpgradeType::Weapon, WeaponType::None,
+            create_upgrade(true, 1, 48,
+    "../assets/player/Main Ship/upgrades/none.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Basic,
         create_upgrade(true, 7, 48,
-    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Auto Cannon.png"));
+    "../assets/player/Main Ship/upgrades/weapons/basic.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Plasma,
         create_upgrade(true, 12, 48,
-    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Big Space Gun.png"));
+    "../assets/player/Main Ship/upgrades/weapons/plasma.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::PlayerRocket,
         create_upgrade(true, 17, 48,
-    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Rockets.png"));
+    "../assets/player/Main Ship/upgrades/weapons/player rocket.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
-        create_upgrade(false, 14, 48,
-    "../assets/player/Main Ship/Main Ship - Weapons/Main Ship - Weapons - Zapper.png"));
+        create_upgrade(true, 14, 48,
+    "../assets/player/Main Ship/upgrades/weapons/laser.png"));
 
         // Все двигатели
+        set_upgrade_info(UpgradeType::Engine, EngineType::None,
+            create_upgrade(true, 1, 48,
+                "../assets/player/Main Ship/upgrades/none.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Basic,
             create_upgrade(true, 1, 48,
-                "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Base Engine.png"));
+                "../assets/player/Main Ship/upgrades/engines/basic.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Plasma,
             create_upgrade(false, 1, 48,
-                "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Big Pulse Engine.png"));
+                "../assets/player/Main Ship/upgrades/engines/plasma.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Burst,
         create_upgrade(false, 1, 48,
-            "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Burst Engine.png"));
+            "../assets/player/Main Ship/upgrades/engines/burst.png"));
         set_upgrade_info(UpgradeType::Engine, EngineType::Supercharged,
         create_upgrade(false, 1, 48,
-            "../assets/player/Main Ship/Main Ship - Engines/Main Ship - Engines - Supercharged Engine.png"));
+            "../assets/player/Main Ship/upgrades/engines/supercharged.png"));
 
         // Все щиты
+        set_upgrade_info(UpgradeType::Shield, ShieldType::None,
+            create_upgrade(true, 1, 48,
+            "../assets/player/Main Ship/upgrades/none.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Basic,
         create_upgrade(true, 10, 64,
-            "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Front Shield.png"));
+            "../assets/player/Main Ship/upgrades/shields/basic.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Sphere,
         create_upgrade(false, 6, 64,
-            "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Front and Side Shield.png"));
+            "../assets/player/Main Ship/upgrades/shields/sphere.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::God,
         create_upgrade(false, 10, 64,
-            "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Invincibility Shield.png"));
+            "../assets/player/Main Ship/upgrades/shields/god.png"));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Round,
         create_upgrade(false, 12, 64,
-            "../assets/player/Main Ship/Main Ship - Shields/Main Ship - Shields - Round Shield.png"));
+            "../assets/player/Main Ship/upgrades/shields/round.png"));
     }
     void set_default_engines_effects() {
-        engine_effects_data[0] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Base Engine - Idle.png", 3, 48,
-            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Base Engine - Powering.png", 4, 48};
-        engine_effects_data[1] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Big Pulse Engine - Idle.png", 4, 48,
-            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Big Pulse Engine - Powering.png", 4, 48};
-        engine_effects_data[2] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Burst Engine - Idle.png", 7, 48,
-            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Burst Engine - Powering.png", 6, 48};
-        engine_effects_data[3] = EngineEffects{"../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Supercharged Engine - Idle.png", 4, 48,
-            "../assets/player/Main Ship/Main Ship - Engine Effects/Main Ship - Engines - Supercharged Engine - Powering.png", 4, 48};
+        engine_effects_data[0] = EngineEffects{"../assets/player/Main Ship/upgrades/none.png", 1, 48,
+            "../assets/player/Main Ship/upgrades/none.png", 1, 48};
+        engine_effects_data[1] = EngineEffects{"../assets/player/Main Ship/upgrades/engines/enginies effects/basic idle.png", 3, 48,
+            "../assets/player/Main Ship/upgrades/engines/enginies effects/basic powering.png", 4, 48};
+        engine_effects_data[2] = EngineEffects{"../assets/player/Main Ship/upgrades/engines/enginies effects/plasma idle.png", 4, 48,
+            "../assets/player/Main Ship/upgrades/engines/enginies effects/plasma powering.png", 4, 48};
+        engine_effects_data[3] = EngineEffects{"../assets/player/Main Ship/upgrades/engines/enginies effects/burst idle.png", 7, 48,
+            "../assets/player/Main Ship/upgrades/engines/enginies effects/burst powering.png", 6, 48};
+        engine_effects_data[4] = EngineEffects{"../assets/player/Main Ship/upgrades/engines/enginies effects/supercharged idle.png", 4, 48,
+            "../assets/player/Main Ship/upgrades/engines/enginies effects/supercharged powering.png", 4, 48};
     }
 
 public:

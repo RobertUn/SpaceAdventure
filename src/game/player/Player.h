@@ -22,14 +22,14 @@ private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture* player_texture = nullptr;
 
-    SDL_FRect player_position = {0, 0, 160, 160};;
+    SDL_FRect player_position = {0, 0, 192, 192};;
     double player_angle = 0.0;
     float player_health = 100;
     float player_speed = 1200;
 
-    WeaponType current_weapon_type = WeaponType::Basic;
-    EngineType current_engine_type = EngineType::Burst;
-    ShieldType current_shield_type = ShieldType::Basic;
+    WeaponType current_weapon_type = WeaponType::None;
+    EngineType current_engine_type = EngineType::None;
+    ShieldType current_shield_type = ShieldType::None;
     float attack_interval;
     float attack_timer = 0.0f;
 
