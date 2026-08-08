@@ -46,6 +46,8 @@ public:
     void swap_engine_upgrade(EngineType new_engine);
     void swap_shield_upgrade(ShieldType new_shield);
 
+    void recscale_bonus_attributies(PlayerBonusAttributes& player_attributes);
+
     void update(float delta_time, bool is_player_attacking, bool is_player_moving);
     void draw_upgrades(SDL_FRect player_screen_pos, double player_angle);
 };

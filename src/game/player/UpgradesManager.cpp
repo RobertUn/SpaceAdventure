@@ -157,6 +157,28 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
     }
 }
 
+void UpgradesManager::recscale_bonus_attributies(PlayerBonusAttributes &player_attributes) {
+    player_attributes.set_to_base();
+
+    const auto* engine_bonus = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade);
+    player_attributes.speed_bonus += engine_bonus->speed_bonus;
+    player_attributes.damage_bonus += engine_bonus->damage_bonus;
+    player_attributes.health_shield_bonus += engine_bonus->health_shield_bonus;
+    player_attributes.attack_interval_bonus += engine_bonus->fire_rate_bonus;
+    player_attributes.damage_reduce_bonus += engine_bonus->damage_reduce_bonus;
+    player_attributes.score_bonus += engine_bonus->score_bonus;
+    player_attributes.health_bonus += engine_bonus->health_bonus;
+
+    const auto* shield_bonus = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade);
+    player_attributes.speed_bonus += shield_bonus->speed_bonus;
+    player_attributes.damage_bonus += shield_bonus->damage_bonus;
+    player_attributes.health_shield_bonus += shield_bonus->health_shield_bonus;
+    player_attributes.attack_interval_bonus += shield_bonus->fire_rate_bonus;
+    player_attributes.damage_reduce_bonus += shield_bonus->damage_reduce_bonus;
+    player_attributes.score_bonus += shield_bonus->score_bonus;
+    player_attributes.health_bonus += shield_bonus->health_bonus;
+}
+
 void UpgradesManager::draw_upgrades(SDL_FRect player_screen_pos, double player_angle) {
     draw_engine(player_screen_pos, player_angle);
     draw_weapon(player_screen_pos, player_angle);

@@ -74,7 +74,8 @@ void Game::update_collisions() {
                 * (player_shot->get_texture_radius() + enemy->get_texture_radius()));
 
             if (distance <= sum_radius) {
-                enemy->take_damage(player_shot->get_damage());
+                enemy->take_damage(player_shot->get_damage() * player->get_player_attributes().damage_coefficient);
+                std::cout << player_shot->get_damage() * player->get_player_attributes().damage_coefficient << std::endl;
                 player_shot->destroy();
                 if (enemy->get_health() <= 0.0f) { enemy->destroy(); }
                 break;
@@ -97,9 +98,8 @@ void Game::update_collisions() {
         if (distance <= sum_radius) {
             player->take_damage(enemy_shot->get_damage());
             enemy_shot->destroy();
-            if (player->get_health() <= 0.0f) {
+            if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры
-                std::cout << player->get_health() << std::endl;
             }
         }
     }

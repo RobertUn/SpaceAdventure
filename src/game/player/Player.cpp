@@ -7,7 +7,10 @@
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer),
     upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
-    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+    set_current_weapon(current_weapon_type);
+    set_current_engine(current_engine_type);
+    set_current_shield(current_shield_type);
 
     player_texture = IMG_LoadTexture(
         renderer, "../assets/player/Main Ship/Main Ship - Bases/Main Ship - Base - Full health.png");
@@ -46,23 +49,23 @@ void Player::update(float delta_time, std::vector<GameEvent> &events) {
     }
 
     if (move_x != 0.0f || move_y != 0.0f) {
-        player_position.x += move_x * player_speed * delta_time;
-        player_position.y += move_y * player_speed * delta_time;
+        player_position.x += move_x * player_current_attributes.speed * delta_time;
+        player_position.y += move_y * player_current_attributes.speed * delta_time;
         is_moving = true;
     }
 
     //attack
-    if (attack_timer < attack_interval) {
+    if (attack_timer < player_current_attributes.attack_interval) {
         attack_timer += delta_time;
     }
 
-    if (SDL_GetMouseState(nullptr, nullptr) && SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && attack_timer >= attack_interval) {
+    if (SDL_GetMouseState(nullptr, nullptr) && SDL_BUTTON_MASK(SDL_BUTTON_LEFT) && attack_timer >= player_current_attributes.attack_interval) {
         GameEvent shot_event;
         shot_event.event_type = GameEventType::SPAWN_PLAYER_BULLET;
         shot_event.rect_data = player_position;
 
         events.push_back(shot_event);
-        attack_timer -= attack_interval;
+        attack_timer -= player_current_attributes.attack_interval;
         is_attacking = true;
     }
 
@@ -120,18 +123,66 @@ WeaponType Player::get_current_weapon() const {
     return current_weapon_type;
 }
 
+PlayerCurrentAttributes Player::get_player_attributes() const {
+    return player_current_attributes;
+}
+
 bool Player::is_weapon_unlocked(const WeaponType weapon) {
     return UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, weapon)->is_unlocked;
 }
 
+
+void Player::take_damage(float damage) {
+    if (player_current_attributes.current_health_shield > 0.0f) {
+        player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce);
+    }
+    else
+    {
+        player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce);
+    }
+}
+
 void Player::unlocked_weapon(const WeaponType weapon) {
-    if (static_cast<size_t>(weapon) <= 3) {
+    if (static_cast<size_t>(weapon) <= 4) {
         UpgradeDataManager::get_instance().update_upgrade_info(UpgradeType::Weapon, weapon, true);
     }
 }
 
 void Player::set_current_weapon(const WeaponType new_weapon) {
     current_weapon_type = new_weapon;
-    attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type);
+    player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
+        (1 + player_bonus_attributes.attack_interval_bonus);
     upgrades_manager.swap_weapon_upgrade(current_weapon_type);
+}
+
+void Player::set_current_engine(const EngineType new_engine) {
+    current_engine_type = new_engine;
+    upgrades_manager.swap_engine_upgrade(current_engine_type);
+    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+
+    player_current_attributes.set_to_base();
+    player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
+    player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
+    player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
+    player_current_attributes.damage_reduce *= (1 + player_bonus_attributes.damage_reduce_bonus);
+    player_current_attributes.score_coefficient = (1 + player_bonus_attributes.score_bonus);
+    player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
+    player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
+        (1 + player_bonus_attributes.attack_interval_bonus);
+}
+
+void Player::set_current_shield(const ShieldType new_shield) {
+    current_shield_type = new_shield;
+    upgrades_manager.swap_shield_upgrade(current_shield_type);
+    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+
+    player_current_attributes.set_to_base();
+    player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
+    player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
+    player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
+    player_current_attributes.damage_reduce *= (1 + player_bonus_attributes.damage_reduce_bonus);
+    player_current_attributes.score_coefficient *= (1 + player_bonus_attributes.score_bonus);
+    player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
+    player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
+        (1 + player_bonus_attributes.attack_interval_bonus);
 }

@@ -13,6 +13,26 @@
 #include <optional>
 #include "iostream"
 
+struct PlayerBonusAttributes {
+    float speed_bonus = 0.0f;
+    float damage_bonus = 0.0f;
+    float health_shield_bonus = 0.0f;
+    float attack_interval_bonus = 0.0f;
+    float damage_reduce_bonus = 0.0f;
+    float score_bonus = 0.0f;
+    float health_bonus = 0.0f;
+
+    void set_to_base() {
+        speed_bonus = 0.0f;
+        damage_bonus = 0.0f;
+        health_shield_bonus = 0.0f;
+        attack_interval_bonus = 0.0f;
+        damage_reduce_bonus = 0.0f;
+        score_bonus = 0.0f;
+        health_bonus = 0.0f;
+    }
+};
+
 enum class UpgradeType {
     Weapon = 0, Engine = 1, Shield = 2
 };
@@ -140,36 +160,56 @@ private:
         // Все двигатели
         set_upgrade_info(UpgradeType::Engine, EngineType::None,
             create_upgrade(true, 1, 48,
-                "../assets/player/Main Ship/upgrades/none.png"));
+                "../assets/player/Main Ship/upgrades/none.png",
+                0.0f, 0.0f, 0.0f, 0.0f,
+                0.0f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Engine, EngineType::Basic,
             create_upgrade(true, 1, 48,
-                "../assets/player/Main Ship/upgrades/engines/basic.png"));
+                "../assets/player/Main Ship/upgrades/engines/basic.png",
+                0.05f, 0.0f, 0.0f, 0.0f,
+                0.0f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Engine, EngineType::Plasma,
             create_upgrade(false, 1, 48,
-                "../assets/player/Main Ship/upgrades/engines/plasma.png"));
+                "../assets/player/Main Ship/upgrades/engines/plasma.png",
+                0.15f, 0.10f, 0.0f, 0.15f,
+                -0.05f, 0.05f, 0.0f));
         set_upgrade_info(UpgradeType::Engine, EngineType::Burst,
         create_upgrade(false, 1, 48,
-            "../assets/player/Main Ship/upgrades/engines/burst.png"));
+            "../assets/player/Main Ship/upgrades/engines/burst.png",
+                0.35f, 0.20f, 0.0f, 0.10f,
+                -0.20f, 0.20f, -0.15f));
         set_upgrade_info(UpgradeType::Engine, EngineType::Supercharged,
         create_upgrade(false, 1, 48,
-            "../assets/player/Main Ship/upgrades/engines/supercharged.png"));
+            "../assets/player/Main Ship/upgrades/engines/supercharged.png",
+                0.25f, 0.10f, -0.10f, 0.25f,
+                -0.10f, 0.10f, -0.5f));
 
         // Все щиты
         set_upgrade_info(UpgradeType::Shield, ShieldType::None,
             create_upgrade(true, 1, 48,
-            "../assets/player/Main Ship/upgrades/none.png"));
+            "../assets/player/Main Ship/upgrades/none.png",
+                0.0f, 0.0f, 0.0f, 0.0f,
+                0.0f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Basic,
         create_upgrade(true, 10, 64,
-            "../assets/player/Main Ship/upgrades/shields/basic.png"));
+        "../assets/player/Main Ship/upgrades/shields/basic.png",
+                0.0f, 0.0f, 0.10f, 0.0f,
+                0.02f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Sphere,
         create_upgrade(false, 6, 64,
-            "../assets/player/Main Ship/upgrades/shields/sphere.png"));
+        "../assets/player/Main Ship/upgrades/shields/sphere.png",
+                0.0f, 0.0f, 0.25f, 0.0f,
+                0.08f, 0.0f, 0.10f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::God,
         create_upgrade(false, 10, 64,
-            "../assets/player/Main Ship/upgrades/shields/god.png"));
+        "../assets/player/Main Ship/upgrades/shields/god.png",
+                -0.25f, -0.20f, 0.75f, -0.10f,
+                0.25f, 0.0f, 0.25f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Round,
         create_upgrade(false, 12, 64,
-            "../assets/player/Main Ship/upgrades/shields/round.png"));
+        "../assets/player/Main Ship/upgrades/shields/round.png",
+                -0.15f, -0.10f, 0.40f, 0.0f,
+                0.10f, 0.0f, 0.15f));
     }
     void set_default_engines_effects() {
         engine_effects_data[0] = EngineEffects{"../assets/player/Main Ship/upgrades/none.png", 1, 48,

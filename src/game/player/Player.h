@@ -17,6 +17,28 @@
 #include <map>
 #include "UpgradesManager.h"
 
+struct PlayerCurrentAttributes {
+    float speed = 1200;
+    float damage_coefficient = 0.0f;
+    float max_health_shield = 100;
+    float current_health_shield = 100;
+    float damage_reduce = 0.0f;
+    float score_coefficient = 0.0f;
+    float max_health = 100.0f;
+    float current_health = 100.0f;
+    float attack_interval = 1000.0f;
+
+    void set_to_base() {
+        speed = 1200.0f;
+        damage_coefficient = 0.0f;
+        max_health_shield = 100;
+        damage_reduce = 0.0f;
+        score_coefficient = 0.0f;
+        max_health = 100.0f;
+        attack_interval = 1000.0f;
+    }
+};
+
 class Player {
 private:
     SDL_Renderer *renderer = nullptr;
@@ -24,18 +46,18 @@ private:
 
     SDL_FRect player_position = {0, 0, 192, 192};;
     double player_angle = 0.0;
-    float player_health = 100;
-    float player_speed = 1200;
 
     WeaponType current_weapon_type = WeaponType::None;
-    EngineType current_engine_type = EngineType::None;
+    EngineType current_engine_type = EngineType::Burst;
     ShieldType current_shield_type = ShieldType::None;
-    float attack_interval;
     float attack_timer = 0.0f;
 
     bool is_attacking = false;
     bool is_moving = false;
     UpgradesManager upgrades_manager;
+
+    PlayerCurrentAttributes player_current_attributes;
+    PlayerBonusAttributes player_bonus_attributes;
 
 public:
     Player(SDL_Renderer *renderer);
@@ -48,14 +70,16 @@ public:
     SDL_FRect get_position() const;
     double get_player_angle() const;
     float get_texture_radius() const;
-    float get_health() const { return player_health; }
     SDL_FPoint get_texture_center() const;
     WeaponType get_current_weapon() const;
+    PlayerCurrentAttributes get_player_attributes() const;
     static bool is_weapon_unlocked(WeaponType weapon);
 
-    void take_damage(float damage) { player_health -= damage; }
+    void take_damage(float damage);
     static void unlocked_weapon(WeaponType weapon);
     void set_current_weapon(WeaponType new_weapon);
+    void set_current_engine(EngineType new_engine);
+    void set_current_shield(ShieldType new_shield);
 
 };
 
