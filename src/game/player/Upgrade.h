@@ -29,6 +29,14 @@ private:
 
 public:
     Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position, UpgradeType type, SubtypeVariant subtype);
+    // Запрещаем копирование
+    Upgrade(const Upgrade&) = delete;
+    Upgrade& operator=(const Upgrade&) = delete;
+
+    // Разрешаем перемещение
+    Upgrade(Upgrade&& other) noexcept;
+    Upgrade& operator=(Upgrade&& other) noexcept;
+
     ~Upgrade();
 
     void update(float delta_time);

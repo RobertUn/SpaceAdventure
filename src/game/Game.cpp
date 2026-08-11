@@ -90,7 +90,7 @@ void Game::spawn_upgrade() {
             break;
     }
 
-    player_upgrades.push_back(Upgrade(renderer, player->get_position(), random_type, random_subtype));
+    player_upgrades.emplace_back(renderer, player->get_position(), random_type, random_subtype);
 
 }
 

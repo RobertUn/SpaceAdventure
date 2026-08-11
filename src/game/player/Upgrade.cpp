@@ -8,7 +8,7 @@ Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
     UpgradeType type, SubtypeVariant subtype) : renderer(renderer), upgrade_type(type), upgrade_subtype(subtype) {
 
     shell_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/upgrades/shell/upgrade.png");
-    //icon_texture = IMG_LoadTexture(renderer, UpgradeDataManager::get_instance().get_upgrade_info(type, subtype)->upgrade_file_path);
+    icon_texture = IMG_LoadTexture(renderer, UpgradeDataManager::get_instance().get_upgrade_info(type, subtype)->upgrade_file_path);
     if (!shell_texture || !icon_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
@@ -23,6 +23,41 @@ Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
         player_position.y + static_cast<float>(std::sin(angle)) * spawn_dist,
         128, 128
     };
+}
+
+Upgrade::Upgrade(Upgrade&& other) noexcept : renderer(other.renderer),
+    shell_texture(other.shell_texture) , icon_texture(other.icon_texture),
+    upgrade_type(other.upgrade_type), upgrade_subtype(other.upgrade_subtype),
+    upgrade_position(other.upgrade_position), life_time(other.life_time),
+    is_upgrade_dead(other.is_upgrade_dead) {
+        other.shell_texture = nullptr;
+        other.icon_texture = nullptr;
+}
+
+Upgrade& Upgrade::operator=(Upgrade&& other) noexcept {
+    if (this != &other) {
+        if (shell_texture) {
+            SDL_DestroyTexture(shell_texture);
+            shell_texture = nullptr;
+        }
+        if (icon_texture) {
+            SDL_DestroyTexture(icon_texture);
+            icon_texture = nullptr;
+        }
+
+        renderer = other.renderer;
+        shell_texture = other.shell_texture;
+        icon_texture = other.icon_texture;
+        upgrade_type = other.upgrade_type;
+        upgrade_subtype = other.upgrade_subtype;
+        upgrade_position = other.upgrade_position;
+        life_time = other.life_time;
+        is_upgrade_dead = other.is_upgrade_dead;
+
+        other.shell_texture = nullptr;
+        other.icon_texture = nullptr;
+    }
+    return *this;
 }
 
 Upgrade::~Upgrade() {
@@ -40,7 +75,7 @@ void Upgrade::update(float delta_time) {
 }
 
 void Upgrade::draw_upgrade(float camera_x, float camera_y) {
-    if (shell_texture && !icon_texture) {
+    if (shell_texture && icon_texture) {
         SDL_FRect screen_pos = upgrade_position;
         screen_pos.x -= camera_x;
         screen_pos.y -= camera_y;
