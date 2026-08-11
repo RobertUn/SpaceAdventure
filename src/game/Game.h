@@ -7,6 +7,7 @@
 
 #include "player/Player.h"
 #include "background/Background.h"
+#include "player/Upgrade.h"
 #include "enemy/Mobs.h"
 #include "weapon/WeaponSystem.hpp"
 #include "hud/HotBar.h"
@@ -20,10 +21,9 @@ private:
     int window_height;
 
     std::unique_ptr<Background> background;
-    std::unique_ptr<Player> player;
     std::unique_ptr<HotBar> hotbar;
+    std::unique_ptr<Player> player;
     std::vector<std::unique_ptr<Shot>> player_shots;
-    std::vector<std::unique_ptr<Shot>> enemies_shots;
 
     std::vector<GameEvent> event_queue;
 
@@ -31,13 +31,19 @@ private:
     float camera_y = 0.0f;
     float camera_smooth_speed = 5.0f;
 
+    float upgrade_spawn_timer = 0.0f;
+    float upgrade_spawn_cooldown = 1.0f;
+    std::vector<Upgrade> player_upgrades;
+
     float enemy_spawn_timer = 0.0f;
     float enemy_spawn_cooldown = 1.0f;
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
+    std::vector<std::unique_ptr<Shot>> enemies_shots;
 
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
+    void spawn_upgrade();
 
     void update_collisions();
     void update_player_move(float delta_time);
@@ -50,7 +56,7 @@ public:
     void update(float delta_time);
     void process_events();
     void handle_event(SDL_Event *event) const;
-    void draw_game() const;
+    void draw_game();
 };
 
 #endif //SPACE_ADVENTURE_GAME_H

@@ -9,14 +9,10 @@
 
 Shot::Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
            const char* file_path, float width, float height, int total_frame, int size_frame,
-           float speed, float damage)
-    : renderer(renderer), shot_angle(degrees), shot_texture_width(width),
-      shot_texture_height(height), total_frame(total_frame), size_frame(size_frame), speed(speed), damage(damage)  {
+           float speed, float damage) :
+        renderer(renderer), shot_angle(degrees), shot_texture_width(width),
+        shot_texture_height(height), total_frame(total_frame), size_frame(size_frame), speed(speed), damage(damage)  {
 
-    init_shot(source_position, file_path);
-}
-
-void Shot::init_shot(const SDL_FRect &source_position, const char* file_path) {
     shot_texture = IMG_LoadTexture(renderer, file_path);
     if (!shot_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
@@ -95,7 +91,7 @@ PlayerRocketShot::PlayerRocketShot(SDL_Renderer* renderer, const SDL_FRect& sour
 LaserShot::LaserShot(SDL_Renderer* renderer, const SDL_FRect& source_position, double degrees) :
     Shot(renderer, source_position, degrees,
         "../assets/player/Main ship weapons/Main ship weapon - Projectile - Zapper.png",
-        16.0f, 128.0f, 8, 32, 1500.0f, 16.0f) {
+        16.0f, 128.0f, 8, 32, 1500.0f, 6.0f) {
 }
 
 //ENEMY_SHOTS

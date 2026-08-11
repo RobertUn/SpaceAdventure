@@ -11,21 +11,13 @@
 Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
              std::vector<GameEvent>* event_queue,
              WeaponType weapon_type, const char* file_path,
-             float width, float height, float total_frame, float speed, float health)
-    : renderer(renderer),
-      event_queue(event_queue),
-      enemy_weapon_type(weapon_type),
-      enemy_texture_width(width),
-      enemy_texture_height(height),
-      total_frame(total_frame),
-      speed(speed),
-      health(health) {
+             float width, float height, float total_frame, float speed, float health) :
+        renderer(renderer), event_queue(event_queue), enemy_weapon_type(weapon_type),
+        enemy_texture_width(width), enemy_texture_height(height), total_frame(total_frame),
+        speed(speed), health(health) {
 
-    init_enemy(player_position, file_path);
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(enemy_weapon_type);
-}
 
-void Enemy::init_enemy(const SDL_FRect& player_position, const char* file_path) {
     enemy_texture = IMG_LoadTexture(renderer, file_path);
     if (!enemy_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;

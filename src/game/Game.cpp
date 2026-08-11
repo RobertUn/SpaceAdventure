@@ -48,13 +48,50 @@ void Game::spawn_enemy() {
 
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_int_distribution<int> distrib(0, 5);
+    std::uniform_int_distribution<int> distrib(0, 2);
     int mob_index = distrib(gen);
 
     new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
+    std::cout << enemies.size() << std::endl;
+}
+
+void Game::spawn_upgrade() {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> type_dist(0, 2);
+    auto random_type = static_cast<UpgradeType>(type_dist(gen));
+
+    SubtypeVariant random_subtype;
+
+    std::cout << player_upgrades.size() << ' ' << static_cast<int>(random_type) << std::endl;
+
+    switch (random_type) {
+        case UpgradeType::Weapon: {
+            std::uniform_int_distribution<int> distrib(2, 4);
+            random_subtype = static_cast<WeaponType>(distrib(gen));
+            break;
+        }
+        case UpgradeType::Engine:{
+            std::uniform_int_distribution<int> distrib(1, 4);
+            random_subtype = static_cast<EngineType>(distrib(gen));
+            break;
+
+        }
+        case UpgradeType::Shield: {
+            std::uniform_int_distribution<int> distrib(1, 4);
+            random_subtype = static_cast<ShieldType>(distrib(gen));
+            break;
+        }
+        default:
+            random_subtype = WeaponType::Basic;
+            break;
+    }
+
+    player_upgrades.push_back(Upgrade(renderer, player->get_position(), random_type, random_subtype));
+
 }
 
 void Game::update_collisions() {
@@ -152,7 +189,9 @@ void Game::update(float delta_time) {
     for (auto& player_shot : player_shots) {
         player_shot->update(delta_time);
     }
-
+    for (auto& player_upgrade : player_upgrades) {
+        player_upgrade.update(delta_time);
+    }
     for (auto& enemy : enemies) {
         enemy->update(delta_time, player->get_position());
     }
@@ -164,6 +203,12 @@ void Game::update(float delta_time) {
     if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
         spawn_enemy();
         enemy_spawn_timer -= enemy_spawn_cooldown;
+    }
+
+    upgrade_spawn_timer += delta_time;
+    if (upgrade_spawn_timer >= upgrade_spawn_cooldown) {
+        spawn_upgrade();
+        upgrade_spawn_timer -= upgrade_spawn_cooldown;
     }
 
     process_events();
@@ -199,7 +244,7 @@ void Game::handle_event(SDL_Event *event) const {
     hotbar->handle_event(event);
 }
 
-void Game::draw_game() const {
+void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
     hotbar->draw_hotbar(player->get_current_weapon());
@@ -207,7 +252,10 @@ void Game::draw_game() const {
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);
     }
-
+    for (auto& player_upgrade : player_upgrades) {
+        //player_upgrade.draw_upgrade(camera_x, camera_y);
+        player_upgrade.draw_upgrade(camera_x, camera_y);
+    }
     for (auto& enemy : enemies) {
         enemy->draw_enemy(camera_x, camera_y);
     }

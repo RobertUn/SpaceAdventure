@@ -12,6 +12,7 @@
 #include <array>
 #include <optional>
 #include "iostream"
+#include <variant>
 
 struct PlayerBonusAttributes {
     float speed_bonus = 0.0f;
@@ -53,6 +54,8 @@ enum class EngineType {
 enum class ShieldType {
     None = 0, Basic = 1, Sphere = 2, God = 3, Round = 4
 };
+
+using SubtypeVariant = std::variant<WeaponType, EngineType, ShieldType>;
 
 struct UpgradeInfo {
     bool is_unlocked;
@@ -101,7 +104,12 @@ private:
         set_default_engines_effects();
     }
 
-    ~UpgradeDataManager() = default;
+    ~UpgradeDataManager() {
+        for (auto& effect : engine_effects_data) {
+            free(effect.idle_file_path);
+            free(effect.powering_file_path);
+        }
+    };
 
     UpgradeDataManager(const UpgradeDataManager&) = delete;
     UpgradeDataManager& operator=(const UpgradeDataManager&) = delete;
@@ -129,6 +137,9 @@ private:
         info->total_frames = frames;
         info->size_frame = size;
         info->upgrade_file_path = strdup(path);
+        if (!info->upgrade_file_path) {
+            throw std::bad_alloc();
+        }
         info->speed_bonus = speed;
         info->damage_bonus = damage;
         info->health_shield_bonus = shield;
@@ -243,6 +254,12 @@ public:
         return upgrades_data[type_index][subtype_index].get();
     }
 
+    const UpgradeInfo* get_upgrade_info(UpgradeType type, SubtypeVariant subtype) const {
+        return std::visit([this, type](auto&& arg) -> const UpgradeInfo* {
+            return  this->get_upgrade_info(type, arg);
+        }, subtype);
+    }
+
     EngineEffects get_engine_effects_info(EngineType type) const {
         size_t type_index = static_cast<size_t>(type);
 
@@ -274,10 +291,57 @@ public:
         upgrades_data[type_index][subtype_index] = std::move(info);
     }
 
+    void set_upgrade_info(UpgradeType type, SubtypeVariant subtype, std::unique_ptr<UpgradeInfo> info) {
+        // Передаем info внутрь visit через mutable-лямбду, чтобы безопасно переместить его
+        std::visit([this, type, info = std::move(info)](auto&& arg) mutable {
+            this->set_upgrade_info(type, arg, std::move(info));
+        }, subtype);
+    }
+
     template<UpgradeSubtype T>
     void update_upgrade_info(
         UpgradeType type,
         T subtype,
+        std::optional<bool> is_unlocked = std::nullopt,
+        std::optional<int> total_frames = std::nullopt,
+        std::optional<float> size_frame = std::nullopt,
+        std::optional<const char*> upgrade_file_path = std::nullopt,
+        std::optional<float> speed_bonus = std::nullopt,
+        std::optional<float> damage_bonus = std::nullopt,
+        std::optional<float> health_shield_bonus = std::nullopt,
+        std::optional<float> fire_rate_bonus = std::nullopt,
+        std::optional<float> damage_reduce_bonus = std::nullopt,
+        std::optional<float> score_bonus = std::nullopt,
+        std::optional<float> health_bonus = std::nullopt
+    ) {
+        auto* existing_info = get_upgrade_info(type, subtype);
+        if (!existing_info) return;
+
+        auto new_info = std::make_unique<UpgradeInfo>(*existing_info); // Копируем существующий
+
+        if (is_unlocked.has_value()) new_info->is_unlocked = is_unlocked.value();
+        if (total_frames.has_value()) new_info->total_frames = total_frames.value();
+        if (size_frame.has_value()) new_info->size_frame = size_frame.value();
+        if (upgrade_file_path.has_value()) {
+            if (new_info->upgrade_file_path) {
+                free(new_info->upgrade_file_path);
+            }
+            new_info->upgrade_file_path = strdup(upgrade_file_path.value());
+        }
+        if (speed_bonus.has_value()) new_info->speed_bonus = speed_bonus.value();
+        if (damage_bonus.has_value()) new_info->damage_bonus = damage_bonus.value();
+        if (health_shield_bonus.has_value()) new_info->health_shield_bonus = health_shield_bonus.value();
+        if (fire_rate_bonus.has_value()) new_info->fire_rate_bonus = fire_rate_bonus.value();
+        if (damage_reduce_bonus.has_value()) new_info->damage_reduce_bonus = damage_reduce_bonus.value();
+        if (score_bonus.has_value()) new_info->score_bonus = score_bonus.value();
+        if (health_bonus.has_value()) new_info->health_bonus = health_bonus.value();
+
+        set_upgrade_info(type, subtype, std::move(new_info));
+    }
+
+    void update_upgrade_info(
+        UpgradeType type,
+        SubtypeVariant subtype,
         std::optional<bool> is_unlocked = std::nullopt,
         std::optional<int> total_frames = std::nullopt,
         std::optional<float> size_frame = std::nullopt,

@@ -15,9 +15,9 @@
 
 class Enemy {
 private:
-    SDL_Renderer* renderer;
+    SDL_Renderer* renderer = nullptr;
     SDL_Texture* enemy_texture = nullptr;
-    float spawn_dist = 150.0f;
+    const float spawn_dist = 150.0f;
 
     SDL_FRect enemy_position;
     double enemy_angle = 0.0;
@@ -34,8 +34,6 @@ private:
     bool is_enemy_dead = false;
 
     std::vector<GameEvent>* event_queue = nullptr;
-
-    void init_enemy(const SDL_FRect& player_position, const char* file_path);
 
 public:
     Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,

@@ -73,10 +73,8 @@ public:
     SDL_FPoint get_texture_center() const;
     WeaponType get_current_weapon() const;
     PlayerCurrentAttributes get_player_attributes() const;
-    static bool is_weapon_unlocked(WeaponType weapon);
 
     void take_damage(float damage);
-    static void unlocked_weapon(WeaponType weapon);
     void set_current_weapon(WeaponType new_weapon);
     void set_current_engine(EngineType new_engine);
     void set_current_shield(ShieldType new_shield);

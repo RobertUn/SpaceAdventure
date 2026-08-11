@@ -33,6 +33,8 @@ add_executable(Space_Adventure
         src/game/player/UpgradeDataManager.hpp
         src/game/player/UpgradesManager.cpp
         src/game/player/UpgradesManager.h
+        src/game/player/Upgrade.cpp
+        src/game/player/Upgrade.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

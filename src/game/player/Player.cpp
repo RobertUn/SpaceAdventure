@@ -127,11 +127,6 @@ PlayerCurrentAttributes Player::get_player_attributes() const {
     return player_current_attributes;
 }
 
-bool Player::is_weapon_unlocked(const WeaponType weapon) {
-    return UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, weapon)->is_unlocked;
-}
-
-
 void Player::take_damage(float damage) {
     if (player_current_attributes.current_health_shield > 0.0f) {
         player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce);
@@ -139,12 +134,6 @@ void Player::take_damage(float damage) {
     else
     {
         player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce);
-    }
-}
-
-void Player::unlocked_weapon(const WeaponType weapon) {
-    if (static_cast<size_t>(weapon) <= 4) {
-        UpgradeDataManager::get_instance().update_upgrade_info(UpgradeType::Weapon, weapon, true);
     }
 }
 
