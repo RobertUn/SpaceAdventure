@@ -156,16 +156,16 @@ private:
             create_upgrade(true, 1, 48,
     "../assets/player/Main Ship/upgrades/none.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Basic,
-        create_upgrade(true, 7, 48,
+        create_upgrade(false, 7, 48,
     "../assets/player/Main Ship/upgrades/weapons/basic.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Plasma,
-        create_upgrade(true, 12, 48,
+        create_upgrade(false, 12, 48,
     "../assets/player/Main Ship/upgrades/weapons/plasma.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::PlayerRocket,
-        create_upgrade(true, 17, 48,
+        create_upgrade(false, 17, 48,
     "../assets/player/Main Ship/upgrades/weapons/player rocket.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
-        create_upgrade(true, 14, 48,
+        create_upgrade(false, 14, 48,
     "../assets/player/Main Ship/upgrades/weapons/laser.png"));
 
         // Все двигатели
@@ -175,7 +175,7 @@ private:
                 0.0f, 0.0f, 0.0f, 0.0f,
                 0.0f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Engine, EngineType::Basic,
-            create_upgrade(true, 1, 48,
+            create_upgrade(false, 1, 48,
                 "../assets/player/Main Ship/upgrades/engines/basic.png",
                 0.05f, 0.0f, 0.0f, 0.0f,
                 0.0f, 0.0f, 0.0f));
@@ -202,7 +202,7 @@ private:
                 0.0f, 0.0f, 0.0f, 0.0f,
                 0.0f, 0.0f, 0.0f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::Basic,
-        create_upgrade(true, 10, 64,
+        create_upgrade(false, 10, 64,
         "../assets/player/Main Ship/upgrades/shields/basic.png",
                 0.0f, 0.0f, 0.10f, 0.0f,
                 0.02f, 0.0f, 0.0f));

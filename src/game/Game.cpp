@@ -55,7 +55,6 @@ void Game::spawn_enemy() {
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
-    std::cout << enemies.size() << std::endl;
 }
 
 void Game::spawn_upgrade() {
@@ -66,11 +65,9 @@ void Game::spawn_upgrade() {
 
     SubtypeVariant random_subtype;
 
-    std::cout << player_upgrades.size() << ' ' << static_cast<int>(random_type) << std::endl;
-
     switch (random_type) {
         case UpgradeType::Weapon: {
-            std::uniform_int_distribution<int> distrib(2, 4);
+            std::uniform_int_distribution<int> distrib(1, 4);
             random_subtype = static_cast<WeaponType>(distrib(gen));
             break;
         }
@@ -114,7 +111,9 @@ void Game::update_collisions() {
                 enemy->take_damage(player_shot->get_damage() * player->get_player_attributes().damage_coefficient);
                 std::cout << player_shot->get_damage() * player->get_player_attributes().damage_coefficient << std::endl;
                 player_shot->destroy();
-                if (enemy->get_health() <= 0.0f) { enemy->destroy(); }
+                if (enemy->get_health() <= 0.0f) {
+                    enemy->destroy();
+                }
                 break;
             }
         }
@@ -140,6 +139,22 @@ void Game::update_collisions() {
             }
         }
     }
+
+    for (auto& player_upgrade : player_upgrades) {
+        if (player_upgrade.is_dead()) { continue; }
+
+        SDL_FPoint pu_center = player_upgrade.get_texture_center();
+        float pu_radius = player_upgrade.get_texture_radius();
+        float dx = p_center.x - pu_center.x;
+        float dy = p_center.y - pu_center.y;
+        float distance = (dx * dx) + (dy * dy);
+        float sum_radius = (p_radius + pu_radius) * (p_radius + pu_radius);
+
+        if (distance <= sum_radius) {
+            player_upgrade.unlock();
+            player_upgrade.destroy();
+        }
+    }
 }
 
 void Game::update_player_move(float delta_time) {
@@ -161,6 +176,15 @@ void Game::update_clen() {
                                }
         ).begin(),
         player_shots.end()
+    );
+
+    player_upgrades.erase(
+        std::ranges::remove_if(player_upgrades,
+                               [](const Upgrade& upgrade) {
+                                   return upgrade.is_dead();
+                               }
+        ).begin(),
+        player_upgrades.end()
     );
 
     enemies_shots.erase(

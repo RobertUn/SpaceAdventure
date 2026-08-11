@@ -20,10 +20,13 @@ private:
     SDL_Texture* shell_texture = nullptr;
     SDL_Texture* icon_texture = nullptr;
 
+    SDL_FRect upgrade_position;
+    SDL_FRect shell_sprite_rect = {0, 0, 64, 64};
+    SDL_FRect icon_sprite_rect = {0, 0, 48, 48};
+
     UpgradeType upgrade_type;
     SubtypeVariant upgrade_subtype;
     const float spawn_dist = 150.0f;
-    SDL_FRect upgrade_position;
     float life_time = 120.0f;
     bool is_upgrade_dead = false;
 
@@ -42,8 +45,13 @@ public:
     void update(float delta_time);
     void draw_upgrade(float camera_x, float camera_y);
 
+    SDL_FRect get_position() const { return upgrade_position; }
+    float get_texture_radius() const { return ((upgrade_position.h + upgrade_position.w) / 4.0f) * 0.7f; }
+    SDL_FPoint get_texture_center() const { return SDL_FPoint{ upgrade_position.x + (upgrade_position.w / 2.0f), upgrade_position.y + (upgrade_position.h / 2.0f) }; }
+
     void unlock();
-    bool is_dead() { return is_upgrade_dead; };
+    bool is_dead() const { return is_upgrade_dead; };
+    void destroy() { is_upgrade_dead = true; };
 };
 
 

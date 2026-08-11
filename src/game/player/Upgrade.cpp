@@ -13,6 +13,11 @@ Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
 
+    if (upgrade_type == UpgradeType::Shield) {
+        icon_sprite_rect.w += 16;
+        icon_sprite_rect.h += 16;
+    }
+
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_real_distribution<double> distrib(0.0, 2.0 * M_PI);
@@ -79,9 +84,6 @@ void Upgrade::draw_upgrade(float camera_x, float camera_y) {
         SDL_FRect screen_pos = upgrade_position;
         screen_pos.x -= camera_x;
         screen_pos.y -= camera_y;
-
-        SDL_FRect shell_sprite_rect = {0, 0, 64, 64};
-        SDL_FRect icon_sprite_rect = {0, 0, 64, 64};
 
         SDL_RenderTexture(renderer, shell_texture, &shell_sprite_rect, &screen_pos);
         SDL_RenderTexture(renderer, icon_texture, &icon_sprite_rect, &screen_pos);
