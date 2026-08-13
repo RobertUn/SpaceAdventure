@@ -9,6 +9,8 @@
 #include <memory>
 #include <SDL3/SDL.h>
 #include "game/Game.h"
+#include "menu/BaseMenu.h"
+#include "GlobalEvent.h"
 
 constexpr int WINDOW_WIDTH = 1920;
 constexpr int WINDOW_HEIGHT = 1080;
@@ -20,6 +22,7 @@ private:
     Uint64 last_time = SDL_GetTicksNS();
 
     std::unique_ptr<Game> game;
+    std::unique_ptr<BaseMenu> pause_menu;
 
 public:
     Application() = default;

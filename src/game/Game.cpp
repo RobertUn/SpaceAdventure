@@ -11,10 +11,10 @@
 #include "enemy/MobsSystem.hpp"
 
 Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : renderer(renderer),
-                                                                          window_width(window_width), window_height(window_height) {
-    player = std::make_unique<Player>(renderer);
-    background = std::make_unique<Background>(renderer);
-    hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
+    window_width(window_width), window_height(window_height) {
+        player = std::make_unique<Player>(renderer);
+        background = std::make_unique<Background>(renderer);
+        hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
 }
 
 void Game::spawn_shot(const GameEvent& event) {

@@ -7,8 +7,13 @@
 #include "game/Game.h"
 
 SDL_AppResult Application::SDL_AppInit() {
-    if (SDL_Init(SDL_INIT_VIDEO) == false) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't initialize SDL!", SDL_GetError(), nullptr);
+        return SDL_APP_FAILURE;
+    }
+
+    if (!TTF_Init()) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't initialize SDL ttf!", SDL_GetError(), nullptr);
         return SDL_APP_FAILURE;
     }
 
@@ -23,6 +28,7 @@ SDL_AppResult Application::SDL_AppInit() {
     SDL_SetRenderVSync(renderer, 1);
 
     game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    pause_menu = std::make_unique<BaseMenu>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
 
     return SDL_APP_CONTINUE;
 }
@@ -51,6 +57,7 @@ SDL_AppResult Application::SDL_AppIterate() {
 
     game->update(delta_time);
     game->draw_game();
+    pause_menu->draw_pause_menu();
 
     SDL_RenderPresent(renderer);
 
@@ -59,6 +66,8 @@ SDL_AppResult Application::SDL_AppIterate() {
 
 void Application::SDL_AppQuit(SDL_AppResult result) {
     game.reset();
+    Fonts::unload();
+    TTF_Quit();
 
     if (renderer) {
         SDL_DestroyRenderer(renderer);

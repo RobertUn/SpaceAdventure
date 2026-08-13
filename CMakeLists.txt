@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(SDL3 CONFIG REQUIRED)
 find_package(SDL3_image CONFIG REQUIRED)
+find_package(SDL3_ttf CONFIG REQUIRED)
+find_package(SDL3_mixer CONFIG REQUIRED)
 
 add_executable(Space_Adventure
         src/main.cpp
@@ -35,9 +37,15 @@ add_executable(Space_Adventure
         src/game/player/UpgradesManager.h
         src/game/player/Upgrade.cpp
         src/game/player/Upgrade.h
+        src/menu/BaseMenu.cpp
+        src/menu/BaseMenu.h
+        src/GlobalEvent.h
+        src/menu/Fonts.hpp
 )
 
 target_link_libraries(Space_Adventure PRIVATE
         SDL3::SDL3
         SDL3_image::SDL3_image
+        SDL3_ttf::SDL3_ttf
+        SDL3_mixer::SDL3_mixer
 )

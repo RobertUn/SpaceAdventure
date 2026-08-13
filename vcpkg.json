@@ -8,6 +8,15 @@
       "features": [
         "png"
       ]
+    },
+    "sdl3-ttf",
+    {
+      "name": "sdl3-mixer",
+      "features": [
+        "mpg123",
+        "libvorbis",
+        "libflac"
+      ]
     }
   ]
 }
