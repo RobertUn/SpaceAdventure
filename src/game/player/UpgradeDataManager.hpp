@@ -104,12 +104,7 @@ private:
         set_default_engines_effects();
     }
 
-    ~UpgradeDataManager() {
-        for (auto& effect : engine_effects_data) {
-            free(effect.idle_file_path);
-            free(effect.powering_file_path);
-        }
-    };
+    ~UpgradeDataManager() = default;
 
     UpgradeDataManager(const UpgradeDataManager&) = delete;
     UpgradeDataManager& operator=(const UpgradeDataManager&) = delete;
