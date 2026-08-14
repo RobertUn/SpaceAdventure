@@ -57,7 +57,7 @@ SDL_AppResult Application::SDL_AppIterate() {
 
     game->update(delta_time);
     game->draw_game();
-    pause_menu->draw_pause_menu();
+    //pause_menu->draw_pause_menu();
 
     SDL_RenderPresent(renderer);
 
