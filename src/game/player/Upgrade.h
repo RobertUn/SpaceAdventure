@@ -22,7 +22,11 @@ private:
 
     SDL_FRect upgrade_position;
     SDL_FRect shell_sprite_rect = {0, 0, 64, 64};
-    SDL_FRect icon_sprite_rect = {0, 0, 48, 48};
+    SDL_FRect icon_sprite_rect = {0, 0, 0, 0};
+
+    float frame_duration = 0.09f;
+    float upgrade_timer = 0.0f;
+    int current_upgrade_frame = 0;
 
     UpgradeType upgrade_type;
     SubtypeVariant upgrade_subtype;

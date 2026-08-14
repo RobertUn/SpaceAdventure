@@ -6,16 +6,12 @@
 
 Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
     UpgradeType type, SubtypeVariant subtype) : renderer(renderer), upgrade_type(type), upgrade_subtype(subtype) {
+    auto* upgrade_info = UpgradeDataManager::get_instance().get_upgrade_info(type, subtype);
 
     shell_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/upgrades/shell/upgrade.png");
-    icon_texture = IMG_LoadTexture(renderer, UpgradeDataManager::get_instance().get_upgrade_info(type, subtype)->upgrade_file_path);
+    icon_texture = IMG_LoadTexture(renderer, upgrade_info->upgrade_file_path);
     if (!shell_texture || !icon_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
-    }
-
-    if (upgrade_type == UpgradeType::Shield) {
-        icon_sprite_rect.w += 16;
-        icon_sprite_rect.h += 16;
     }
 
     std::random_device rd;
@@ -77,6 +73,16 @@ void Upgrade::update(float delta_time) {
     if (life_time <= 0.0) {
         is_upgrade_dead = true;
     }
+
+    upgrade_timer += delta_time;
+    if (upgrade_timer >= frame_duration) {
+        upgrade_timer -= frame_duration;
+        current_upgrade_frame++;
+        if (current_upgrade_frame >=
+            UpgradeDataManager::get_instance().get_upgrade_info(upgrade_type, upgrade_subtype)->total_frames) {
+            current_upgrade_frame = 0;
+        }
+    }
 }
 
 void Upgrade::draw_upgrade(float camera_x, float camera_y) {
@@ -84,6 +90,12 @@ void Upgrade::draw_upgrade(float camera_x, float camera_y) {
         SDL_FRect screen_pos = upgrade_position;
         screen_pos.x -= camera_x;
         screen_pos.y -= camera_y;
+
+        const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(upgrade_type, upgrade_subtype)->size_frame;
+        icon_sprite_rect.x = static_cast<float>(current_upgrade_frame) * size_frame;
+        icon_sprite_rect.y = 0;
+        icon_sprite_rect.w = size_frame;
+        icon_sprite_rect.h = size_frame;
 
         SDL_RenderTexture(renderer, shell_texture, &shell_sprite_rect, &screen_pos);
         SDL_RenderTexture(renderer, icon_texture, &icon_sprite_rect, &screen_pos);

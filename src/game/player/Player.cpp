@@ -7,7 +7,7 @@
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer),
     upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
-    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+    upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
     set_current_weapon(current_weapon_type);
     set_current_engine(current_engine_type);
     set_current_shield(current_shield_type);
@@ -147,7 +147,7 @@ void Player::set_current_weapon(const WeaponType new_weapon) {
 void Player::set_current_engine(const EngineType new_engine) {
     current_engine_type = new_engine;
     upgrades_manager.swap_engine_upgrade(current_engine_type);
-    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+    upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
 
     player_current_attributes.set_to_base();
     player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
@@ -163,7 +163,7 @@ void Player::set_current_engine(const EngineType new_engine) {
 void Player::set_current_shield(const ShieldType new_shield) {
     current_shield_type = new_shield;
     upgrades_manager.swap_shield_upgrade(current_shield_type);
-    upgrades_manager.recscale_bonus_attributies(player_bonus_attributes);
+    upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
 
     player_current_attributes.set_to_base();
     player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);

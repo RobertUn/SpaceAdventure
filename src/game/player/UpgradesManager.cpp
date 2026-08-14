@@ -75,15 +75,15 @@ void UpgradesManager::draw_shield(SDL_FRect player_screen_pos, double player_ang
     if (shield_texture) {
         SDL_FRect sprite_rect;
         const float size_frame = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->size_frame;
-        const float shield_offset = 32.0f;
+        const float shield_offset = 8.0f;
         sprite_rect.x = static_cast<float>(current_shield_frame) * size_frame;
         sprite_rect.y = 0;
         sprite_rect.w = size_frame;
         sprite_rect.h = size_frame;
 
         //  4 - глобальный коэффицент всех текстур для игрока(его самого, оружия двигателей)
-        player_screen_pos.x -= shield_offset;
-        player_screen_pos.y -= shield_offset;
+        player_screen_pos.x -= shield_offset * 4;
+        player_screen_pos.y -= shield_offset * 4;
         player_screen_pos.w = size_frame * 4;
         player_screen_pos.h = size_frame * 4;
 
@@ -157,7 +157,7 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
     }
 }
 
-void UpgradesManager::recscale_bonus_attributies(PlayerBonusAttributes &player_attributes) {
+void UpgradesManager::rescale_bonus_attributes(PlayerBonusAttributes &player_attributes) {
     player_attributes.set_to_base();
 
     const auto* engine_bonus = UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade);
