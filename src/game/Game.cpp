@@ -109,7 +109,6 @@ void Game::update_collisions() {
 
             if (distance <= sum_radius) {
                 enemy->take_damage(player_shot->get_damage() * player->get_player_attributes().damage_coefficient);
-                std::cout << player_shot->get_damage() * player->get_player_attributes().damage_coefficient << std::endl;
                 player_shot->destroy();
                 if (enemy->get_health() <= 0.0f) {
                     enemy->destroy();

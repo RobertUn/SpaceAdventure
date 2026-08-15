@@ -38,7 +38,7 @@ private:
 public:
     Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
         std::vector<GameEvent>* event_queue,
-        WeaponType weapon_type, const char* file_path,
+        WeaponType weapon_type, std::string file_path,
         float width, float height, float total_frame, float speed, float health);
     virtual ~Enemy();
 

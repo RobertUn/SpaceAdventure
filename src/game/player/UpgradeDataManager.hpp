@@ -13,6 +13,7 @@
 #include <optional>
 #include "iostream"
 #include <variant>
+#include <string>
 
 struct PlayerBonusAttributes {
     float speed_bonus = 0.0f;
@@ -58,10 +59,10 @@ enum class ShieldType {
 using SubtypeVariant = std::variant<WeaponType, EngineType, ShieldType>;
 
 struct UpgradeInfo {
-    bool is_unlocked;
-    int total_frames;
-    float size_frame;
-    char* upgrade_file_path;
+    bool is_unlocked{};
+    int total_frames{};
+    float size_frame{};
+    std::string upgrade_file_path;
 
     //необязательные параметры
     float speed_bonus = 0.0f;
@@ -74,13 +75,13 @@ struct UpgradeInfo {
 };
 
 struct EngineEffects {
-    char* idle_file_path;
-    int idle_total_frames;
-    float size_idle_frame;
+    std::string idle_file_path;
+    int idle_total_frames{};
+    float size_idle_frame{};
 
-    char* powering_file_path;
-    int powering_total_frames;
-    float size_powering_frame;
+    std::string powering_file_path;
+    int powering_total_frames{};
+    float size_powering_frame{};
 };
 
 struct PlayerUpgrades {
@@ -118,7 +119,7 @@ private:
         bool unlocked,
         int frames,
         float size,
-        const char* path,
+        std::string path,
         float speed = 0.0f,
         float damage = 0.0f,
         float shield = 0.0f,
@@ -131,10 +132,7 @@ private:
         info->is_unlocked = unlocked;
         info->total_frames = frames;
         info->size_frame = size;
-        info->upgrade_file_path = strdup(path);
-        if (!info->upgrade_file_path) {
-            throw std::bad_alloc();
-        }
+        info->upgrade_file_path = path;
         info->speed_bonus = speed;
         info->damage_bonus = damage;
         info->health_shield_bonus = shield;
@@ -340,7 +338,7 @@ public:
         std::optional<bool> is_unlocked = std::nullopt,
         std::optional<int> total_frames = std::nullopt,
         std::optional<float> size_frame = std::nullopt,
-        std::optional<const char*> upgrade_file_path = std::nullopt,
+        std::optional<std::string> upgrade_file_path = std::nullopt,
         std::optional<float> speed_bonus = std::nullopt,
         std::optional<float> damage_bonus = std::nullopt,
         std::optional<float> health_shield_bonus = std::nullopt,
@@ -357,12 +355,7 @@ public:
         if (is_unlocked.has_value()) new_info->is_unlocked = is_unlocked.value();
         if (total_frames.has_value()) new_info->total_frames = total_frames.value();
         if (size_frame.has_value()) new_info->size_frame = size_frame.value();
-        if (upgrade_file_path.has_value()) {
-            if (new_info->upgrade_file_path) {
-                free(new_info->upgrade_file_path);
-            }
-            new_info->upgrade_file_path = strdup(upgrade_file_path.value());
-        }
+        if (upgrade_file_path.has_value()) new_info->upgrade_file_path = upgrade_file_path.value();
         if (speed_bonus.has_value()) new_info->speed_bonus = speed_bonus.value();
         if (damage_bonus.has_value()) new_info->damage_bonus = damage_bonus.value();
         if (health_shield_bonus.has_value()) new_info->health_shield_bonus = health_shield_bonus.value();

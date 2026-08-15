@@ -7,7 +7,7 @@
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer),
     upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
-    upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
+    //upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
     set_current_weapon(current_weapon_type);
     set_current_engine(current_engine_type);
     set_current_shield(current_shield_type);
@@ -129,18 +129,18 @@ PlayerCurrentAttributes Player::get_player_attributes() const {
 
 void Player::take_damage(float damage) {
     if (player_current_attributes.current_health_shield > 0.0f) {
-        player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce);
+        player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
     }
     else
     {
-        player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce);
+        player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
     }
 }
 
 void Player::set_current_weapon(const WeaponType new_weapon) {
     current_weapon_type = new_weapon;
     player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
-        (1 + player_bonus_attributes.attack_interval_bonus);
+        (1 - player_bonus_attributes.attack_interval_bonus);
     upgrades_manager.swap_weapon_upgrade(current_weapon_type);
 }
 
@@ -153,11 +153,11 @@ void Player::set_current_engine(const EngineType new_engine) {
     player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
     player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
     player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
-    player_current_attributes.damage_reduce *= (1 + player_bonus_attributes.damage_reduce_bonus);
+    player_current_attributes.damage_reduce_coefficient = (1 + player_bonus_attributes.damage_reduce_bonus);
     player_current_attributes.score_coefficient = (1 + player_bonus_attributes.score_bonus);
     player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
     player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
-        (1 + player_bonus_attributes.attack_interval_bonus);
+        (1 - player_bonus_attributes.attack_interval_bonus);
 }
 
 void Player::set_current_shield(const ShieldType new_shield) {
@@ -169,9 +169,9 @@ void Player::set_current_shield(const ShieldType new_shield) {
     player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
     player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
     player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
-    player_current_attributes.damage_reduce *= (1 + player_bonus_attributes.damage_reduce_bonus);
+    player_current_attributes.damage_reduce_coefficient = (1 + player_bonus_attributes.damage_reduce_bonus);
     player_current_attributes.score_coefficient *= (1 + player_bonus_attributes.score_bonus);
     player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
     player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
-        (1 + player_bonus_attributes.attack_interval_bonus);
+        (1 - player_bonus_attributes.attack_interval_bonus);
 }

@@ -29,11 +29,11 @@ protected:
     float life_time = 7.0f;
     bool is_shot_dead = false;
 
-    void init_shot(const SDL_FRect& source_position, const char* file_path);
+    void init_shot(const SDL_FRect& source_position, std::string file_path);
 
 public:
     Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
-         const char* file_path, float width, float height, int total_frame, int size_frame,
+         std::string file_path, float width, float height, int total_frame, int size_frame,
          float speed, float damage);
     virtual ~Shot();
 

@@ -8,12 +8,12 @@
 #include <SDL3_image/SDL_image.h>
 
 Shot::Shot(SDL_Renderer *renderer, const SDL_FRect& source_position, double degrees,
-           const char* file_path, float width, float height, int total_frame, int size_frame,
+            std::string file_path, float width, float height, int total_frame, int size_frame,
            float speed, float damage) :
         renderer(renderer), shot_angle(degrees), shot_texture_width(width),
         shot_texture_height(height), total_frame(total_frame), size_frame(size_frame), speed(speed), damage(damage)  {
 
-    shot_texture = IMG_LoadTexture(renderer, file_path);
+    shot_texture = IMG_LoadTexture(renderer, file_path.c_str());
     if (!shot_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }

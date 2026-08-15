@@ -11,15 +11,15 @@ UpgradesManager::UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
             current_shield_upgrade(shield_type) {
 
     weapon_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path.c_str());
     engine_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path.c_str());
     engine_effects_idle_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path);
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path.c_str());
     engine_effects_powering_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path);
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path.c_str());
     shield_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path.c_str());
 
     if (!weapon_texture || !engine_texture || !engine_effects_idle_texture
         || !engine_effects_powering_texture || !shield_texture) {
@@ -94,23 +94,23 @@ void UpgradesManager::draw_shield(SDL_FRect player_screen_pos, double player_ang
 void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
     current_weapon_upgrade = new_weapon;
     weapon_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path.c_str());
 }
 
 void UpgradesManager::swap_engine_upgrade(EngineType new_engine) {
     current_engine_upgrade = new_engine;
     engine_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path.c_str());
     engine_effects_idle_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path);
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).idle_file_path.c_str());
     engine_effects_powering_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path);
+        UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade).powering_file_path.c_str());
 }
 
 void UpgradesManager::swap_shield_upgrade(ShieldType new_shield) {
     current_shield_upgrade = new_shield;
     shield_texture = IMG_LoadTexture(renderer,
-        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path);
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path.c_str());
 }
 
 void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool is_player_moving) {

@@ -22,7 +22,7 @@ struct PlayerCurrentAttributes {
     float damage_coefficient = 0.0f;
     float max_health_shield = 100;
     float current_health_shield = 100;
-    float damage_reduce = 0.0f;
+    float damage_reduce_coefficient = 0.0f;
     float score_coefficient = 0.0f;
     float max_health = 100.0f;
     float current_health = 100.0f;
@@ -32,7 +32,7 @@ struct PlayerCurrentAttributes {
         speed = 1200.0f;
         damage_coefficient = 0.0f;
         max_health_shield = 100;
-        damage_reduce = 0.0f;
+        damage_reduce_coefficient = 0.0f;
         score_coefficient = 0.0f;
         max_health = 100.0f;
         attack_interval = 1000.0f;
@@ -47,7 +47,7 @@ private:
     SDL_FRect player_position = {0, 0, 192, 192};;
     double player_angle = 0.0;
 
-    WeaponType current_weapon_type = WeaponType::None;
+    WeaponType current_weapon_type = WeaponType::Laser;
     EngineType current_engine_type = EngineType::Burst;
     ShieldType current_shield_type = ShieldType::None;
     float attack_timer = 0.0f;

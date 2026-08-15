@@ -9,7 +9,7 @@ Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
     auto* upgrade_info = UpgradeDataManager::get_instance().get_upgrade_info(type, subtype);
 
     shell_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/upgrades/shell/upgrade.png");
-    icon_texture = IMG_LoadTexture(renderer, upgrade_info->upgrade_file_path);
+    icon_texture = IMG_LoadTexture(renderer, upgrade_info->upgrade_file_path.c_str());
     if (!shell_texture || !icon_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
