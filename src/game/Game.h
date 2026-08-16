@@ -13,6 +13,7 @@
 #include "hud/HotBar.h"
 #include <memory>
 #include <vector>
+#include "Fonts.hpp"
 
 class Game {
 private:
@@ -41,6 +42,11 @@ private:
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<std::unique_ptr<Shot>> enemies_shots;
 
+    SDL_Surface* level_surface;
+    SDL_Texture* level_texture;
+    SDL_Surface* score_surface;
+    SDL_Texture* score_texture;
+
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
     void spawn_upgrade();
@@ -48,6 +54,8 @@ private:
     void update_collisions();
     void update_player_move(float delta_time);
     void update_clen();
+
+    void draw_game_score();
 
 public:
     Game(SDL_Renderer *renderer, int window_width, int window_height);

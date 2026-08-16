@@ -25,6 +25,9 @@ UpgradesManager::UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
         || !engine_effects_powering_texture || !shield_texture) {
         std::cerr << "SDL texture error: " << SDL_GetError() << std::endl;
     }
+
+    weapon_frame_duration = (WeaponSystem::get_instance().get_interval_by_name(current_weapon_upgrade) /
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->total_frames);
 }
 
 UpgradesManager::~UpgradesManager() {
@@ -95,6 +98,8 @@ void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
     current_weapon_upgrade = new_weapon;
     weapon_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path.c_str());
+    weapon_frame_duration = (WeaponSystem::get_instance().get_interval_by_name(current_weapon_upgrade) /
+        UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->total_frames);
 }
 
 void UpgradesManager::swap_engine_upgrade(EngineType new_engine) {
@@ -117,8 +122,8 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
     if (is_player_attacking) { is_attack_animation = true; }
     if (is_attack_animation) {
         weapon_timer += delta_time;
-        if (weapon_timer >= frame_duration) {
-            weapon_timer -= frame_duration;
+        if (weapon_timer >= weapon_frame_duration) {
+            weapon_timer -= weapon_frame_duration;
             current_weapon_frame++;
             if (current_weapon_frame >=
                 UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->total_frames) {
@@ -135,8 +140,8 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
     }
 
     engine_timer += delta_time;
-    if (engine_timer >= frame_duration) {
-        engine_timer -= frame_duration;
+    if (engine_timer >= upgrade_frame_duration) {
+        engine_timer -= upgrade_frame_duration;
         current_engine_frame++;
         EngineEffects effects = UpgradeDataManager::get_instance().get_engine_effects_info(current_engine_upgrade);
 
@@ -147,8 +152,8 @@ void  UpgradesManager::update(float delta_time, bool is_player_attacking, bool i
     }
 
     shield_timer += delta_time;
-    if (shield_timer >= frame_duration) {
-        shield_timer -= frame_duration;
+    if (shield_timer >= upgrade_frame_duration) {
+        shield_timer -= upgrade_frame_duration;
         current_shield_frame++;
         if (current_shield_frame >=
             UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->total_frames) {

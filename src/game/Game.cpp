@@ -10,9 +10,11 @@
 
 #include "GameAttributes.hpp"
 #include "enemy/MobsSystem.hpp"
+#include <format>
+#include <SDL3_ttf/SDL_ttf.h>
 
 Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : renderer(renderer),
-    window_width(window_width), window_height(window_height) {
+                                                                          window_width(window_width), window_height(window_height) {
         player = std::make_unique<Player>(renderer);
         background = std::make_unique<Background>(renderer);
         hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
@@ -270,6 +272,26 @@ void Game::handle_event(SDL_Event *event) const {
     hotbar->handle_event(event);
 }
 
+void Game::draw_game_score() {
+    std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
+    std::string score_string = std::format("Score: {}", GameAttributes::get_instance().total_score);
+    level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
+    score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
+    level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
+    score_texture = SDL_CreateTextureFromSurface(renderer, score_surface);
+
+    if (level_texture && score_texture) {
+        float l_w, l_h, s_w, s_h;
+        SDL_GetTextureSize(level_texture, &l_w, &l_h);
+        SDL_GetTextureSize(score_texture, &s_w, &s_h);
+        SDL_FRect l_rect = {(window_width - l_w) / 2.0f, (window_height / 20.0f) - 40.0f, l_w, l_h};
+        SDL_FRect s_rect = {(window_width - s_w) / 2.0f, (window_height / 20.0f) + 40.0f, s_w, s_h};
+
+        SDL_RenderTexture(renderer, level_texture, nullptr, &l_rect);
+        SDL_RenderTexture(renderer, score_texture, nullptr, &s_rect);
+    }
+}
+
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
@@ -288,4 +310,6 @@ void Game::draw_game() {
     for (auto& enemy_shot : enemies_shots) {
         enemy_shot->draw_shot(camera_x, camera_y);
     }
+
+    draw_game_score();
 }

@@ -8,6 +8,7 @@
 #include "UpgradeDataManager.hpp"
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
+#include "../weapon/WeaponSystem.hpp"
 
 class UpgradesManager {
 private:
@@ -22,7 +23,8 @@ private:
     EngineType current_engine_upgrade;
     ShieldType current_shield_upgrade;
 
-    float frame_duration = 0.09f;
+    float weapon_frame_duration = 0.09f;
+    float upgrade_frame_duration = 0.09f;
     float weapon_timer = 0.0f;
     float engine_timer = 0.0f;
     float shield_timer = 0.0f;

@@ -10,7 +10,7 @@
 
 class Fonts {
 private:
-    TTF_Font* title_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 200);
+    TTF_Font* title_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 150);
     TTF_Font* classic_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 100);
 
     Fonts() = default;

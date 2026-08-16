@@ -8,7 +8,7 @@
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_ttf/SDL_ttf.h>
-#include "Fonts.hpp"
+#include "../game/Fonts.hpp"
 #include <array>
 #include "../GlobalEvent.h"
 
