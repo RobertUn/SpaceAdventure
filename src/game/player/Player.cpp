@@ -4,9 +4,10 @@
 
 #include "Player.h"
 #include <cmath>
+#include "../GameAttributes.hpp"
 
 Player::Player(SDL_Renderer *renderer) : renderer(renderer),
-    upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
+                                         upgrades_manager(renderer, current_weapon_type, current_engine_type, current_shield_type) {
     //upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
     set_current_weapon(current_weapon_type);
     set_current_engine(current_engine_type);
@@ -149,15 +150,16 @@ void Player::set_current_engine(const EngineType new_engine) {
     upgrades_manager.swap_engine_upgrade(current_engine_type);
     upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
 
+    auto& global_bonus = GameAttributes::get_instance();
     player_current_attributes.set_to_base();
-    player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
-    player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
-    player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
-    player_current_attributes.damage_reduce_coefficient = (1 + player_bonus_attributes.damage_reduce_bonus);
-    player_current_attributes.score_coefficient = (1 + player_bonus_attributes.score_bonus);
-    player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
+    player_current_attributes.speed *= ((1 + player_bonus_attributes.speed_bonus) * global_bonus.player_total_speed_bonus);
+    player_current_attributes.damage_coefficient = ((1 + player_bonus_attributes.damage_bonus) * global_bonus.player_total_damage_bonus);
+    player_current_attributes.max_health_shield *= ((1 + player_bonus_attributes.health_shield_bonus) * global_bonus.player_total_shield_bonus);
+    player_current_attributes.damage_reduce_coefficient = ((1 + player_bonus_attributes.damage_reduce_bonus) * global_bonus.player_total_damage_reduce_bonus);
+    player_current_attributes.score_coefficient = ((1 + player_bonus_attributes.score_bonus) * global_bonus.player_total_score_bonus);
+    player_current_attributes.max_health *= ((1 + player_bonus_attributes.health_bonus) * global_bonus.player_total_health_bonus);
     player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
-        (1 - player_bonus_attributes.attack_interval_bonus);
+        (1 - (player_bonus_attributes.attack_interval_bonus * global_bonus.player_total_attack_interval_bonus));
 }
 
 void Player::set_current_shield(const ShieldType new_shield) {
@@ -165,13 +167,14 @@ void Player::set_current_shield(const ShieldType new_shield) {
     upgrades_manager.swap_shield_upgrade(current_shield_type);
     upgrades_manager.rescale_bonus_attributes(player_bonus_attributes);
 
+    auto& global_bonus = GameAttributes::get_instance();
     player_current_attributes.set_to_base();
-    player_current_attributes.speed *= (1 + player_bonus_attributes.speed_bonus);
-    player_current_attributes.damage_coefficient = (1 + player_bonus_attributes.damage_bonus);
-    player_current_attributes.max_health_shield *= (1 + player_bonus_attributes.health_shield_bonus);
-    player_current_attributes.damage_reduce_coefficient = (1 + player_bonus_attributes.damage_reduce_bonus);
-    player_current_attributes.score_coefficient *= (1 + player_bonus_attributes.score_bonus);
-    player_current_attributes.max_health *= (1 + player_bonus_attributes.health_bonus);
+    player_current_attributes.speed *= ((1 + player_bonus_attributes.speed_bonus) * global_bonus.player_total_speed_bonus);
+    player_current_attributes.damage_coefficient = ((1 + player_bonus_attributes.damage_bonus) * global_bonus.player_total_damage_bonus);
+    player_current_attributes.max_health_shield *= ((1 + player_bonus_attributes.health_shield_bonus) * global_bonus.player_total_shield_bonus);
+    player_current_attributes.damage_reduce_coefficient = ((1 + player_bonus_attributes.damage_reduce_bonus) * global_bonus.player_total_damage_reduce_bonus);
+    player_current_attributes.score_coefficient = ((1 + player_bonus_attributes.score_bonus) * global_bonus.player_total_score_bonus);
+    player_current_attributes.max_health *= ((1 + player_bonus_attributes.health_bonus) * global_bonus.player_total_health_bonus);
     player_current_attributes.attack_interval = WeaponSystem::get_instance().get_interval_by_name(current_weapon_type) *
-        (1 - player_bonus_attributes.attack_interval_bonus);
+        (1 - (player_bonus_attributes.attack_interval_bonus * global_bonus.player_total_attack_interval_bonus));
 }

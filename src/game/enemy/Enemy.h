@@ -26,6 +26,7 @@ private:
     float total_frame;
 
     float speed;
+    double score;
     float health;
 
     WeaponType enemy_weapon_type;
@@ -39,7 +40,8 @@ public:
     Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
         std::vector<GameEvent>* event_queue,
         WeaponType weapon_type, std::string file_path,
-        float width, float height, float total_frame, float speed, float health);
+        float width, float height, float total_frame,
+        float speed, float health, double score);
     virtual ~Enemy();
 
     void update(float delta_time, SDL_FRect player_position);
@@ -55,6 +57,7 @@ public:
 
     void take_damage(float damage) { health -= damage; }
     float get_health() const { return health; };
+    float get_score() const { return score; };
     bool is_dead() const { return is_enemy_dead; }
     void destroy() { is_enemy_dead = true; }
 };

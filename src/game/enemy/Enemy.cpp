@@ -8,13 +8,17 @@
 #include <cmath>
 #include <utility>
 
+#include "../GameAttributes.hpp"
+
 Enemy::Enemy(SDL_Renderer* renderer, const SDL_FRect& player_position,
              std::vector<GameEvent>* event_queue,
              WeaponType weapon_type, std::string file_path,
-             float width, float height, float total_frame, float speed, float health) :
+             float width, float height, float total_frame,
+             float speed, float health, double score) :
         renderer(renderer), event_queue(event_queue), enemy_weapon_type(weapon_type),
         enemy_texture_width(width), enemy_texture_height(height), total_frame(total_frame),
-        speed(speed), health(health) {
+        speed(speed * GameAttributes::get_instance().enemy_speed_coefficient),
+        health(health * GameAttributes::get_instance().enemy_health_coefficient), score(score) {
 
     attack_interval = WeaponSystem::get_instance().get_interval_by_name(enemy_weapon_type);
 

@@ -8,6 +8,7 @@
 #include <iostream>
 #include <random>
 
+#include "GameAttributes.hpp"
 #include "enemy/MobsSystem.hpp"
 
 Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : renderer(renderer),
@@ -111,6 +112,8 @@ void Game::update_collisions() {
                 enemy->take_damage(player_shot->get_damage() * player->get_player_attributes().damage_coefficient);
                 player_shot->destroy();
                 if (enemy->get_health() <= 0.0f) {
+                    GameAttributes::get_instance().total_score += (enemy->get_score() * player->get_player_attributes().score_coefficient);
+                    std::cout << GameAttributes::get_instance().total_score << std::endl;
                     enemy->destroy();
                 }
                 break;
@@ -131,7 +134,7 @@ void Game::update_collisions() {
         float sum_radius = (p_radius + es_radius) * (p_radius + es_radius);
 
         if (distance <= sum_radius) {
-            player->take_damage(enemy_shot->get_damage());
+            player->take_damage(enemy_shot->get_damage() * GameAttributes::get_instance().enemy_damage_coefficient);
             enemy_shot->destroy();
             if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры

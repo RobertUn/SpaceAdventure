@@ -41,6 +41,7 @@ add_executable(Space_Adventure
         src/menu/BaseMenu.h
         src/GlobalEvent.h
         src/menu/Fonts.hpp
+        src/game/GameAttributes.hpp
 )
 
 target_link_libraries(Space_Adventure PRIVATE
