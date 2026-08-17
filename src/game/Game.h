@@ -36,19 +36,23 @@ private:
     float upgrade_spawn_cooldown = 1.0f;
     std::vector<Upgrade> player_upgrades;
 
+    float score_requirement_for_next_boss = 0.0f;
+    std::unique_ptr<Enemy> boss;
     float enemy_spawn_timer = 0.0f;
     float enemy_spawn_cooldown = 1.0f;
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<std::unique_ptr<Shot>> enemies_shots;
 
-    SDL_Surface* level_surface;
-    SDL_Texture* level_texture;
-    SDL_Surface* score_surface;
-    SDL_Texture* score_texture;
+    SDL_Surface* level_surface{};
+    SDL_Texture* level_texture{};
+    SDL_Surface* score_surface{};
+    SDL_Texture* score_texture{};
 
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
+    void spawn_boss();
+    void destroy_boss();
     void spawn_upgrade();
 
     void update_collisions();

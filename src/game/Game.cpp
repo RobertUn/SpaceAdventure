@@ -18,6 +18,8 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
         player = std::make_unique<Player>(renderer);
         background = std::make_unique<Background>(renderer);
         hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
+
+        score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
 }
 
 void Game::spawn_shot(const GameEvent& event) {
@@ -51,13 +53,26 @@ void Game::spawn_enemy() {
 
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_int_distribution<int> distrib(0, 2);
+    std::uniform_int_distribution<int> distrib(0, 5);
     int mob_index = distrib(gen);
 
     new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
+}
+
+void Game::spawn_boss() {
+    enemies.clear();
+    enemies_shots.clear();
+    enemy_limit = 0;
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(6, 7);
+    int boss_index = distrib(gen);
+
+    boss = MobsSystem::get_instance().create_mob(boss_index, renderer, player->get_position(), &event_queue);
 }
 
 void Game::spawn_upgrade() {
@@ -117,6 +132,29 @@ void Game::update_collisions() {
                     GameAttributes::get_instance().total_score += (enemy->get_score() * player->get_player_attributes().score_coefficient);
                     std::cout << GameAttributes::get_instance().total_score << std::endl;
                     enemy->destroy();
+                }
+                break;
+            }
+        }
+
+        if (boss) {
+            if (boss->is_dead()) { continue; }
+
+            SDL_FPoint ps_center = player_shot->get_texture_center();
+            SDL_FPoint b_center = boss->get_texture_center();
+            float dx = ps_center.x - b_center.x;
+            float dy = ps_center.y - b_center.y;
+            float distance = (dx * dx) + (dy * dy);
+            float sum_radius = ((player_shot->get_texture_radius() + boss->get_texture_radius())
+                * (player_shot->get_texture_radius() + boss->get_texture_radius()));
+
+            if (distance <= sum_radius) {
+                boss->take_damage(player_shot->get_damage() * player->get_player_attributes().damage_coefficient);
+                player_shot->destroy();
+                if (boss->get_health() <= 0.0f) {
+                    GameAttributes::get_instance().total_score += (boss->get_score() * player->get_player_attributes().score_coefficient);
+                    std::cout << GameAttributes::get_instance().total_score << std::endl;
+                    boss->destroy();
                 }
                 break;
             }
@@ -208,6 +246,15 @@ void Game::update_clen() {
     ).begin(),
     enemies.end()
     );
+
+    if (boss) {
+        if (boss->is_dead()) {
+            boss = nullptr;
+            enemy_limit = 100;
+            GameAttributes::get_instance().boss_killed();
+            score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
+        }
+    }
 }
 
 void Game::update(float delta_time) {
@@ -226,11 +273,18 @@ void Game::update(float delta_time) {
     for (auto& enemy_shot : enemies_shots) {
         enemy_shot->update(delta_time);
     }
+    if (boss) {
+        boss->update(delta_time, player->get_position());
+    }
 
     enemy_spawn_timer += delta_time;
     if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
         spawn_enemy();
         enemy_spawn_timer -= enemy_spawn_cooldown;
+    }
+
+    if (GameAttributes::get_instance().total_score >= score_requirement_for_next_boss && !boss) {
+        spawn_boss();
     }
 
     upgrade_spawn_timer += delta_time;
@@ -274,7 +328,7 @@ void Game::handle_event(SDL_Event *event) const {
 
 void Game::draw_game_score() {
     std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
-    std::string score_string = std::format("Score: {}", GameAttributes::get_instance().total_score);
+    std::string score_string = std::format("Score: {}", std::trunc(GameAttributes::get_instance().total_score));
     level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
     score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
     level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
@@ -309,6 +363,9 @@ void Game::draw_game() {
     }
     for (auto& enemy_shot : enemies_shots) {
         enemy_shot->draw_shot(camera_x, camera_y);
+    }
+    if (boss) {
+        boss->draw_enemy(camera_x, camera_y);
     }
 
     draw_game_score();
