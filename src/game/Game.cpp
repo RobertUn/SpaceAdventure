@@ -18,6 +18,7 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
         player = std::make_unique<Player>(renderer);
         background = std::make_unique<Background>(renderer);
         hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
+        infobar = std::make_unique<InfoBar>(renderer, window_width, window_height);
 
         score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
 }
@@ -259,6 +260,8 @@ void Game::update_clen() {
 
 void Game::update(float delta_time) {
     player->update(delta_time, event_queue);
+    auto player_attributes = player->get_player_attributes();
+    infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
     background->update(camera_x, camera_y);
 
     for (auto& player_shot : player_shots) {
@@ -349,7 +352,8 @@ void Game::draw_game_score() {
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
-    hotbar->draw_hotbar(player->get_current_weapon());
+    hotbar->draw_hot_bar(player->get_current_weapon());
+    infobar->draw_info_bar(player->get_texture());
 
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);

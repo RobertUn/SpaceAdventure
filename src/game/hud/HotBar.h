@@ -41,7 +41,7 @@ public:
     HotBar(SDL_Renderer* renderer, std::vector<GameEvent>* event_queue, int window_width, int window_height);
     ~HotBar();
 
-    void draw_hotbar(WeaponType current_player_weapon);
+    void draw_hot_bar(WeaponType current_player_weapon);
     void handle_event(SDL_Event *event);
 };
 

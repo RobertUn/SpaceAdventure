@@ -11,6 +11,7 @@
 #include "enemy/Mobs.h"
 #include "weapon/WeaponSystem.hpp"
 #include "hud/HotBar.h"
+#include "hud/InfoBar.h"
 #include <memory>
 #include <vector>
 #include "Fonts.hpp"
@@ -23,6 +24,7 @@ private:
 
     std::unique_ptr<Background> background;
     std::unique_ptr<HotBar> hotbar;
+    std::unique_ptr<InfoBar> infobar;
     std::unique_ptr<Player> player;
     std::vector<std::unique_ptr<Shot>> player_shots;
 

@@ -42,6 +42,8 @@ add_executable(Space_Adventure
         src/GlobalEvent.h
         src/game/Fonts.hpp
         src/game/GameAttributes.hpp
+        src/game/hud/InfoBar.cpp
+        src/game/hud/InfoBar.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

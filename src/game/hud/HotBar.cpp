@@ -6,14 +6,14 @@
 
 HotBar::HotBar(SDL_Renderer *renderer, std::vector<GameEvent>* event_queue, int window_width, int window_height)
     : renderer(renderer), event_queue(event_queue), window_width(window_width), window_height(window_height) {
-    unlock_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/base_icon.png");
-    lock_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/lock_icon.png");
-    select_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/select_icon.png");
+    unlock_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/base_icon.png");
+    lock_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/lock_icon.png");
+    select_icon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/select_icon.png");
 
-    weapon_icon_texture[0].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/BasicShot_icon.png");
-    weapon_icon_texture[1].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/PlasmaShot_icon.png");
-    weapon_icon_texture[2].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/RocketShot_icon.png");
-    weapon_icon_texture[3].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBat/LaserShot_icon.png");
+    weapon_icon_texture[0].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/BasicShot_icon.png");
+    weapon_icon_texture[1].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/PlasmaShot_icon.png");
+    weapon_icon_texture[2].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/RocketShot_icon.png");
+    weapon_icon_texture[3].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/LaserShot_icon.png");
 
     hotbar_start_position.x = (static_cast<float>(window_width) - ((4 * slot_size) + (3 * padding))) / 2.0f;
     hotbar_start_position.y = static_cast<float>(window_height) - slot_size - 20.0f;
@@ -31,7 +31,7 @@ HotBar::~HotBar() {
     }
 }
 
-void HotBar::draw_hotbar(WeaponType current_player_weapon) {
+void HotBar::draw_hot_bar(WeaponType current_player_weapon) {
     for (int i = 0; i < weapon_icon_texture.size(); i++) {
         SDL_FRect current_icon_position = {hotbar_start_position.x + static_cast<float>(i) * (slot_size + padding),
             hotbar_start_position.y, hotbar_start_position.w, hotbar_start_position.h};

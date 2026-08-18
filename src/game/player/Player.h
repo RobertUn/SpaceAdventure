@@ -6,7 +6,6 @@
 #define SPACE_ADVENTURE_PLAYER_H
 
 #include <iostream>
-#include <vector>
 #include <string>
 #include "../GameEvent.h"
 #include "../weapon/WeaponSystem.hpp"
@@ -15,6 +14,9 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
 #include <map>
+#include <vector>
+#include <ranges>
+#include <array>
 #include "UpgradesManager.h"
 
 struct PlayerCurrentAttributes {
@@ -42,7 +44,8 @@ struct PlayerCurrentAttributes {
 class Player {
 private:
     SDL_Renderer *renderer = nullptr;
-    SDL_Texture* player_texture = nullptr;
+    size_t current_player_texture_index = 0;
+    std::array<SDL_Texture*, 4> player_textures{};
 
     SDL_FRect player_position = {0, 0, 192, 192};;
     double player_angle = 0.0;
@@ -68,6 +71,7 @@ public:
     void draw_player(float camera_x, float camera_y);
 
     SDL_FRect get_position() const;
+    SDL_Texture* get_texture() const;
     double get_player_angle() const;
     float get_texture_radius() const;
     SDL_FPoint get_texture_center() const;
