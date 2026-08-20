@@ -152,10 +152,14 @@ void Player::take_damage(float damage) {
     if (player_current_attributes.current_health_shield > 0.0f) {
         player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
     }
-    else
-    {
+    else {
         player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
     }
+}
+
+void Player::take_health(HealerType healer_type) {
+    if (healer_type == HealerType::Health) { player_current_attributes.current_health += (player_current_attributes.max_health / 4); }
+    if (healer_type == HealerType::Shield) { player_current_attributes.current_health_shield += (player_current_attributes.max_health_shield / 10); }
 }
 
 void Player::set_current_weapon(const WeaponType new_weapon) {

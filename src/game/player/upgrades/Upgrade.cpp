@@ -5,7 +5,7 @@
 #include "Upgrade.h"
 
 Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
-    UpgradeType type, SubtypeVariant subtype) : renderer(renderer), upgrade_type(type), upgrade_subtype(subtype) {
+                 UpgradeType type, SubtypeVariant subtype) : renderer(renderer), upgrade_type(type), upgrade_subtype(subtype) {
     auto* upgrade_info = UpgradeDataManager::get_instance().get_upgrade_info(type, subtype);
 
     shell_texture = IMG_LoadTexture(renderer, "../assets/player/Main Ship/upgrades/shell/upgrade.png");
@@ -27,12 +27,12 @@ Upgrade::Upgrade(SDL_Renderer* renderer, const SDL_FRect& player_position,
 }
 
 Upgrade::Upgrade(Upgrade&& other) noexcept : renderer(other.renderer),
-    shell_texture(other.shell_texture) , icon_texture(other.icon_texture),
-    upgrade_type(other.upgrade_type), upgrade_subtype(other.upgrade_subtype),
-    upgrade_position(other.upgrade_position), life_time(other.life_time),
-    is_upgrade_dead(other.is_upgrade_dead) {
-        other.shell_texture = nullptr;
-        other.icon_texture = nullptr;
+        shell_texture(other.shell_texture) , icon_texture(other.icon_texture),
+        upgrade_type(other.upgrade_type), upgrade_subtype(other.upgrade_subtype),
+        upgrade_position(other.upgrade_position), life_time(other.life_time),
+        is_upgrade_dead(other.is_upgrade_dead) {
+    other.shell_texture = nullptr;
+    other.icon_texture = nullptr;
 }
 
 Upgrade& Upgrade::operator=(Upgrade&& other) noexcept {

@@ -9,7 +9,7 @@
 #include <string>
 #include "../GameEvent.h"
 #include "../weapon/WeaponSystem.hpp"
-#include "UpgradeDataManager.hpp"
+#include "upgrades/UpgradeDataManager.hpp"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
@@ -17,7 +17,8 @@
 #include <vector>
 #include <ranges>
 #include <array>
-#include "UpgradesManager.h"
+#include "upgrades/UpgradesManager.h"
+#include "Healer.h"
 
 struct PlayerCurrentAttributes {
     float speed = 1200;
@@ -79,6 +80,7 @@ public:
     PlayerCurrentAttributes get_player_attributes() const;
 
     void take_damage(float damage);
+    void take_health(HealerType);
     void set_current_weapon(WeaponType new_weapon);
     void set_current_engine(EngineType new_engine);
     void set_current_shield(ShieldType new_shield);

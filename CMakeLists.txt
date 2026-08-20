@@ -32,11 +32,11 @@ add_executable(Space_Adventure
         src/game/enemy/MobsSystem.hpp
         src/game/hud/HotBar.cpp
         src/game/hud/HotBar.h
-        src/game/player/UpgradeDataManager.hpp
-        src/game/player/UpgradesManager.cpp
-        src/game/player/UpgradesManager.h
-        src/game/player/Upgrade.cpp
-        src/game/player/Upgrade.h
+        src/game/player/upgrades/UpgradeDataManager.hpp
+        src/game/player/upgrades/UpgradesManager.cpp
+        src/game/player/upgrades/UpgradesManager.h
+        src/game/player/upgrades/Upgrade.cpp
+        src/game/player/upgrades/Upgrade.h
         src/menu/BaseMenu.cpp
         src/menu/BaseMenu.h
         src/GlobalEvent.h
@@ -44,6 +44,8 @@ add_executable(Space_Adventure
         src/game/GameAttributes.hpp
         src/game/hud/InfoBar.cpp
         src/game/hud/InfoBar.h
+        src/game/player/Healer.cpp
+        src/game/player/Healer.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

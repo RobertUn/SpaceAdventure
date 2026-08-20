@@ -7,7 +7,7 @@
 #include <memory>
 #include <unordered_map>
 #include "Shot.h"
-#include "../player/UpgradeDataManager.hpp"
+#include "../player/upgrades/UpgradeDataManager.hpp"
 
 // Данные о конкретном типе оружия: интервал + лямбда-фабрика
 struct ShotConfig {

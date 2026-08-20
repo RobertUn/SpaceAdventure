@@ -7,7 +7,8 @@
 
 #include "player/Player.h"
 #include "background/Background.h"
-#include "player/Upgrade.h"
+#include "player/upgrades/Upgrade.h"
+#include "player/Healer.h"
 #include "enemy/Mobs.h"
 #include "weapon/WeaponSystem.hpp"
 #include "hud/HotBar.h"
@@ -36,7 +37,11 @@ private:
 
     float upgrade_spawn_timer = 0.0f;
     float upgrade_spawn_cooldown = 1.0f;
-    std::vector<Upgrade> player_upgrades;
+    std::vector<Upgrade> upgrades_in_game;
+
+    float healer_spawn_timer = 0.0f;
+    float healer_spawn_cooldown = 1.0f;
+    std::vector<Healer> healers_in_game;
 
     float score_requirement_for_next_boss = 0.0f;
     std::unique_ptr<Enemy> boss;
@@ -54,8 +59,8 @@ private:
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
     void spawn_boss();
-    void destroy_boss();
     void spawn_upgrade();
+    void spawn_healer();
 
     void update_collisions();
     void update_player_move(float delta_time);

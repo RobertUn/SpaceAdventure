@@ -8,7 +8,7 @@
 #include "UpgradeDataManager.hpp"
 #include <SDL3/SDL_rect.h>
 #include <SDL3_image/SDL_image.h>
-#include "../weapon/WeaponSystem.hpp"
+#include "../../weapon/WeaponSystem.hpp"
 
 class UpgradesManager {
 private:

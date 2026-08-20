@@ -106,8 +106,16 @@ void Game::spawn_upgrade() {
             break;
     }
 
-    player_upgrades.emplace_back(renderer, player->get_position(), random_type, random_subtype);
+    upgrades_in_game.emplace_back(renderer, player->get_position(), random_type, random_subtype);
+}
 
+void Game::spawn_healer() {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> type_dist(0, 1);
+    auto random_type = static_cast<HealerType>(type_dist(gen));
+
+    healers_in_game.emplace_back(renderer, player->get_position(), random_type);
 }
 
 void Game::update_collisions() {
@@ -183,19 +191,35 @@ void Game::update_collisions() {
         }
     }
 
-    for (auto& player_upgrade : player_upgrades) {
-        if (player_upgrade.is_dead()) { continue; }
+    for (auto& upgrade : upgrades_in_game) {
+        if (upgrade.is_dead()) { continue; }
 
-        SDL_FPoint pu_center = player_upgrade.get_texture_center();
-        float pu_radius = player_upgrade.get_texture_radius();
-        float dx = p_center.x - pu_center.x;
-        float dy = p_center.y - pu_center.y;
+        SDL_FPoint u_center = upgrade.get_texture_center();
+        float u_radius = upgrade.get_texture_radius();
+        float dx = p_center.x - u_center.x;
+        float dy = p_center.y - u_center.y;
         float distance = (dx * dx) + (dy * dy);
-        float sum_radius = (p_radius + pu_radius) * (p_radius + pu_radius);
+        float sum_radius = (p_radius + u_radius) * (p_radius + u_radius);
 
         if (distance <= sum_radius) {
-            player_upgrade.unlock();
-            player_upgrade.destroy();
+            upgrade.unlock();
+            upgrade.destroy();
+        }
+    }
+
+    for (auto& healer : healers_in_game) {
+        if (healer.is_dead()) { continue; }
+
+        SDL_FPoint h_center = healer.get_texture_center();
+        float h_radius = healer.get_texture_radius();
+        float dx = p_center.x - h_center.x;
+        float dy = p_center.y - h_center.y;
+        float distance = (dx * dx) + (dy * dy);
+        float sum_radius = (p_radius + h_radius) * (p_radius + h_radius);
+
+        if (distance <= sum_radius) {
+            player->take_health(healer.get_healer_type());
+            healer.destroy();
         }
     }
 }
@@ -221,24 +245,6 @@ void Game::update_clen() {
         player_shots.end()
     );
 
-    player_upgrades.erase(
-        std::ranges::remove_if(player_upgrades,
-                               [](const Upgrade& upgrade) {
-                                   return upgrade.is_dead();
-                               }
-        ).begin(),
-        player_upgrades.end()
-    );
-
-    enemies_shots.erase(
-    std::ranges::remove_if(enemies_shots,
-                           [](const std::unique_ptr<Shot>& shot) {
-                               return shot->is_dead();
-                           }
-    ).begin(),
-    enemies_shots.end()
-    );
-
     enemies.erase(
     std::ranges::remove_if(enemies,
                            [](const std::unique_ptr<Enemy>& enemy) {
@@ -256,6 +262,33 @@ void Game::update_clen() {
             score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
         }
     }
+
+    enemies_shots.erase(
+    std::ranges::remove_if(enemies_shots,
+                           [](const std::unique_ptr<Shot>& shot) {
+                               return shot->is_dead();
+                           }
+    ).begin(),
+    enemies_shots.end()
+    );
+
+    upgrades_in_game.erase(
+        std::ranges::remove_if(upgrades_in_game,
+                               [](const Upgrade& upgrade) {
+                                   return upgrade.is_dead();
+                               }
+        ).begin(),
+        upgrades_in_game.end()
+    );
+
+    healers_in_game.erase(
+        std::ranges::remove_if(healers_in_game,
+                            [](const Healer& healer) {
+                                return healer.is_dead();
+                            }
+        ).begin(),
+        healers_in_game.end()
+    );
 }
 
 void Game::update(float delta_time) {
@@ -267,8 +300,11 @@ void Game::update(float delta_time) {
     for (auto& player_shot : player_shots) {
         player_shot->update(delta_time);
     }
-    for (auto& player_upgrade : player_upgrades) {
-        player_upgrade.update(delta_time);
+    for (auto& upgrade : upgrades_in_game) {
+        upgrade.update(delta_time);
+    }
+    for (auto& healer : healers_in_game) {
+        healer.update(delta_time);
     }
     for (auto& enemy : enemies) {
         enemy->update(delta_time, player->get_position());
@@ -280,14 +316,14 @@ void Game::update(float delta_time) {
         boss->update(delta_time, player->get_position());
     }
 
+    if (GameAttributes::get_instance().total_score >= score_requirement_for_next_boss && !boss) {
+        spawn_boss();
+    }
+
     enemy_spawn_timer += delta_time;
     if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
         spawn_enemy();
         enemy_spawn_timer -= enemy_spawn_cooldown;
-    }
-
-    if (GameAttributes::get_instance().total_score >= score_requirement_for_next_boss && !boss) {
-        spawn_boss();
     }
 
     upgrade_spawn_timer += delta_time;
@@ -296,11 +332,19 @@ void Game::update(float delta_time) {
         upgrade_spawn_timer -= upgrade_spawn_cooldown;
     }
 
+    healer_spawn_timer += delta_time;
+    if (healer_spawn_timer >= healer_spawn_cooldown) {
+        spawn_healer();
+        healer_spawn_timer -= healer_spawn_cooldown;
+    }
+
     process_events();
 
     update_collisions();
     update_player_move(delta_time);
     update_clen();
+    std::cout << player->get_player_attributes().current_health << std::endl;
+    std::cout << player->get_player_attributes().current_health_shield << std::endl;
 }
 
 void Game::process_events() {
@@ -358,9 +402,11 @@ void Game::draw_game() {
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);
     }
-    for (auto& player_upgrade : player_upgrades) {
-        //player_upgrade.draw_upgrade(camera_x, camera_y);
-        player_upgrade.draw_upgrade(camera_x, camera_y);
+    for (auto& upgrade : upgrades_in_game) {
+        upgrade.draw_upgrade(camera_x, camera_y);
+    }
+    for (auto& healer : healers_in_game) {
+        healer.draw_healer(camera_x, camera_y);
     }
     for (auto& enemy : enemies) {
         enemy->draw_enemy(camera_x, camera_y);

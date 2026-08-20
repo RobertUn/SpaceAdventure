@@ -5,7 +5,7 @@
 #include "UpgradesManager.h"
 
 UpgradesManager::UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
-        EngineType engine_type, ShieldType shield_type) : renderer(renderer),
+                                 EngineType engine_type, ShieldType shield_type) : renderer(renderer),
             current_weapon_upgrade(weapon_type),
             current_engine_upgrade(engine_type),
             current_shield_upgrade(shield_type) {
