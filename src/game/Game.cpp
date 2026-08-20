@@ -343,8 +343,6 @@ void Game::update(float delta_time) {
     update_collisions();
     update_player_move(delta_time);
     update_clen();
-    std::cout << player->get_player_attributes().current_health << std::endl;
-    std::cout << player->get_player_attributes().current_health_shield << std::endl;
 }
 
 void Game::process_events() {

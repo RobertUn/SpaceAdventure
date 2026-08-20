@@ -15,7 +15,7 @@
 #include "hud/InfoBar.h"
 #include <memory>
 #include <vector>
-#include "Fonts.hpp"
+#include "../Fonts.hpp"
 
 class Game {
 private:

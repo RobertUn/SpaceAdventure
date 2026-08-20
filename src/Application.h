@@ -23,6 +23,7 @@ private:
 
     std::unique_ptr<Game> game;
     std::unique_ptr<BaseMenu> pause_menu;
+    std::unique_ptr<Button> b;
 
 public:
     Application() = default;

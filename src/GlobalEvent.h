@@ -10,18 +10,21 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
-enum class GameState {
+
+enum class ApplicationState {
     MAIN_MENU,
-    SETTINGS_MENU,
     PAUSE_MENU,
+    GAME_OVER,
     GAMEPLAY,
-    GAME_OVER
+    SETTINGS,
+    RECORD_MENU
 };
 
 enum class GlobalEventType {
     START_NEW_GAME,
     SETTINGS,
-    EXIT,
+    EXIT_GAME,
+    EXIT_APPLICATION,
     CONTINUE_THIS_GAME,
     SAVE_GAME,
     LOAD_GAME,
@@ -36,7 +39,7 @@ inline std::array<std::string, 7> ButtonType = {
 
 struct GlobalEvent {
     GlobalEventType event_type;
-    GameState new_game_state;
+    ApplicationState new_application_state;
 };
 
 #endif //SPACE_ADVENTURE_GLOBALEVENT_H

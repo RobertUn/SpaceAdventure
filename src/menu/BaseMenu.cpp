@@ -5,10 +5,10 @@
 #include "BaseMenu.h"
 #include <string>
 
-BaseMenu::BaseMenu(SDL_Renderer* renderer, int window_width, int window_height) : renderer(renderer),
-        window_width(window_width), window_height(window_height) {
+BaseMenu::BaseMenu(SDL_Renderer* renderer, int window_width, int window_height) :
+        renderer(renderer), window_width(window_width), window_height(window_height) {
 
-    std::string text = "Failed to create surface: %s";
+    std::string text = "Pause";
     SDL_Surface* textSurface;
     textSurface = TTF_RenderText_Blended(Fonts::get_title(), text.c_str(), 0, textColor);
     if (!textSurface) {
@@ -21,7 +21,7 @@ BaseMenu::BaseMenu(SDL_Renderer* renderer, int window_width, int window_height) 
     textSurface = nullptr;
 }
 
-void BaseMenu::draw_pause_menu() {
+void BaseMenu::draw_menu() {
     // Включаем прозрачность для рендерера
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 

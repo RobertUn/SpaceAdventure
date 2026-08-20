@@ -28,7 +28,8 @@ SDL_AppResult Application::SDL_AppInit() {
     SDL_SetRenderVSync(renderer, 1);
 
     game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
-    pause_menu = std::make_unique<BaseMenu>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    b = std::make_unique<Button>(renderer, SDL_FRect{800,300,300,300}, "HUI");
+    //pause_menu = std::make_unique<BaseMenu>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
 
     return SDL_APP_CONTINUE;
 }
@@ -39,12 +40,18 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
             return SDL_APP_SUCCESS;
         case SDL_EVENT_KEY_DOWN:
             game->handle_event(event);
+            b->handle_event(event);
             break;
+        case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            b->handle_event(event);
+            break;
+
         default:
             break;
     }
     return SDL_APP_CONTINUE;
 }
+
 
 SDL_AppResult Application::SDL_AppIterate() {
     Uint64 current_time = SDL_GetTicksNS();
@@ -56,8 +63,10 @@ SDL_AppResult Application::SDL_AppIterate() {
     SDL_RenderClear(renderer);
 
     game->update(delta_time);
+    b->update();
     game->draw_game();
-    //pause_menu->draw_pause_menu();
+    b->draw_button();
+    //pause_menu->draw_menu();
 
     SDL_RenderPresent(renderer);
 

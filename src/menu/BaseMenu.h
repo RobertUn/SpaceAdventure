@@ -8,8 +8,10 @@
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3_ttf/SDL_ttf.h>
-#include "../game/Fonts.hpp"
+#include "../Fonts.hpp"
 #include <array>
+#include <vector>
+#include "Button.h"
 #include "../GlobalEvent.h"
 
 
@@ -28,7 +30,7 @@ public:
 
     void update(float delta_time);
     void handle_event(SDL_Event *event) const;
-    void draw_pause_menu();
+    void draw_menu();
 };
 
 

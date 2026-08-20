@@ -40,12 +40,14 @@ add_executable(Space_Adventure
         src/menu/BaseMenu.cpp
         src/menu/BaseMenu.h
         src/GlobalEvent.h
-        src/game/Fonts.hpp
+        src/Fonts.hpp
         src/game/GameAttributes.hpp
         src/game/hud/InfoBar.cpp
         src/game/hud/InfoBar.h
         src/game/player/Healer.cpp
         src/game/player/Healer.h
+        src/menu/Button.cpp
+        src/menu/Button.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE
