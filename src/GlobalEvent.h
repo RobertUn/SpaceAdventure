@@ -20,7 +20,7 @@ enum class ApplicationState {
     RECORD_MENU
 };
 
-enum class GlobalEventType {
+enum class GlobalEvent {
     START_NEW_GAME,
     SETTINGS,
     EXIT_GAME,
@@ -32,14 +32,9 @@ enum class GlobalEventType {
 };
 
 //должен хранить TTF_RenderText_Blended*
-inline std::array<std::string, 7> ButtonType = {
-    "New game", "Settings", "Exit", "Continue",
+inline const std::array<std::string, 8> ButtonType = {
+    "New game", "Settings", "Exit game", "Exit", "Continue",
     "Save game","Load game", "Main menu"
-};
-
-struct GlobalEvent {
-    GlobalEventType event_type;
-    ApplicationState new_application_state;
 };
 
 #endif //SPACE_ADVENTURE_GLOBALEVENT_H

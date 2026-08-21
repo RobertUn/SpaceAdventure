@@ -23,7 +23,8 @@ private:
 
     std::unique_ptr<Game> game;
     std::unique_ptr<BaseMenu> pause_menu;
-    std::unique_ptr<Button> b;
+
+    std::vector<GlobalEvent> global_event_queue;
 
 public:
     Application() = default;

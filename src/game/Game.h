@@ -29,7 +29,7 @@ private:
     std::unique_ptr<Player> player;
     std::vector<std::unique_ptr<Shot>> player_shots;
 
-    std::vector<GameEvent> event_queue;
+    std::vector<GameEvent> game_event_queue;
 
     float camera_x = 0.0f;
     float camera_y = 0.0f;

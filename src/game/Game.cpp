@@ -17,7 +17,7 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
                                                                           window_width(window_width), window_height(window_height) {
         player = std::make_unique<Player>(renderer);
         background = std::make_unique<Background>(renderer);
-        hotbar = std::make_unique<HotBar>(renderer, &event_queue, window_width, window_height);
+        hotbar = std::make_unique<HotBar>(renderer, &game_event_queue, window_width, window_height);
         infobar = std::make_unique<InfoBar>(renderer, window_width, window_height);
 
         score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
@@ -57,7 +57,7 @@ void Game::spawn_enemy() {
     std::uniform_int_distribution<int> distrib(0, 5);
     int mob_index = distrib(gen);
 
-    new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &event_queue);
+    new_enemy = factory.create_mob(mob_index, renderer, player->get_position(), &game_event_queue);
     if (new_enemy) {
         enemies.push_back(std::move(new_enemy));
     }
@@ -73,7 +73,7 @@ void Game::spawn_boss() {
     std::uniform_int_distribution<int> distrib(6, 7);
     int boss_index = distrib(gen);
 
-    boss = MobsSystem::get_instance().create_mob(boss_index, renderer, player->get_position(), &event_queue);
+    boss = MobsSystem::get_instance().create_mob(boss_index, renderer, player->get_position(), &game_event_queue);
 }
 
 void Game::spawn_upgrade() {
@@ -292,7 +292,7 @@ void Game::update_clen() {
 }
 
 void Game::update(float delta_time) {
-    player->update(delta_time, event_queue);
+    player->update(delta_time, game_event_queue);
     auto player_attributes = player->get_player_attributes();
     infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
     background->update(camera_x, camera_y);
@@ -346,7 +346,7 @@ void Game::update(float delta_time) {
 }
 
 void Game::process_events() {
-    for (const auto& event : event_queue) {
+    for (const auto& event : game_event_queue) {
         switch (event.event_type) {
             case GameEventType::SPAWN_PLAYER_BULLET:
             case GameEventType::SPAWN_ENEMY_BULLET:
@@ -359,7 +359,7 @@ void Game::process_events() {
                 break;
         }
     }
-    event_queue.clear();
+    game_event_queue.clear();
 }
 
 void Game::handle_event(SDL_Event *event) const {

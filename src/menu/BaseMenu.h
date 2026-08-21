@@ -18,18 +18,19 @@
 class BaseMenu {
 private:
     SDL_Renderer *renderer = nullptr;
-    SDL_Texture *texture = nullptr;
+    SDL_Texture *title_texture = nullptr;
     int window_width;
     int window_height;
-    SDL_FRect pause_menu_positions;
+    std::vector<Button> buttons_menu;
+    SDL_FRect title_positions;
     SDL_Color textColor = {255, 255, 255, 255};
 
 public:
-    BaseMenu(SDL_Renderer *renderer, int window_width, int window_height);
+    BaseMenu(SDL_Renderer *renderer, std::string title, std::vector<GlobalEvent> buttons, int window_width, int window_height);
     ~BaseMenu() = default;
 
-    void update(float delta_time);
-    void handle_event(SDL_Event *event) const;
+    void update();
+    void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
     void draw_menu();
 };
 

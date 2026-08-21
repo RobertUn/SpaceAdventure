@@ -4,9 +4,9 @@
 
 #include "Button.h"
 
-Button::Button(SDL_Renderer* renderer, SDL_FRect button_position, const std::string& text) :
-            renderer(renderer), button_position(button_position) {
-    SDL_Surface* text_surface = TTF_RenderText_Blended(Fonts::get_classic(), text.c_str(), 0, base_color);
+Button::Button(SDL_Renderer* renderer, SDL_FRect position, GlobalEvent type) :
+            renderer(renderer), button_position(position), button_type(type) {
+    SDL_Surface* text_surface = TTF_RenderText_Blended(Fonts::get_classic(), ButtonType[static_cast<size_t>(button_type)].c_str(), 0, base_color);
     if (!text_surface) {
         SDL_Log("Failed to create surface: %s", SDL_GetError());
         return;
@@ -15,6 +15,38 @@ Button::Button(SDL_Renderer* renderer, SDL_FRect button_position, const std::str
     text_texture = SDL_CreateTextureFromSurface(renderer, text_surface);
     SDL_DestroySurface(text_surface);
     text_surface = nullptr;
+
+    float text_w = 0, text_h = 0;
+    SDL_GetTextureSize(text_texture, &text_w, &text_h);
+    button_position.x -= text_w / 2.0f;
+    button_position.w = text_w;
+    button_position.h = text_h;
+}
+
+Button::Button(Button&& other) noexcept :
+    renderer(other.renderer),
+    text_texture(other.text_texture),
+    button_position(other.button_position),
+    button_type(other.button_type),
+    base_color(other.base_color),
+    selected_color(other.selected_color),
+    selected(other.selected) {
+    other.text_texture = nullptr;
+}
+
+Button& Button::operator=(Button&& other) noexcept {
+    if (this != &other) {
+        SDL_DestroyTexture(text_texture);
+        renderer = other.renderer;
+        text_texture = other.text_texture;
+        button_position = other.button_position;
+        button_type = other.button_type;
+        base_color = other.base_color;
+        selected_color = other.selected_color;
+        selected = other.selected;
+        other.text_texture = nullptr;
+    }
+    return *this;
 }
 
 Button::~Button() {
@@ -34,18 +66,19 @@ void Button::update() {
     }
 }
 
-void Button::handle_event(SDL_Event* event) {
-    if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-        if (event->button.button == SDL_BUTTON_LEFT && selected) {
-            std::cout << "1" << std::endl;
+void Button::handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events) {
+    if (application_event->type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+        if (application_event->button.button == SDL_BUTTON_LEFT && selected) {
+            events.push_back(button_type);
+            std::cout << 1 << std::endl;
         }
     }
 }
 
 void Button::draw_button() {
-    if (selected) {
-        SDL_SetTextureColorMod(text_texture, selected_color.r, selected_color.g, selected_color.b);
-    }
+    if (!text_texture) return;
+
+    SDL_Color current_color = selected ? selected_color : base_color;
+    SDL_SetTextureColorMod(text_texture, current_color.r, current_color.g, current_color.b);
     SDL_RenderTexture(renderer, text_texture, nullptr, &button_position);
-    SDL_SetTextureColorMod(text_texture, base_color.r, base_color.g, base_color.b);
 }
