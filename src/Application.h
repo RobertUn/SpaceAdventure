@@ -11,6 +11,8 @@
 #include "game/Game.h"
 #include "menu/BaseMenu.h"
 #include "GlobalEvent.h"
+#include "menu/Menus.h"
+#include "menu/MenusSystem.hpp"
 
 constexpr int WINDOW_WIDTH = 1920;
 constexpr int WINDOW_HEIGHT = 1080;
@@ -19,13 +21,17 @@ class Application {
 private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
+    float delta_time = 0.0f;
+    ApplicationState current_state = ApplicationState::MAIN_MENU;
     Uint64 last_time = SDL_GetTicksNS();
 
     std::unique_ptr<Game> game;
-    std::unique_ptr<BaseMenu> pause_menu;
+    std::unique_ptr<BaseMenu> current_menu;
 
     std::vector<GlobalEvent> global_event_queue;
+    void process_application_events();
 
+    bool exit_app = false;
 public:
     Application() = default;
     ~Application() = default;

@@ -15,26 +15,25 @@ enum class ApplicationState {
     MAIN_MENU,
     PAUSE_MENU,
     GAME_OVER,
-    GAMEPLAY,
     SETTINGS,
-    RECORD_MENU
+    RECORD_MENU,
+    GAMEPLAY
 };
 
 enum class GlobalEvent {
     START_NEW_GAME,
     SETTINGS,
-    EXIT_GAME,
+    EXIT,
     EXIT_APPLICATION,
     CONTINUE_THIS_GAME,
     SAVE_GAME,
     LOAD_GAME,
-    MAIN_MENU
+    RECORD_MENU
 };
 
-//должен хранить TTF_RenderText_Blended*
-inline const std::array<std::string, 8> ButtonType = {
-    "New game", "Settings", "Exit game", "Exit", "Continue",
-    "Save game","Load game", "Main menu"
+inline const std::array<std::string, 9> ButtonType = {
+    "New game", "Settings", "Exit", "Exit application", "Continue",
+    "Save game","Load game", "Record menu"
 };
 
 #endif //SPACE_ADVENTURE_GLOBALEVENT_H

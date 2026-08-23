@@ -315,12 +315,7 @@ public:
         if (is_unlocked.has_value()) new_info->is_unlocked = is_unlocked.value();
         if (total_frames.has_value()) new_info->total_frames = total_frames.value();
         if (size_frame.has_value()) new_info->size_frame = size_frame.value();
-        if (upgrade_file_path.has_value()) {
-            if (new_info->upgrade_file_path) {
-                free(new_info->upgrade_file_path);
-            }
-            new_info->upgrade_file_path = strdup(upgrade_file_path.value());
-        }
+        if (upgrade_file_path.has_value()) new_info->upgrade_file_path = upgrade_file_path.value();
         if (speed_bonus.has_value()) new_info->speed_bonus = speed_bonus.value();
         if (damage_bonus.has_value()) new_info->damage_bonus = damage_bonus.value();
         if (health_shield_bonus.has_value()) new_info->health_shield_bonus = health_shield_bonus.value();
@@ -365,6 +360,11 @@ public:
         if (health_bonus.has_value()) new_info->health_bonus = health_bonus.value();
 
         set_upgrade_info(type, subtype, std::move(new_info));
+    }
+
+    void reset_to_defaults() {
+        set_default_upgrade();
+        set_default_engines_effects();
     }
 };
 

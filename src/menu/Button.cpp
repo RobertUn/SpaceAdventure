@@ -70,7 +70,6 @@ void Button::handle_event(SDL_Event *application_event, std::vector<GlobalEvent>
     if (application_event->type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
         if (application_event->button.button == SDL_BUTTON_LEFT && selected) {
             events.push_back(button_type);
-            std::cout << 1 << std::endl;
         }
     }
 }

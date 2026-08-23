@@ -27,11 +27,11 @@ private:
 
 public:
     BaseMenu(SDL_Renderer *renderer, std::string title, std::vector<GlobalEvent> buttons, int window_width, int window_height);
-    ~BaseMenu() = default;
+    virtual ~BaseMenu();
 
     void update();
-    void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
-    void draw_menu();
+    virtual void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
+    virtual void draw_menu();
 };
 
 

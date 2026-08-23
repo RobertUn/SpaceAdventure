@@ -48,6 +48,7 @@ add_executable(Space_Adventure
         src/game/player/Healer.h
         src/menu/Button.cpp
         src/menu/Button.h
+        src/menu/Menus.cpp
 )
 
 target_link_libraries(Space_Adventure PRIVATE

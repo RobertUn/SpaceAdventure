@@ -23,6 +23,12 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
         score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
 }
 
+Game::~Game() {
+    SDL_DestroyTexture(level_texture);
+    SDL_DestroyTexture(score_texture);
+    UpgradeDataManager::get_instance().reset_to_defaults();
+}
+
 void Game::spawn_shot(const GameEvent& event) {
     std::unique_ptr<Shot> new_shot;
     auto& factory = WeaponSystem::get_instance();
@@ -338,14 +344,14 @@ void Game::update(float delta_time) {
         healer_spawn_timer -= healer_spawn_cooldown;
     }
 
-    process_events();
+    process_game_events();
 
     update_collisions();
     update_player_move(delta_time);
     update_clen();
 }
 
-void Game::process_events() {
+void Game::process_game_events() {
     for (const auto& event : game_event_queue) {
         switch (event.event_type) {
             case GameEventType::SPAWN_PLAYER_BULLET:
@@ -374,8 +380,8 @@ void Game::handle_event(SDL_Event *event) const {
 void Game::draw_game_score() {
     std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
     std::string score_string = std::format("Score: {}", std::trunc(GameAttributes::get_instance().total_score));
-    level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
-    score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
+    SDL_Surface* level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
+    SDL_Surface* score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
     level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
     score_texture = SDL_CreateTextureFromSurface(renderer, score_surface);
 
@@ -389,6 +395,9 @@ void Game::draw_game_score() {
         SDL_RenderTexture(renderer, level_texture, nullptr, &l_rect);
         SDL_RenderTexture(renderer, score_texture, nullptr, &s_rect);
     }
+
+    SDL_DestroySurface(level_surface);
+    SDL_DestroySurface(score_surface);
 }
 
 void Game::draw_game() {

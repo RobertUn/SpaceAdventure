@@ -51,9 +51,7 @@ private:
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<std::unique_ptr<Shot>> enemies_shots;
 
-    SDL_Surface* level_surface{};
     SDL_Texture* level_texture{};
-    SDL_Surface* score_surface{};
     SDL_Texture* score_texture{};
 
     void spawn_shot(const GameEvent& event);
@@ -70,10 +68,10 @@ private:
 
 public:
     Game(SDL_Renderer *renderer, int window_width, int window_height);
-    ~Game() = default;
+    ~Game();
 
     void update(float delta_time);
-    void process_events();
+    void process_game_events();
     void handle_event(SDL_Event *event) const;
     void draw_game();
 };

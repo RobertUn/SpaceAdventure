@@ -37,6 +37,10 @@ BaseMenu::BaseMenu(SDL_Renderer *renderer, std::string title, std::vector<Global
     }
 }
 
+BaseMenu::~BaseMenu() {
+    SDL_DestroyTexture(title_texture);
+}
+
 void BaseMenu::update() {
     for (auto& button : buttons_menu) {
         button.update();
