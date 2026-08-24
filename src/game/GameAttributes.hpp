@@ -55,6 +55,25 @@ public:
     void increase_player_damage_reduce() { player_total_damage_reduce_bonus += 0.1f; }
     void increase_player_score() { player_total_score_bonus += 0.1f; }
     void increase_player_health() { player_total_health_bonus += 0.15f; }
+
+    void reset_to_defaults() {
+        game_level = 0;
+        total_score = 0.0f;
+
+        //enemy
+        enemy_speed_coefficient = 1.0f;
+        enemy_health_coefficient = 1.0f;
+        enemy_damage_coefficient = 1.0;
+
+        //player
+        player_total_speed_bonus = 1.0f;
+        player_total_damage_bonus = 1.0f;
+        player_total_shield_bonus = 1.0f;
+        player_total_attack_interval_bonus = 1.0f;
+        player_total_damage_reduce_bonus = 0.0f;
+        player_total_score_bonus = 1.0f;
+        player_total_health_bonus = 1.0f;
+    }
 };
 
 #endif //SPACE_ADVENTURE_GAMEATTRIBUTES_H

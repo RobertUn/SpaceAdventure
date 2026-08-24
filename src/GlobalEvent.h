@@ -17,7 +17,12 @@ enum class ApplicationState {
     GAME_OVER,
     SETTINGS,
     RECORD_MENU,
-    GAMEPLAY
+    END_GAME
+};
+
+inline const std::array<std::string, 6> TitleString = {
+    "Main menu", "Pause menu", "Game over",
+    "Settings", "Record menu", "End game"
 };
 
 enum class GlobalEvent {
@@ -28,12 +33,14 @@ enum class GlobalEvent {
     CONTINUE_THIS_GAME,
     SAVE_GAME,
     LOAD_GAME,
-    RECORD_MENU
+    RECORD_MENU,
+    PAUSE_MENU,
+    END_GAME
 };
 
-inline const std::array<std::string, 9> ButtonType = {
+inline const std::array<std::string, 10> ButtonString = {
     "New game", "Settings", "Exit", "Exit application", "Continue",
-    "Save game","Load game", "Record menu"
+    "Save game","Load game", "Record menu", "Pause", "End game"
 };
 
 #endif //SPACE_ADVENTURE_GLOBALEVENT_H

@@ -19,6 +19,7 @@ class BaseMenu {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *title_texture = nullptr;
+    ApplicationState state;
     int window_width;
     int window_height;
     std::vector<Button> buttons_menu;
@@ -26,12 +27,14 @@ private:
     SDL_Color textColor = {255, 255, 255, 255};
 
 public:
-    BaseMenu(SDL_Renderer *renderer, std::string title, std::vector<GlobalEvent> buttons, int window_width, int window_height);
+    BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEvent> buttons, int window_width, int window_height);
     virtual ~BaseMenu();
 
     void update();
     virtual void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
     virtual void draw_menu();
+
+    ApplicationState get_state() const { return state; }
 };
 
 

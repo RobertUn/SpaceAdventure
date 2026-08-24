@@ -5,11 +5,11 @@
 #include "BaseMenu.h"
 #include <string>
 
-BaseMenu::BaseMenu(SDL_Renderer *renderer, std::string title, std::vector<GlobalEvent> buttons, int window_width, int window_height) :
-        renderer(renderer), window_width(window_width), window_height(window_height) {
+BaseMenu::BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEvent> buttons, int window_width, int window_height) :
+        renderer(renderer), state(state), window_width(window_width), window_height(window_height) {
 
     SDL_Surface* textSurface;
-    textSurface = TTF_RenderText_Blended(Fonts::get_title(), std::move(title).c_str(), 0, textColor);
+    textSurface = TTF_RenderText_Blended(Fonts::get_title(), TitleString[static_cast<int>(state)].c_str(), 0, textColor);
     if (!textSurface) {
         SDL_Log("Failed to create surface: %s", SDL_GetError());
         return;

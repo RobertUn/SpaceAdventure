@@ -16,6 +16,7 @@
 #include <memory>
 #include <vector>
 #include "../Fonts.hpp"
+#include "../GlobalEvent.h"
 
 class Game {
 private:
@@ -60,7 +61,7 @@ private:
     void spawn_upgrade();
     void spawn_healer();
 
-    void update_collisions();
+    void update_collisions(std::vector<GlobalEvent>& events);
     void update_player_move(float delta_time);
     void update_clen();
 
@@ -70,7 +71,7 @@ public:
     Game(SDL_Renderer *renderer, int window_width, int window_height);
     ~Game();
 
-    void update(float delta_time);
+    void update(float delta_time,  std::vector<GlobalEvent>& events);
     void process_game_events();
     void handle_event(SDL_Event *event) const;
     void draw_game();

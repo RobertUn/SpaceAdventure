@@ -38,6 +38,8 @@ public:
     void update();
     void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
     void draw_button();
+
+    virtual ApplicationState get_state() { return ApplicationState::MAIN_MENU; }
 };
 
 

@@ -22,15 +22,16 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     float delta_time = 0.0f;
-    ApplicationState current_state = ApplicationState::MAIN_MENU;
     Uint64 last_time = SDL_GetTicksNS();
 
     std::unique_ptr<Game> game;
     std::unique_ptr<BaseMenu> current_menu;
+    ApplicationState back_state = ApplicationState::MAIN_MENU;
 
     std::vector<GlobalEvent> global_event_queue;
     void process_application_events();
 
+    bool is_paused = false;
     bool exit_app = false;
 public:
     Application() = default;

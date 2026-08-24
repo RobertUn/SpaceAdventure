@@ -6,7 +6,7 @@
 
 Button::Button(SDL_Renderer* renderer, SDL_FRect position, GlobalEvent type) :
             renderer(renderer), button_position(position), button_type(type) {
-    SDL_Surface* text_surface = TTF_RenderText_Blended(Fonts::get_classic(), ButtonType[static_cast<size_t>(button_type)].c_str(), 0, base_color);
+    SDL_Surface* text_surface = TTF_RenderText_Blended(Fonts::get_classic(), ButtonString[static_cast<size_t>(button_type)].c_str(), 0, base_color);
     if (!text_surface) {
         SDL_Log("Failed to create surface: %s", SDL_GetError());
         return;

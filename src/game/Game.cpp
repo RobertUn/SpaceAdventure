@@ -27,6 +27,7 @@ Game::~Game() {
     SDL_DestroyTexture(level_texture);
     SDL_DestroyTexture(score_texture);
     UpgradeDataManager::get_instance().reset_to_defaults();
+    GameAttributes::get_instance().reset_to_defaults();
 }
 
 void Game::spawn_shot(const GameEvent& event) {
@@ -124,7 +125,7 @@ void Game::spawn_healer() {
     healers_in_game.emplace_back(renderer, player->get_position(), random_type);
 }
 
-void Game::update_collisions() {
+void Game::update_collisions(std::vector<GlobalEvent>& events) {
     //collisions
     for (auto& player_shot : player_shots) {
         if (player_shot->is_dead()) { continue; }
@@ -193,6 +194,7 @@ void Game::update_collisions() {
             enemy_shot->destroy();
             if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры
+                events.push_back(GlobalEvent::END_GAME);
             }
         }
     }
@@ -297,7 +299,7 @@ void Game::update_clen() {
     );
 }
 
-void Game::update(float delta_time) {
+void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
     player->update(delta_time, game_event_queue);
     auto player_attributes = player->get_player_attributes();
     infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
@@ -346,7 +348,7 @@ void Game::update(float delta_time) {
 
     process_game_events();
 
-    update_collisions();
+    update_collisions(events);
     update_player_move(delta_time);
     update_clen();
 }
