@@ -8,16 +8,15 @@
 BaseMenu::BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEvent> buttons, int window_width, int window_height) :
         renderer(renderer), state(state), window_width(window_width), window_height(window_height) {
 
-    SDL_Surface* textSurface;
-    textSurface = TTF_RenderText_Blended(Fonts::get_title(), TitleString[static_cast<int>(state)].c_str(), 0, textColor);
-    if (!textSurface) {
+    SDL_Surface* text_surface;
+    text_surface = TTF_RenderText_Blended(Fonts::get_title(), TitleString[static_cast<int>(state)].c_str(), 0, textColor);
+    if (!text_surface) {
         SDL_Log("Failed to create surface: %s", SDL_GetError());
         return;
     }
 
-    title_texture = SDL_CreateTextureFromSurface(renderer, textSurface);
-    SDL_DestroySurface(textSurface); // Освобождаем память поверхности после создания текстуры
-    textSurface = nullptr;
+    title_texture = SDL_CreateTextureFromSurface(renderer, text_surface);
+    SDL_DestroySurface(text_surface);
 
     float text_w = 0, text_h = 0;
     SDL_GetTextureSize(title_texture, &text_w, &text_h);
@@ -47,9 +46,9 @@ void BaseMenu::update() {
     }
 }
 
-void BaseMenu::handle_event(SDL_Event* application_event, std::vector<GlobalEvent>& events) {
+void BaseMenu::handle_event(SDL_Event* application_event, std::vector<GlobalEvent>& event_queue) {
     for (auto& button : buttons_menu) {
-        button.handle_event(application_event, events);
+        button.handle_event(application_event, event_queue);
     }
 }
 

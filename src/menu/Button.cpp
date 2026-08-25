@@ -14,7 +14,6 @@ Button::Button(SDL_Renderer* renderer, SDL_FRect position, GlobalEvent type) :
 
     text_texture = SDL_CreateTextureFromSurface(renderer, text_surface);
     SDL_DestroySurface(text_surface);
-    text_surface = nullptr;
 
     float text_w = 0, text_h = 0;
     SDL_GetTextureSize(text_texture, &text_w, &text_h);
@@ -66,10 +65,10 @@ void Button::update() {
     }
 }
 
-void Button::handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events) {
+void Button::handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& event_queue) {
     if (application_event->type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
         if (application_event->button.button == SDL_BUTTON_LEFT && selected) {
-            events.push_back(button_type);
+            event_queue.push_back(button_type);
         }
     }
 }

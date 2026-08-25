@@ -31,7 +31,6 @@ private:
     std::vector<GlobalEvent> global_event_queue;
     void process_application_events();
 
-    bool is_paused = false;
     bool exit_app = false;
 public:
     Application() = default;

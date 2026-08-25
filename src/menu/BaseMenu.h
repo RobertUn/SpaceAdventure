@@ -31,7 +31,7 @@ public:
     virtual ~BaseMenu();
 
     void update();
-    virtual void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& events);
+    virtual void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& event_queue);
     virtual void draw_menu();
 
     ApplicationState get_state() const { return state; }

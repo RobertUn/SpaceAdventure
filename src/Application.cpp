@@ -12,8 +12,8 @@ void Application::process_application_events() {
             case GlobalEvent::START_NEW_GAME:
                 back_state = ApplicationState::MAIN_MENU;
                 delta_time = 0.0f;
-                is_paused = false;
                 game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+                game->set_pause(false);
                 current_menu = nullptr;
                 break;
             case GlobalEvent::SETTINGS:
@@ -33,7 +33,7 @@ void Application::process_application_events() {
                 break;
             case GlobalEvent::CONTINUE_THIS_GAME:
                 current_menu = nullptr;
-                is_paused = false;
+                game->set_pause(false);
                 break;
             case GlobalEvent::SAVE_GAME:
                 std::cout << "Save Game was called" << std::endl;
@@ -46,11 +46,11 @@ void Application::process_application_events() {
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::RECORD_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 break;
             case GlobalEvent::PAUSE_MENU:
-                is_paused = true;
+                game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::PAUSE_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
             case GlobalEvent::END_GAME:
-                is_paused = true;
+                game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::END_GAME, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
             default:
@@ -101,6 +101,7 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
             if (current_menu) current_menu->handle_event(event, global_event_queue);
+            if (game) game->handle_event(event);
             break;
         default:
             break;
@@ -120,7 +121,7 @@ SDL_AppResult Application::SDL_AppIterate() {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
-    if (game && !is_paused) game->update(delta_time, global_event_queue);
+    if (game) game->update(delta_time, global_event_queue);
     if (current_menu) current_menu->update();
     if (game) game->draw_game();
     if (current_menu) current_menu->draw_menu();

@@ -49,6 +49,11 @@ add_executable(Space_Adventure
         src/menu/Button.cpp
         src/menu/Button.h
         src/menu/Menus.cpp
+        "src/game/total bonus/TotalBonusMenu.cpp"
+        "src/game/total bonus/TotalBonusMenu.h"
+        "src/game/total bonus/TotalBonus.cpp"
+        "src/game/total bonus/TotalBonus.h"
+        "src/game/total bonus/TotalBonusSystem.hpp"
 )
 
 target_link_libraries(Space_Adventure PRIVATE

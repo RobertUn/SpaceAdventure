@@ -17,6 +17,7 @@
 #include <vector>
 #include "../Fonts.hpp"
 #include "../GlobalEvent.h"
+#include "total bonus/TotalBonusMenu.h"
 
 class Game {
 private:
@@ -27,6 +28,8 @@ private:
     std::unique_ptr<Background> background;
     std::unique_ptr<HotBar> hotbar;
     std::unique_ptr<InfoBar> infobar;
+    std::unique_ptr<TotalBonusMenu> total_bonus_menu;
+
     std::unique_ptr<Player> player;
     std::vector<std::unique_ptr<Shot>> player_shots;
 
@@ -55,14 +58,17 @@ private:
     SDL_Texture* level_texture{};
     SDL_Texture* score_texture{};
 
+    bool is_paused = false;
+
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
     void spawn_boss();
     void spawn_upgrade();
     void spawn_healer();
 
-    void update_collisions(std::vector<GlobalEvent>& events);
+    void update_collisions(std::vector<GlobalEvent>& event_queue);
     void update_player_move(float delta_time);
+    void update_timers(float delta_time);
     void update_clen();
 
     void draw_game_score();
@@ -73,8 +79,11 @@ public:
 
     void update(float delta_time,  std::vector<GlobalEvent>& events);
     void process_game_events();
-    void handle_event(SDL_Event *event) const;
+    void handle_event(SDL_Event *event);
     void draw_game();
+
+    bool get_pause() const { return is_paused; };
+    void set_pause(bool pause) { is_paused = pause; };
 };
 
 #endif //SPACE_ADVENTURE_GAME_H

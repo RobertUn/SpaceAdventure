@@ -125,7 +125,7 @@ void Game::spawn_healer() {
     healers_in_game.emplace_back(renderer, player->get_position(), random_type);
 }
 
-void Game::update_collisions(std::vector<GlobalEvent>& events) {
+void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
     //collisions
     for (auto& player_shot : player_shots) {
         if (player_shot->is_dead()) { continue; }
@@ -146,7 +146,7 @@ void Game::update_collisions(std::vector<GlobalEvent>& events) {
                 player_shot->destroy();
                 if (enemy->get_health() <= 0.0f) {
                     GameAttributes::get_instance().total_score += (enemy->get_score() * player->get_player_attributes().score_coefficient);
-                    std::cout << GameAttributes::get_instance().total_score << std::endl;
+                    //std::cout << GameAttributes::get_instance().total_score << std::endl;
                     enemy->destroy();
                 }
                 break;
@@ -169,8 +169,10 @@ void Game::update_collisions(std::vector<GlobalEvent>& events) {
                 player_shot->destroy();
                 if (boss->get_health() <= 0.0f) {
                     GameAttributes::get_instance().total_score += (boss->get_score() * player->get_player_attributes().score_coefficient);
-                    std::cout << GameAttributes::get_instance().total_score << std::endl;
+                    //std::cout << GameAttributes::get_instance().total_score << std::endl;
                     boss->destroy();
+                    is_paused = true;
+                    total_bonus_menu = std::make_unique<TotalBonusMenu>(renderer, window_width, window_height);
                 }
                 break;
             }
@@ -194,7 +196,8 @@ void Game::update_collisions(std::vector<GlobalEvent>& events) {
             enemy_shot->destroy();
             if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры
-                events.push_back(GlobalEvent::END_GAME);
+                event_queue.push_back(GlobalEvent::END_GAME);
+                return;
             }
         }
     }
@@ -240,6 +243,27 @@ void Game::update_player_move(float delta_time) {
     float target_y = player_pos.y + (player_pos.h / 2.0f) - (static_cast<float>(window_height) / 2.0f);
     camera_x += (target_x - camera_x) * camera_smooth_speed * delta_time;
     camera_y += (target_y - camera_y) * camera_smooth_speed * delta_time;
+}
+
+void Game::update_timers(float delta_time) {
+    enemy_spawn_timer += delta_time;
+    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
+        spawn_enemy();
+        enemy_spawn_timer -= enemy_spawn_cooldown;
+    }
+
+    upgrade_spawn_timer += delta_time;
+    if (upgrade_spawn_timer >= upgrade_spawn_cooldown) {
+        spawn_upgrade();
+        upgrade_spawn_timer -= upgrade_spawn_cooldown;
+    }
+
+    healer_spawn_timer += delta_time;
+    if (healer_spawn_timer >= healer_spawn_cooldown) {
+        spawn_healer();
+        healer_spawn_timer -= healer_spawn_cooldown;
+    }
+
 }
 
 void Game::update_clen() {
@@ -300,57 +324,43 @@ void Game::update_clen() {
 }
 
 void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
-    player->update(delta_time, game_event_queue);
-    auto player_attributes = player->get_player_attributes();
-    infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
-    background->update(camera_x, camera_y);
+    if (!is_paused) {
+        player->update(delta_time, game_event_queue);
+        auto player_attributes = player->get_player_attributes();
+        infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
+        background->update(camera_x, camera_y);
 
-    for (auto& player_shot : player_shots) {
-        player_shot->update(delta_time);
-    }
-    for (auto& upgrade : upgrades_in_game) {
-        upgrade.update(delta_time);
-    }
-    for (auto& healer : healers_in_game) {
-        healer.update(delta_time);
-    }
-    for (auto& enemy : enemies) {
-        enemy->update(delta_time, player->get_position());
-    }
-    for (auto& enemy_shot : enemies_shots) {
-        enemy_shot->update(delta_time);
-    }
-    if (boss) {
-        boss->update(delta_time, player->get_position());
-    }
+        for (auto& player_shot : player_shots) {
+            player_shot->update(delta_time);
+        }
+        for (auto& upgrade : upgrades_in_game) {
+            upgrade.update(delta_time);
+        }
+        for (auto& healer : healers_in_game) {
+            healer.update(delta_time);
+        }
+        for (auto& enemy : enemies) {
+            enemy->update(delta_time, player->get_position());
+        }
+        for (auto& enemy_shot : enemies_shots) {
+            enemy_shot->update(delta_time);
+        }
+        if (boss) {
+            boss->update(delta_time, player->get_position());
+        }
 
-    if (GameAttributes::get_instance().total_score >= score_requirement_for_next_boss && !boss) {
-        spawn_boss();
-    }
+        if (GameAttributes::get_instance().total_score >= score_requirement_for_next_boss && !boss) {
+            spawn_boss();
+        }
 
-    enemy_spawn_timer += delta_time;
-    if (enemy_spawn_timer >= enemy_spawn_cooldown && enemies.size() < enemy_limit) {
-        spawn_enemy();
-        enemy_spawn_timer -= enemy_spawn_cooldown;
+        update_collisions(events);
+        update_player_move(delta_time);
+        update_timers(delta_time);
+        update_clen();
     }
-
-    upgrade_spawn_timer += delta_time;
-    if (upgrade_spawn_timer >= upgrade_spawn_cooldown) {
-        spawn_upgrade();
-        upgrade_spawn_timer -= upgrade_spawn_cooldown;
-    }
-
-    healer_spawn_timer += delta_time;
-    if (healer_spawn_timer >= healer_spawn_cooldown) {
-        spawn_healer();
-        healer_spawn_timer -= healer_spawn_cooldown;
-    }
+    if (total_bonus_menu) total_bonus_menu->update();
 
     process_game_events();
-
-    update_collisions(events);
-    update_player_move(delta_time);
-    update_clen();
 }
 
 void Game::process_game_events() {
@@ -363,6 +373,18 @@ void Game::process_game_events() {
             case GameEventType::PLAYER_SWAP_WEAPON:
                 if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, event.weapon_type)->is_unlocked) { player->set_current_weapon(event.weapon_type); }
                 break;
+            case GameEventType::TOTAL_BONUS_CHANGED:
+                is_paused = false;
+                total_bonus_menu = nullptr;
+                std::cout << GameAttributes::get_instance().player_total_speed_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_damage_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_shield_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_attack_interval_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_damage_reduce_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_score_bonus << std::endl;
+                std::cout << GameAttributes::get_instance().player_total_health_bonus << std::endl;
+                std::cout << "==========================================" << std::endl;
+                break;
             default:
                 break;
         }
@@ -370,12 +392,13 @@ void Game::process_game_events() {
     game_event_queue.clear();
 }
 
-void Game::handle_event(SDL_Event *event) const {
+void Game::handle_event(SDL_Event *event) {
     if (event->key.key == SDLK_ESCAPE) {
         return;
         // обработка паузы
     }
     //player->handle_event(event);
+    if (total_bonus_menu) total_bonus_menu->handle_event(event, game_event_queue);
     hotbar->handle_event(event);
 }
 
@@ -428,4 +451,5 @@ void Game::draw_game() {
     }
 
     draw_game_score();
+    if (total_bonus_menu) total_bonus_menu->draw_bonus_menu();
 }

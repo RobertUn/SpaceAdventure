@@ -15,7 +15,8 @@ enum class GameEventType {
     SPAWN_ENEMY_BULLET,
     PICKUP_COLLECT_UPGRADE,
     PLAYER_SWAP_WEAPON,
-    PLAYER_DIED
+    PLAYER_DIED,
+    TOTAL_BONUS_CHANGED
 };
 
 // Сама команда/событие, несущая данные
