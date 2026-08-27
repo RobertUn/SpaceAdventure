@@ -77,6 +77,8 @@ public:
     float get_texture_radius() const;
     SDL_FPoint get_texture_center() const;
     WeaponType get_current_weapon() const;
+    EngineType get_current_engine_type() const;
+    ShieldType get_current_shield() const;
     PlayerCurrentAttributes get_player_attributes() const;
 
     void take_damage(float damage);

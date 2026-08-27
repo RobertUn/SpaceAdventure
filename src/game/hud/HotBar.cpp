@@ -8,7 +8,7 @@ HotBar::HotBar(SDL_Renderer *renderer, std::vector<GameEvent>* event_queue, int 
     : renderer(renderer), event_queue(event_queue), window_width(window_width), window_height(window_height) {
     unlock_shell_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/base_icon.png");
     lock_shell_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/lock_icon.png");
-    select_shell_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/select_icon.png");
+    current_shell_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/current_icon.png");
 
     weapon_icon_texture[0].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/BasicShot_icon.png");
     weapon_icon_texture[1].weapon_texture = IMG_LoadTexture(renderer, "../assets/player/HUD/HotBar/PlasmaShot_icon.png");
@@ -24,7 +24,7 @@ HotBar::HotBar(SDL_Renderer *renderer, std::vector<GameEvent>* event_queue, int 
 HotBar::~HotBar() {
     if (unlock_shell_texture) { SDL_DestroyTexture(unlock_shell_texture); }
     if (lock_shell_texture) { SDL_DestroyTexture(lock_shell_texture); }
-    if (select_shell_texture) { SDL_DestroyTexture(select_shell_texture); }
+    if (current_shell_texture) { SDL_DestroyTexture(current_shell_texture); }
 
     for (const auto tex : weapon_icon_texture) {
         if (tex.weapon_texture) { SDL_DestroyTexture(tex.weapon_texture); }
@@ -37,7 +37,7 @@ void HotBar::draw_hot_bar(WeaponType current_player_weapon) {
             hotbar_start_position.y, hotbar_start_position.w, hotbar_start_position.h};
         if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, weapon_icon_texture[i].weapon_type)->is_unlocked) {
             if (weapon_icon_texture[i].weapon_type == current_player_weapon) {
-                SDL_RenderTexture(renderer, select_shell_texture, nullptr, &current_icon_position);
+                SDL_RenderTexture(renderer, current_shell_texture, nullptr, &current_icon_position);
             }
             else {
                 SDL_RenderTexture(renderer, unlock_shell_texture, nullptr, &current_icon_position);

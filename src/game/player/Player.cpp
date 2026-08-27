@@ -144,6 +144,14 @@ WeaponType Player::get_current_weapon() const {
     return current_weapon_type;
 }
 
+EngineType Player::get_current_engine_type() const {
+    return current_engine_type;
+}
+
+ShieldType Player::get_current_shield() const {
+    return current_shield_type;
+}
+
 PlayerCurrentAttributes Player::get_player_attributes() const {
     return player_current_attributes;
 }

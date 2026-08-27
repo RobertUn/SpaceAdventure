@@ -19,7 +19,7 @@ private:
     std::vector<GameEvent>* event_queue = nullptr;
     SDL_Texture* unlock_shell_texture = nullptr;
     SDL_Texture* lock_shell_texture = nullptr;
-    SDL_Texture* select_shell_texture = nullptr;
+    SDL_Texture* current_shell_texture = nullptr;
     struct WeaponIconTexture {
         WeaponType weapon_type;
         SDL_Texture* weapon_texture;

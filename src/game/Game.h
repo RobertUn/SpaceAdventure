@@ -13,6 +13,7 @@
 #include "weapon/WeaponSystem.hpp"
 #include "hud/HotBar.h"
 #include "hud/InfoBar.h"
+#include "hud/Inventory.h"
 #include <memory>
 #include <vector>
 #include "../Fonts.hpp"
@@ -28,7 +29,7 @@ private:
     std::unique_ptr<Background> background;
     std::unique_ptr<HotBar> hotbar;
     std::unique_ptr<InfoBar> infobar;
-    //std::unique_ptr<Inventory> inventory;
+    std::unique_ptr<Inventory> inventory;
     std::unique_ptr<TotalBonusMenu> total_bonus_menu;
 
     std::unique_ptr<Player> player;
