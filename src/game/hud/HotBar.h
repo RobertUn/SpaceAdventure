@@ -17,9 +17,9 @@ class HotBar {
 private:
     SDL_Renderer* renderer = nullptr;
     std::vector<GameEvent>* event_queue = nullptr;
-    SDL_Texture* unlock_icon_texture = nullptr;
-    SDL_Texture* lock_icon_texture = nullptr;
-    SDL_Texture* select_icon_texture = nullptr;
+    SDL_Texture* unlock_shell_texture = nullptr;
+    SDL_Texture* lock_shell_texture = nullptr;
+    SDL_Texture* select_shell_texture = nullptr;
     struct WeaponIconTexture {
         WeaponType weapon_type;
         SDL_Texture* weapon_texture;

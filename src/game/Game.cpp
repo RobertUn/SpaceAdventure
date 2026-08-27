@@ -19,6 +19,7 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
         background = std::make_unique<Background>(renderer);
         hotbar = std::make_unique<HotBar>(renderer, &game_event_queue, window_width, window_height);
         infobar = std::make_unique<InfoBar>(renderer, window_width, window_height);
+        //inventory = std::make_unique<Inventory>(renderer, window_width, window_height);
 
         score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
 }
@@ -172,6 +173,7 @@ void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
                     //std::cout << GameAttributes::get_instance().total_score << std::endl;
                     boss->destroy();
                     is_paused = true;
+                    is_bonus_menu_open = true;
                     total_bonus_menu = std::make_unique<TotalBonusMenu>(renderer, window_width, window_height);
                 }
                 break;
@@ -323,6 +325,38 @@ void Game::update_clen() {
     );
 }
 
+void Game::update_score_textures() {
+    int current_level = GameAttributes::get_instance().game_level;
+    double current_score = GameAttributes::get_instance().total_score;
+
+    if (current_level != displayer_level) {
+        SDL_DestroyTexture(level_texture);
+        std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
+        SDL_Surface* level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
+        level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
+        displayer_level = current_level;
+    }
+
+    if (current_score != displayer_score) {
+        SDL_DestroyTexture(score_texture);
+        std::string score_string = std::format("Score: {}", std::trunc(GameAttributes::get_instance().total_score));
+        SDL_Surface* score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
+        score_texture = SDL_CreateTextureFromSurface(renderer, score_surface);
+        displayer_score = current_score;
+    }
+}
+
+void Game::draw_game_score() {
+    float l_w, l_h, s_w, s_h;
+    SDL_GetTextureSize(level_texture, &l_w, &l_h);
+    SDL_GetTextureSize(score_texture, &s_w, &s_h);
+    SDL_FRect l_rect = {(window_width - l_w) / 2.0f, (window_height / 20.0f) - 40.0f, l_w, l_h};
+    SDL_FRect s_rect = {(window_width - s_w) / 2.0f, (window_height / 20.0f) + 40.0f, s_w, s_h};
+
+    SDL_RenderTexture(renderer, level_texture, nullptr, &l_rect);
+    SDL_RenderTexture(renderer, score_texture, nullptr, &s_rect);
+}
+
 void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
     if (!is_paused) {
         player->update(delta_time, game_event_queue);
@@ -357,6 +391,7 @@ void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
         update_player_move(delta_time);
         update_timers(delta_time);
         update_clen();
+        update_score_textures();
     }
     if (total_bonus_menu) total_bonus_menu->update();
 
@@ -375,6 +410,7 @@ void Game::process_game_events() {
                 break;
             case GameEventType::TOTAL_BONUS_CHANGED:
                 is_paused = false;
+                is_bonus_menu_open = false;
                 total_bonus_menu = nullptr;
                 std::cout << GameAttributes::get_instance().player_total_speed_bonus << std::endl;
                 std::cout << GameAttributes::get_instance().player_total_damage_bonus << std::endl;
@@ -402,34 +438,13 @@ void Game::handle_event(SDL_Event *event) {
     hotbar->handle_event(event);
 }
 
-void Game::draw_game_score() {
-    std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
-    std::string score_string = std::format("Score: {}", std::trunc(GameAttributes::get_instance().total_score));
-    SDL_Surface* level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
-    SDL_Surface* score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
-    level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
-    score_texture = SDL_CreateTextureFromSurface(renderer, score_surface);
-
-    if (level_texture && score_texture) {
-        float l_w, l_h, s_w, s_h;
-        SDL_GetTextureSize(level_texture, &l_w, &l_h);
-        SDL_GetTextureSize(score_texture, &s_w, &s_h);
-        SDL_FRect l_rect = {(window_width - l_w) / 2.0f, (window_height / 20.0f) - 40.0f, l_w, l_h};
-        SDL_FRect s_rect = {(window_width - s_w) / 2.0f, (window_height / 20.0f) + 40.0f, s_w, s_h};
-
-        SDL_RenderTexture(renderer, level_texture, nullptr, &l_rect);
-        SDL_RenderTexture(renderer, score_texture, nullptr, &s_rect);
-    }
-
-    SDL_DestroySurface(level_surface);
-    SDL_DestroySurface(score_surface);
-}
-
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
     hotbar->draw_hot_bar(player->get_current_weapon());
     infobar->draw_info_bar(player->get_texture());
+    // inventory->draw_inventory(player->get_texture(), player->get_current_weapon(),
+    //     player->get_current_engine_type(), player->get_current_shield());
 
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);

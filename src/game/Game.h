@@ -28,6 +28,7 @@ private:
     std::unique_ptr<Background> background;
     std::unique_ptr<HotBar> hotbar;
     std::unique_ptr<InfoBar> infobar;
+    //std::unique_ptr<Inventory> inventory;
     std::unique_ptr<TotalBonusMenu> total_bonus_menu;
 
     std::unique_ptr<Player> player;
@@ -55,10 +56,14 @@ private:
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<std::unique_ptr<Shot>> enemies_shots;
 
+    int displayer_level = -1.0f;
+    double displayer_score = -1.0f;
     SDL_Texture* level_texture{};
     SDL_Texture* score_texture{};
 
     bool is_paused = false;
+    bool is_bonus_menu_open = false;
+    bool is_inventory_open = false;
 
     void spawn_shot(const GameEvent& event);
     void spawn_enemy();
@@ -71,6 +76,7 @@ private:
     void update_timers(float delta_time);
     void update_clen();
 
+    void update_score_textures();
     void draw_game_score();
 
 public:
@@ -83,6 +89,8 @@ public:
     void draw_game();
 
     bool get_pause() const { return is_paused; };
+    bool get_bonus_menu() const { return is_bonus_menu_open; };
+    bool get_inventory() const { return is_inventory_open; };
     void set_pause(bool pause) { is_paused = pause; };
 };
 

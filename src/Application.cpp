@@ -93,7 +93,7 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
             return SDL_APP_SUCCESS;
         case SDL_EVENT_KEY_DOWN:
             if (game) {
-                if (event->key.key == SDLK_ESCAPE) {
+                if (event->key.key == SDLK_ESCAPE && !game->get_bonus_menu() && !game->get_inventory()) {
                     global_event_queue.push_back(GlobalEvent::PAUSE_MENU);
                 }
                 game->handle_event(event);
@@ -133,6 +133,7 @@ SDL_AppResult Application::SDL_AppIterate() {
 
 void Application::SDL_AppQuit(SDL_AppResult result) {
     game.reset();
+    current_menu.reset();
     Fonts::unload();
     TTF_Quit();
 

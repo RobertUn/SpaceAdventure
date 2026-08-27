@@ -52,7 +52,7 @@ public:
         int window_width, int window_height) const {
 
         size_t menu_index = static_cast<size_t>(state);
-        if (menu_index < 7) {
+        if (menu_index < creators.size()) {
             auto it = creators[menu_index](renderer, window_width, window_height);
             return it;
         }
