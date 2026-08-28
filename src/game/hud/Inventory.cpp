@@ -26,6 +26,7 @@ Inventory::~Inventory() {
     SDL_DestroyTexture(unlock_shell_texture);
     SDL_DestroyTexture(lock_shell_texture);
     SDL_DestroyTexture(current_shell_texture);
+    SDL_DestroyTexture(selected_shell_texture);
     SDL_DestroyTexture(player_shell_texture);
     for (auto& texture : weapon_icon_texture) {
         SDL_DestroyTexture(texture.texture);

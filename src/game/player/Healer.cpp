@@ -60,10 +60,8 @@ Healer& Healer::operator=(Healer&& other) noexcept {
 }
 
 Healer::~Healer() {
-    if (icon_texture && shell_texture) {
-        SDL_DestroyTexture(icon_texture);
-        SDL_DestroyTexture(icon_texture);
-    }
+    SDL_DestroyTexture(shell_texture);
+    SDL_DestroyTexture(icon_texture);
 }
 
 void Healer::update(float delta_time) {

@@ -334,6 +334,7 @@ void Game::update_score_textures() {
         std::string level_string = std::format("Level: {}", GameAttributes::get_instance().game_level);
         SDL_Surface* level_surface = TTF_RenderText_Solid(Fonts::get_title(), level_string.c_str(), 0, {255, 255, 255, 255});
         level_texture = SDL_CreateTextureFromSurface(renderer, level_surface);
+        SDL_DestroySurface(level_surface);
         displayer_level = current_level;
     }
 
@@ -342,6 +343,7 @@ void Game::update_score_textures() {
         std::string score_string = std::format("Score: {}", std::trunc(GameAttributes::get_instance().total_score));
         SDL_Surface* score_surface = TTF_RenderText_Solid(Fonts::get_classic(), score_string.c_str(), 0, {255, 255, 255, 255});
         score_texture = SDL_CreateTextureFromSurface(renderer, score_surface);
+        SDL_DestroySurface(score_surface);
         displayer_score = current_score;
     }
 }

@@ -31,14 +31,12 @@ UpgradesManager::UpgradesManager(SDL_Renderer *renderer, WeaponType weapon_type,
 }
 
 UpgradesManager::~UpgradesManager() {
-    if (weapon_texture && engine_texture && engine_effects_idle_texture
-        && engine_effects_powering_texture && shield_texture) {
-        SDL_DestroyTexture(weapon_texture);
-        SDL_DestroyTexture(engine_texture);
-        SDL_DestroyTexture(engine_effects_idle_texture);
-        SDL_DestroyTexture(engine_effects_powering_texture);
-        SDL_DestroyTexture(shield_texture);
-    }
+    SDL_DestroyTexture(weapon_texture);
+    SDL_DestroyTexture(engine_texture);
+    SDL_DestroyTexture(engine_effects_idle_texture);
+    SDL_DestroyTexture(engine_effects_powering_texture);
+    SDL_DestroyTexture(shield_texture);
+
 }
 
 void UpgradesManager::draw_weapon(SDL_FRect player_screen_pos, double player_angle) {
@@ -95,6 +93,7 @@ void UpgradesManager::draw_shield(SDL_FRect player_screen_pos, double player_ang
 }
 
 void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
+    SDL_DestroyTexture(weapon_texture);
     current_weapon_upgrade = new_weapon;
     weapon_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, current_weapon_upgrade)->upgrade_file_path.c_str());
@@ -103,6 +102,9 @@ void UpgradesManager::swap_weapon_upgrade(WeaponType new_weapon) {
 }
 
 void UpgradesManager::swap_engine_upgrade(EngineType new_engine) {
+    SDL_DestroyTexture(engine_texture);
+    SDL_DestroyTexture(engine_effects_idle_texture);
+    SDL_DestroyTexture(engine_effects_powering_texture);
     current_engine_upgrade = new_engine;
     engine_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, current_engine_upgrade)->upgrade_file_path.c_str());
@@ -113,6 +115,7 @@ void UpgradesManager::swap_engine_upgrade(EngineType new_engine) {
 }
 
 void UpgradesManager::swap_shield_upgrade(ShieldType new_shield) {
+    SDL_DestroyTexture(shield_texture);
     current_shield_upgrade = new_shield;
     shield_texture = IMG_LoadTexture(renderer,
         UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, current_shield_upgrade)->upgrade_file_path.c_str());

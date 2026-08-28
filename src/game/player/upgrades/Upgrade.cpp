@@ -62,10 +62,8 @@ Upgrade& Upgrade::operator=(Upgrade&& other) noexcept {
 }
 
 Upgrade::~Upgrade() {
-    if (shell_texture && icon_texture) {
-        SDL_DestroyTexture(shell_texture);
-        SDL_DestroyTexture(icon_texture);
-    }
+    SDL_DestroyTexture(shell_texture);
+    SDL_DestroyTexture(icon_texture);
 }
 
 void Upgrade::update(float delta_time) {
