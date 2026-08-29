@@ -20,7 +20,7 @@ struct PlayerBonusAttributes {
     float damage_bonus = 0.0f;
     float health_shield_bonus = 0.0f;
     float attack_interval_bonus = 0.0f;
-    float damage_reduce_bonus = 0.0f;
+    float armor_bonus = 0.0f;
     float score_bonus = 0.0f;
     float health_bonus = 0.0f;
 
@@ -29,7 +29,7 @@ struct PlayerBonusAttributes {
         damage_bonus = 0.0f;
         health_shield_bonus = 0.0f;
         attack_interval_bonus = 0.0f;
-        damage_reduce_bonus = 0.0f;
+        armor_bonus = 0.0f;
         score_bonus = 0.0f;
         health_bonus = 0.0f;
     }
@@ -69,7 +69,7 @@ struct UpgradeInfo {
     float damage_bonus = 0.0f;
     float health_shield_bonus = 0.0f;
     float fire_rate_bonus = 0.0f;
-    float damage_reduce_bonus = 0.0f;
+    float armor_bonus = 0.0f;
     float score_bonus = 0.0f;
     float health_bonus = 0.0f;
 };
@@ -123,8 +123,8 @@ private:
         float speed = 0.0f,
         float damage = 0.0f,
         float shield = 0.0f,
-        float fireRate = 0.0f,
-        float damageReduce = 0.0f,
+        float fire_rate = 0.0f,
+        float armor = 0.0f,
         float score = 0.0f,
         float health = 0.0f
     ) {
@@ -136,8 +136,8 @@ private:
         info->speed_bonus = speed;
         info->damage_bonus = damage;
         info->health_shield_bonus = shield;
-        info->fire_rate_bonus = fireRate;
-        info->damage_reduce_bonus = damageReduce;
+        info->fire_rate_bonus = fire_rate;
+        info->armor_bonus = armor;
         info->score_bonus = score;
         info->health_bonus = health;
         return info;
@@ -355,7 +355,7 @@ public:
         if (damage_bonus.has_value()) new_info->damage_bonus = damage_bonus.value();
         if (health_shield_bonus.has_value()) new_info->health_shield_bonus = health_shield_bonus.value();
         if (fire_rate_bonus.has_value()) new_info->fire_rate_bonus = fire_rate_bonus.value();
-        if (damage_reduce_bonus.has_value()) new_info->damage_reduce_bonus = damage_reduce_bonus.value();
+        if (damage_reduce_bonus.has_value()) new_info->armor_bonus = damage_reduce_bonus.value();
         if (score_bonus.has_value()) new_info->score_bonus = score_bonus.value();
         if (health_bonus.has_value()) new_info->health_bonus = health_bonus.value();
 

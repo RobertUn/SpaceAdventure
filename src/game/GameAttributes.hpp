@@ -33,7 +33,7 @@ public:
     float player_total_damage_bonus = 10000.0f; //base: 1
     float player_total_shield_bonus = 1.0f;
     float player_total_attack_interval_bonus = 1.0f;
-    float player_total_damage_reduce_bonus = 1.0f; //base: 1
+    float player_total_armor_bonus = 1.0f; //base: 1
     float player_total_score_bonus = 10.0f; //base: 1
     float player_total_health_bonus = 1.0f;
 
@@ -52,7 +52,7 @@ public:
     void increase_player_damage() { player_total_damage_bonus += 0.15f; }
     void increase_player_shield() { player_total_shield_bonus += 0.15f; }
     void increase_player_attack_interval() { player_total_attack_interval_bonus += 0.05f; }
-    void increase_player_damage_reduce() { player_total_damage_reduce_bonus += 0.05f; }
+    void increase_player_armor() { player_total_armor_bonus += 0.07f; }
     void increase_player_score() { player_total_score_bonus += 0.05f; }
     void increase_player_health() { player_total_health_bonus += 0.15f; }
 
@@ -70,7 +70,7 @@ public:
         player_total_damage_bonus = 10000.0f; //base: 1
         player_total_shield_bonus = 1.0f;
         player_total_attack_interval_bonus = 1.0f;
-        player_total_damage_reduce_bonus = 1.0f; //base: 1
+        player_total_armor_bonus = 1.0f; //base: 1
         player_total_score_bonus = 10.0f; //base: 1
         player_total_health_bonus = 1.0f;
     }

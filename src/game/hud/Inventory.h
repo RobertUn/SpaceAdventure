@@ -126,9 +126,9 @@ public:
     ~Inventory();
 
     void update();
+    void handle_event(SDL_Event *application_event, std::vector<GameEvent>& event_queue);
     void draw_inventory(SDL_Texture* player_texture, WeaponType current_player_weapon,
         EngineType current_player_engine, ShieldType current_player_shield);
-    void handle_event(SDL_Event *application_event, std::vector<GameEvent>& event_queue);
 };
 
 

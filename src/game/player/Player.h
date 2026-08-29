@@ -51,8 +51,8 @@ private:
     SDL_FRect player_position = {0, 0, 192, 192};;
     double player_angle = 0.0;
 
-    WeaponType current_weapon_type = WeaponType::Laser;
-    EngineType current_engine_type = EngineType::Burst;
+    WeaponType current_weapon_type = WeaponType::None;
+    EngineType current_engine_type = EngineType::None;
     ShieldType current_shield_type = ShieldType::None;
     float attack_timer = 0.0f;
 

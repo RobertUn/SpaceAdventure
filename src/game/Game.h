@@ -80,6 +80,33 @@ private:
     void update_score_textures();
     void draw_game_score();
 
+    //test
+    void print_game_stats() {
+        std::cout << "--- GAME BONUSES ---" << std::endl;
+        std::cout << "Speed Bonus: " << GameAttributes::get_instance().player_total_speed_bonus << std::endl;
+        std::cout << "Damage Bonus: " << GameAttributes::get_instance().player_total_damage_bonus << std::endl;
+        std::cout << "Shield Bonus: " << GameAttributes::get_instance().player_total_shield_bonus << std::endl;
+        std::cout << "Attack Interval Bonus: " << GameAttributes::get_instance().player_total_attack_interval_bonus << std::endl;
+        std::cout << "Damage Reduce Bonus: " << GameAttributes::get_instance().player_total_armor_bonus << std::endl;
+        std::cout << "Score Bonus: " << GameAttributes::get_instance().player_total_score_bonus << std::endl;
+        std::cout << "Health Bonus: " << GameAttributes::get_instance().player_total_health_bonus << std::endl;
+        std::cout << "==========================================" << std::endl;
+    }
+
+    void print_player_stats() {
+        std::cout << "--- PLAYER STATS ---" << std::endl;
+        std::cout << "Current Health: " << player->get_player_attributes().current_health << std::endl;
+        std::cout << "Current Shield: " << player->get_player_attributes().current_health_shield << std::endl;
+        std::cout << "Attack Interval: " << player->get_player_attributes().attack_interval << std::endl;
+        std::cout << "Damage Coeff: " << player->get_player_attributes().damage_coefficient << std::endl;
+        std::cout << "Damage Reduce Coeff: " << player->get_player_attributes().damage_reduce_coefficient << std::endl;
+        std::cout << "Max Health: " << player->get_player_attributes().max_health << std::endl;
+        std::cout << "Max shield: " << player->get_player_attributes().max_health_shield << std::endl;
+        std::cout << "Score Coeff: " << player->get_player_attributes().score_coefficient << std::endl;
+        std::cout << "Speed: " << player->get_player_attributes().speed << std::endl;
+        std::cout << "==========================================" << std::endl;
+    }
+
 public:
     Game(SDL_Renderer *renderer, int window_width, int window_height);
     ~Game();

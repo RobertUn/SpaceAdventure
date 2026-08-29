@@ -15,6 +15,8 @@ enum class GameEventType {
     SPAWN_ENEMY_BULLET,
     PICKUP_COLLECT_UPGRADE,
     PLAYER_SWAP_WEAPON,
+    PLAYER_SWAP_ENGINE,
+    PLAYER_SWAP_SHIELD,
     PLAYER_DIED,
     TOTAL_BONUS_CHANGED
 };
@@ -23,6 +25,8 @@ enum class GameEventType {
 struct GameEvent {
     GameEventType event_type;
     WeaponType weapon_type;
+    EngineType engine_type;
+    ShieldType shield_type;
     SDL_FRect rect_data{0, 0, 0, 0};
     double double_data{0.0};
     int int_data{0};

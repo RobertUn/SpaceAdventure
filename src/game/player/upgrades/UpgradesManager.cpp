@@ -173,7 +173,7 @@ void UpgradesManager::rescale_bonus_attributes(PlayerBonusAttributes &player_att
     player_attributes.damage_bonus += engine_bonus->damage_bonus;
     player_attributes.health_shield_bonus += engine_bonus->health_shield_bonus;
     player_attributes.attack_interval_bonus += engine_bonus->fire_rate_bonus;
-    player_attributes.damage_reduce_bonus += engine_bonus->damage_reduce_bonus;
+    player_attributes.armor_bonus += engine_bonus->armor_bonus;
     player_attributes.score_bonus += engine_bonus->score_bonus;
     player_attributes.health_bonus += engine_bonus->health_bonus;
 
@@ -182,7 +182,7 @@ void UpgradesManager::rescale_bonus_attributes(PlayerBonusAttributes &player_att
     player_attributes.damage_bonus += shield_bonus->damage_bonus;
     player_attributes.health_shield_bonus += shield_bonus->health_shield_bonus;
     player_attributes.attack_interval_bonus += shield_bonus->fire_rate_bonus;
-    player_attributes.damage_reduce_bonus += shield_bonus->damage_reduce_bonus;
+    player_attributes.armor_bonus += shield_bonus->armor_bonus;
     player_attributes.score_bonus += shield_bonus->score_bonus;
     player_attributes.health_bonus += shield_bonus->health_bonus;
 }

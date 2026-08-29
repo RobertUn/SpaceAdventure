@@ -44,8 +44,8 @@ private:
                 [](){ GameAttributes::get_instance().increase_player_attack_interval(); }
             },
             BonusConfig{
-                "+5% damage reduce",
-                [](){ GameAttributes::get_instance().increase_player_damage_reduce(); }
+                "+5% maximum effective health",
+                [](){ GameAttributes::get_instance().increase_player_armor(); }
             },
             BonusConfig{
                 "+5% score coefficient",

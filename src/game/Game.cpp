@@ -409,20 +409,28 @@ void Game::process_game_events() {
                 spawn_shot(event);
                 break;
             case GameEventType::PLAYER_SWAP_WEAPON:
-                if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, event.weapon_type)->is_unlocked) { player->set_current_weapon(event.weapon_type); }
+                if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Weapon, event.weapon_type)->is_unlocked) {
+                    player->set_current_weapon(event.weapon_type);
+                }
+                print_player_stats();
+                break;
+            case GameEventType::PLAYER_SWAP_ENGINE:
+                if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Engine, event.engine_type)->is_unlocked) {
+                    player->set_current_engine(event.engine_type);
+                }
+                print_player_stats();
+                break;
+            case GameEventType::PLAYER_SWAP_SHIELD:
+                if (UpgradeDataManager::get_instance().get_upgrade_info(UpgradeType::Shield, event.shield_type)->is_unlocked) {
+                    player->set_current_shield(event.shield_type);
+                }
+                print_player_stats();
                 break;
             case GameEventType::TOTAL_BONUS_CHANGED:
                 is_paused = false;
                 is_bonus_menu_open = false;
                 total_bonus_menu = nullptr;
-                std::cout << GameAttributes::get_instance().player_total_speed_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_damage_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_shield_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_attack_interval_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_damage_reduce_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_score_bonus << std::endl;
-                std::cout << GameAttributes::get_instance().player_total_health_bonus << std::endl;
-                std::cout << "==========================================" << std::endl;
+                print_game_stats();
                 break;
             default:
                 break;
@@ -436,9 +444,11 @@ void Game::handle_event(SDL_Event *event) {
         return;
         // обработка паузы
     }
-    //player->handle_event(event);
-    if (total_bonus_menu) total_bonus_menu->handle_event(event, game_event_queue);
+    player->handle_event(event);
     hotbar->handle_event(event);
+    if (inventory) inventory->handle_event(event, game_event_queue);
+
+    if (total_bonus_menu) total_bonus_menu->handle_event(event, game_event_queue);
 }
 
 void Game::draw_game() {
