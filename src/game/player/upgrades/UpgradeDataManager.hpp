@@ -15,6 +15,28 @@
 #include <variant>
 #include <string>
 
+struct PlayerCurrentAttributes {
+    float speed = 1200;
+    float damage_coefficient = 0.0f;
+    float max_health_shield = 100;
+    float current_health_shield = 100;
+    float damage_reduce_coefficient = 0.0f;
+    float score_coefficient = 0.0f;
+    float max_health = 100.0f;
+    float current_health = 100.0f;
+    float attack_interval = 1000.0f;
+
+    void set_to_base() {
+        speed = 1200.0f;
+        damage_coefficient = 0.0f;
+        max_health_shield = 100;
+        damage_reduce_coefficient = 0.0f;
+        score_coefficient = 0.0f;
+        max_health = 100.0f;
+        attack_interval = 1000.0f;
+    }
+};
+
 struct PlayerBonusAttributes {
     float speed_bonus = 0.0f;
     float damage_bonus = 0.0f;
@@ -158,7 +180,7 @@ private:
         create_upgrade(false, 17, 48,
     "../assets/player/Main Ship/upgrades/weapons/player rocket.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
-        create_upgrade(false, 14, 48,
+        create_upgrade(true, 14, 48,
     "../assets/player/Main Ship/upgrades/weapons/laser.png"));
 
         // Все двигатели
@@ -205,7 +227,7 @@ private:
                 0.0f, 0.0f, 0.25f, 0.0f,
                 0.08f, 0.0f, 0.10f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::God,
-        create_upgrade(false, 10, 64,
+        create_upgrade(true, 10, 64,
         "../assets/player/Main Ship/upgrades/shields/god.png",
                 -0.25f, -0.20f, 0.75f, -0.10f,
                 0.25f, 0.0f, 0.25f));

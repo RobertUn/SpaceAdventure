@@ -19,7 +19,6 @@ Game::Game(SDL_Renderer *renderer, int window_width, int window_height) : render
         background = std::make_unique<Background>(renderer);
         hotbar = std::make_unique<HotBar>(renderer, &game_event_queue, window_width, window_height);
         infobar = std::make_unique<InfoBar>(renderer, window_width, window_height);
-        inventory = std::make_unique<Inventory>(renderer, window_width, window_height);
 
         score_requirement_for_next_boss = GameAttributes::get_instance().get_next_boss_score_requirement();
 }
@@ -364,7 +363,6 @@ void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
         player->update(delta_time, game_event_queue);
         auto player_attributes = player->get_player_attributes();
         infobar->update(player_attributes.max_health, player_attributes.current_health, player_attributes.max_health_shield, player_attributes.current_health_shield);
-        inventory->update();
         background->update(camera_x, camera_y);
 
         for (auto& player_shot : player_shots) {
@@ -392,10 +390,11 @@ void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
 
         update_collisions(events);
         update_player_move(delta_time);
-        update_timers(delta_time);
+        //update_timers(delta_time);
         update_clen();
         update_score_textures();
     }
+    if (inventory) inventory->update(player->get_player_attributes(), player->get_current_weapon());
     if (total_bonus_menu) total_bonus_menu->update();
 
     process_game_events();
@@ -440,24 +439,27 @@ void Game::process_game_events() {
 }
 
 void Game::handle_event(SDL_Event *event) {
-    if (event->key.key == SDLK_ESCAPE) {
-        return;
+    if (!is_inventory_open && event->key.key == SDLK_E) {
+        is_inventory_open = true;
+        is_paused = true;
+        inventory = std::make_unique<Inventory>(renderer, window_width, window_height,
+            player->get_player_attributes(), player->get_current_weapon());
         // обработка паузы
+    }
+    else if (is_inventory_open && (event->key.key == SDLK_ESCAPE || event->key.key == SDLK_E)) {
+        is_inventory_open = false;
+        is_paused = false;
+        inventory = nullptr;
     }
     player->handle_event(event);
     hotbar->handle_event(event);
     if (inventory) inventory->handle_event(event, game_event_queue);
-
     if (total_bonus_menu) total_bonus_menu->handle_event(event, game_event_queue);
 }
 
 void Game::draw_game() {
     background->draw_background(camera_x, camera_y);
     player->draw_player(camera_x, camera_y);
-    hotbar->draw_hot_bar(player->get_current_weapon());
-    infobar->draw_info_bar(player->get_texture());
-    inventory->draw_inventory(player->get_texture(), player->get_current_weapon(),
-        player->get_current_engine_type(), player->get_current_shield());
 
     for (auto& player_shot : player_shots) {
         player_shot->draw_shot(camera_x, camera_y);
@@ -479,5 +481,11 @@ void Game::draw_game() {
     }
 
     draw_game_score();
+    hotbar->draw_hot_bar(player->get_current_weapon());
+    infobar->draw_info_bar(player->get_texture());
+    if (inventory) {
+        inventory->draw_inventory(player->get_texture(),
+            player->get_current_weapon(), player->get_current_engine_type(), player->get_current_shield());
+    }
     if (total_bonus_menu) total_bonus_menu->draw_bonus_menu();
 }

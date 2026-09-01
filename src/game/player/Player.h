@@ -20,28 +20,6 @@
 #include "upgrades/UpgradesManager.h"
 #include "Healer.h"
 
-struct PlayerCurrentAttributes {
-    float speed = 1200;
-    float damage_coefficient = 0.0f;
-    float max_health_shield = 100;
-    float current_health_shield = 100;
-    float damage_reduce_coefficient = 0.0f;
-    float score_coefficient = 0.0f;
-    float max_health = 100.0f;
-    float current_health = 100.0f;
-    float attack_interval = 1000.0f;
-
-    void set_to_base() {
-        speed = 1200.0f;
-        damage_coefficient = 0.0f;
-        max_health_shield = 100;
-        damage_reduce_coefficient = 0.0f;
-        score_coefficient = 0.0f;
-        max_health = 100.0f;
-        attack_interval = 1000.0f;
-    }
-};
-
 class Player {
 private:
     SDL_Renderer *renderer = nullptr;
@@ -76,6 +54,7 @@ public:
     double get_player_angle() const;
     float get_texture_radius() const;
     SDL_FPoint get_texture_center() const;
+
     WeaponType get_current_weapon() const;
     EngineType get_current_engine_type() const;
     ShieldType get_current_shield() const;

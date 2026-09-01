@@ -12,6 +12,7 @@ class Fonts {
 private:
     TTF_Font* title_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 150);
     TTF_Font* classic_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 100);
+    TTF_Font* little_font = TTF_OpenFont("../assets/fonts/main_font.ttf", 60);
 
     Fonts() = default;
 
@@ -23,6 +24,10 @@ private:
         if (classic_font) {
             TTF_CloseFont(classic_font);
             classic_font = nullptr;
+        }
+        if (little_font) {
+            TTF_CloseFont(little_font);
+            little_font = nullptr;
         }
     }
 
@@ -53,6 +58,14 @@ public:
             std::cout << "Error loading classic_font: " << SDL_GetError() << std::endl;
         }
         return inst.classic_font;
+    }
+
+    static TTF_Font* get_little() {
+        Fonts& inst = get_instance();
+        if (!inst.little_font) {
+            std::cout << "Error loading little_font: " << SDL_GetError() << std::endl;
+        }
+        return inst.little_font;
     }
 
     static void unload() {

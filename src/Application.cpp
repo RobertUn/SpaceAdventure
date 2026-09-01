@@ -93,8 +93,11 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
             return SDL_APP_SUCCESS;
         case SDL_EVENT_KEY_DOWN:
             if (game) {
-                if (event->key.key == SDLK_ESCAPE && !game->get_bonus_menu() && !game->get_inventory()) {
+                if (event->key.key == SDLK_ESCAPE && !game->get_pause() && !game->get_bonus_menu() && !game->get_inventory()) {
                     global_event_queue.push_back(GlobalEvent::PAUSE_MENU);
+                }
+                else if (event->key.key == SDLK_ESCAPE && game->get_pause() && !game->get_bonus_menu() && !game->get_inventory()) {
+                    global_event_queue.push_back(GlobalEvent::CONTINUE_THIS_GAME);
                 }
                 game->handle_event(event);
             }

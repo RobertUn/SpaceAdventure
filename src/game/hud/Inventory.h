@@ -10,6 +10,8 @@
 #include <array>
 #include <vector>
 #include "../GameEvent.h"
+#include "../../Fonts.hpp"
+#include <format>
 
 class Inventory {
 private:
@@ -19,6 +21,18 @@ private:
     SDL_Texture* current_shell_texture = nullptr;
     SDL_Texture* selected_shell_texture = nullptr;
     SDL_Texture* player_shell_texture = nullptr;
+
+    struct StatTexture {
+        SDL_Texture* texture = nullptr;
+        SDL_FRect position{};
+    };
+    std::array<StatTexture, 7> player_statistic{};
+    SDL_FRect source_stat_position{};
+    float stat_padding = 40.0f;
+    bool is_need_rescale = false;
+    //ВНИМАНИЕ!!! ЭТОТ МАССИВ СТРОГО ДЛЯ ОТОБРАЖЕНИЯ ИНФЫ,
+    //НИКАКОЙ ЛОГИКИ В ИГРЕ ОН НЕ ИМЕЕТ И БОЛЬШЕ НИГДЕ НЕ ИСПОЛЬЗУЕТСЯ
+    std::array<float, 4> shot_damage = {15.0f, 80.0f, 55.0f, 6.0f};
 
     template <typename T>
     struct IconTexture {
@@ -53,8 +67,6 @@ private:
     int window_height;
     SDL_FRect player_position{};
     float inv_radius = 300.f;
-    SDL_FRect engine_sprite_rect = {0, 0, 48, 48};
-    SDL_FRect shield_sprite_rect = {0, 0, 64, 64};
     float player_size = 192.0f;
     float slot_size = 112.0f;
     float padding = 8.0f;
@@ -92,6 +104,9 @@ private:
         }
     }
 
+    void set_stat_info(std::string text, StatTexture& stat, SDL_FRect pos);
+    void rescale_statistic(const PlayerCurrentAttributes& player_attributes, WeaponType current_weapon);
+
     template <typename T, size_t N>
     void update_slot_selection(std::array<IconTexture<T>, N>& icons, const SDL_FPoint& mouse_point) {
         for (auto& slot : icons) {
@@ -122,13 +137,14 @@ private:
     }
 
 public:
-    Inventory(SDL_Renderer *renderer, int window_width, int window_height);
+    Inventory(SDL_Renderer *renderer, int window_width, int window_height,
+        const PlayerCurrentAttributes& player_attributes, WeaponType current_weapon);
     ~Inventory();
 
-    void update();
+    void update(const PlayerCurrentAttributes& player_attributes, WeaponType current_weapon);
     void handle_event(SDL_Event *application_event, std::vector<GameEvent>& event_queue);
-    void draw_inventory(SDL_Texture* player_texture, WeaponType current_player_weapon,
-        EngineType current_player_engine, ShieldType current_player_shield);
+    void draw_inventory(SDL_Texture *player_texture,
+        WeaponType current_player_weapon, EngineType current_player_engine, ShieldType current_player_shield);
 };
 
 

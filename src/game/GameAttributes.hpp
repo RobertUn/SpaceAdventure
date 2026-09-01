@@ -30,7 +30,7 @@ public:
 
     //player
     float player_total_speed_bonus = 1.0f;
-    float player_total_damage_bonus = 10000.0f; //base: 1
+    float player_total_damage_bonus = 1.0f; //base: 1
     float player_total_shield_bonus = 1.0f;
     float player_total_attack_interval_bonus = 1.0f;
     float player_total_armor_bonus = 1.0f; //base: 1
@@ -67,7 +67,7 @@ public:
 
         //player
         player_total_speed_bonus = 1.0f;
-        player_total_damage_bonus = 10000.0f; //base: 1
+        player_total_damage_bonus = 1.0f; //base: 1
         player_total_shield_bonus = 1.0f;
         player_total_attack_interval_bonus = 1.0f;
         player_total_armor_bonus = 1.0f; //base: 1
