@@ -32,10 +32,4 @@ public:
     RecordMenu(SDL_Renderer* renderer, int window_width, int window_height);
 };
 
-class EndGame : public BaseMenu {
-public:
-    EndGame(SDL_Renderer* renderer, int window_width, int window_height);
-};
-
-
 #endif //SPACE_ADVENTURE_MENUS_H

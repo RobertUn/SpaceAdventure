@@ -31,7 +31,3 @@ SettingsMenu::SettingsMenu(SDL_Renderer* renderer, int window_width, int window_
 RecordMenu::RecordMenu(SDL_Renderer* renderer, int window_width, int window_height) :
     BaseMenu(renderer, ApplicationState::RECORD_MENU , std::vector{GlobalEvent::EXIT}, window_width, window_height) {
 }
-
-EndGame::EndGame(SDL_Renderer* renderer, int window_width, int window_height) :
-    BaseMenu(renderer, ApplicationState::END_GAME , std::vector{GlobalEvent::EXIT}, window_width, window_height) {
-}

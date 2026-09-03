@@ -17,12 +17,12 @@ enum class ApplicationState {
     GAME_OVER,
     SETTINGS,
     RECORD_MENU,
-    END_GAME
+    GAMEPLAY
 };
 
-inline const std::array<std::string, 6> TitleString = {
+inline const std::array<std::string, 5> TitleString = {
     "Main menu", "Pause menu", "Game over",
-    "Settings", "Record menu", "End game"
+    "Settings", "Record menu"
 };
 
 enum class GlobalEvent {
@@ -35,7 +35,7 @@ enum class GlobalEvent {
     LOAD_GAME,
     RECORD_MENU,
     PAUSE_MENU,
-    END_GAME
+    GAME_OVER
 };
 
 inline const std::array<std::string, 10> ButtonString = {

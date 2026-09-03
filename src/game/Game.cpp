@@ -197,7 +197,7 @@ void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
             enemy_shot->destroy();
             if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры
-                event_queue.push_back(GlobalEvent::END_GAME);
+                event_queue.push_back(GlobalEvent::GAME_OVER);
                 return;
             }
         }
@@ -390,7 +390,7 @@ void Game::update(float delta_time, std::vector<GlobalEvent>& events) {
 
         update_collisions(events);
         update_player_move(delta_time);
-        //update_timers(delta_time);
+        update_timers(delta_time);
         update_clen();
         update_score_textures();
     }

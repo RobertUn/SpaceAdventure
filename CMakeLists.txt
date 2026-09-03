@@ -56,6 +56,8 @@ add_executable(Space_Adventure
         "src/game/total bonus/TotalBonusSystem.hpp"
         src/game/hud/Inventory.cpp
         src/game/hud/Inventory.h
+        src/Sounds/MusicManager.cpp
+        src/Sounds/MusicManager.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

@@ -4,7 +4,7 @@
 
 #include <cmath>
 #include "Inventory.h"
-
+#include <algorithm>
 #include <format>
 #include <SDL3_ttf/SDL_ttf.h>
 
@@ -73,7 +73,7 @@ void Inventory::rescale_statistic(const PlayerCurrentAttributes& player_attribut
         player_statistic[1], {source_stat_position.x, source_stat_position.y + (stat_padding * 1), 0, 0});
     set_stat_info(std::format("Damage reduce: {}", (player_attributes.damage_reduce_coefficient)),
         player_statistic[2], {source_stat_position.x, source_stat_position.y + (stat_padding * 2), 0, 0});
-    set_stat_info(std::format("Damage: {}", (shot_damage[static_cast<size_t>(current_weapon) - 1] * player_attributes.damage_coefficient)),
+    set_stat_info(std::format("Damage: {}", (shot_damage[std::max((static_cast<int>(current_weapon) - 1), 0)] * player_attributes.damage_coefficient)),
         player_statistic[3], {source_stat_position.x, source_stat_position.y + (stat_padding * 3), 0, 0});
     set_stat_info(std::format("Attack interval: {}", player_attributes.attack_interval),
         player_statistic[4], {source_stat_position.x, source_stat_position.y + (stat_padding * 4), 0, 0});

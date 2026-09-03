@@ -13,7 +13,7 @@
 class MenusSystem {
 private:
     std::array<std::function<std::unique_ptr<BaseMenu>(SDL_Renderer *renderer,
-        int window_width, int window_height)>, 6> creators;
+        int window_width, int window_height)>, 5> creators;
 
     MenusSystem() {
         register_all_menus();
@@ -35,9 +35,6 @@ private:
             },
             [](SDL_Renderer *renderer, int window_width, int window_height) {
                 return std::make_unique<RecordMenu>(renderer, window_width, window_height);
-            },
-            [](SDL_Renderer *renderer, int window_width, int window_height) {
-                return std::make_unique<EndGame>(renderer, window_width, window_height);
             }
         };
     }

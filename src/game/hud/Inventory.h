@@ -32,7 +32,7 @@ private:
     bool is_need_rescale = false;
     //ВНИМАНИЕ!!! ЭТОТ МАССИВ СТРОГО ДЛЯ ОТОБРАЖЕНИЯ ИНФЫ,
     //НИКАКОЙ ЛОГИКИ В ИГРЕ ОН НЕ ИМЕЕТ И БОЛЬШЕ НИГДЕ НЕ ИСПОЛЬЗУЕТСЯ
-    std::array<float, 4> shot_damage = {15.0f, 80.0f, 55.0f, 6.0f};
+    std::array<float, 5> shot_damage = {15.0f, 15.0f, 80.0f, 55.0f, 6.0f};
 
     template <typename T>
     struct IconTexture {

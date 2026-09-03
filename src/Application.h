@@ -8,8 +8,10 @@
 
 #include <memory>
 #include <SDL3/SDL.h>
+#include <SDL3_mixer/SDL_mixer.h>
 #include "game/Game.h"
 #include "menu/BaseMenu.h"
+#include "sounds/MusicManager.h"
 #include "GlobalEvent.h"
 #include "menu/Menus.h"
 #include "menu/MenusSystem.hpp"
@@ -21,11 +23,13 @@ class Application {
 private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
+    MIX_Mixer *mixer = nullptr;
     float delta_time = 0.0f;
     Uint64 last_time = SDL_GetTicksNS();
 
     std::unique_ptr<Game> game;
     std::unique_ptr<BaseMenu> current_menu;
+    std::unique_ptr<MusicManager> music_manager;
     ApplicationState back_state = ApplicationState::MAIN_MENU;
 
     std::vector<GlobalEvent> global_event_queue;

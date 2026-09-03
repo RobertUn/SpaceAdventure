@@ -49,9 +49,9 @@ void Application::process_application_events() {
                 game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::PAUSE_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
-            case GlobalEvent::END_GAME:
+            case GlobalEvent::GAME_OVER:
                 game->set_pause(true);
-                current_menu = MenusSystem::get_instance().get_menu(ApplicationState::END_GAME, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
+                current_menu = MenusSystem::get_instance().get_menu(ApplicationState::GAME_OVER, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
             default:
                 break;
@@ -71,6 +71,11 @@ SDL_AppResult Application::SDL_AppInit() {
         return SDL_APP_FAILURE;
     }
 
+    if (!SDL_Init(SDL_INIT_AUDIO) || !MIX_Init()) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't initialize SDL audio!", SDL_GetError(), nullptr);
+        return SDL_APP_FAILURE;
+    }
+
     // if (SDL_CreateWindowAndRenderer("hello SDL3 with cmake", 1920, 1080, 0, &window, &renderer) == false || SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN) == false) {
     //     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Couldn't create window/renderer!", SDL_GetError(), nullptr);
     //     return SDL_APP_FAILURE;
@@ -81,8 +86,10 @@ SDL_AppResult Application::SDL_AppInit() {
     }
     SDL_SetRenderVSync(renderer, 1);
 
-    //game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+
     current_menu = MenusSystem::get_instance().get_menu(ApplicationState::MAIN_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    music_manager = std::make_unique<MusicManager>(mixer, false);
 
     return SDL_APP_CONTINUE;
 }
@@ -125,9 +132,10 @@ SDL_AppResult Application::SDL_AppIterate() {
     SDL_RenderClear(renderer);
 
     if (game) game->update(delta_time, global_event_queue);
-    if (current_menu) current_menu->update();
     if (game) game->draw_game();
+    if (current_menu) current_menu->update();
     if (current_menu) current_menu->draw_menu();
+    music_manager->update(delta_time, static_cast<bool>(game), 1.0f);
 
     SDL_RenderPresent(renderer);
 
@@ -148,6 +156,11 @@ void Application::SDL_AppQuit(SDL_AppResult result) {
         SDL_DestroyWindow(window);
         window = nullptr;
     }
+    if (mixer) {
+        MIX_DestroyMixer(mixer);
+        mixer = nullptr;
+    }
+    MIX_Quit();
 
     std::cout << "Game Quit cleanly" << std::endl;
 }
