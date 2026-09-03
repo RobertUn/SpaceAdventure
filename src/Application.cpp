@@ -110,6 +110,8 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
             }
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        case SDL_EVENT_MOUSE_BUTTON_UP:
+        case SDL_EVENT_MOUSE_MOTION:
             if (current_menu) current_menu->handle_event(event, global_event_queue);
             if (game) game->handle_event(event);
             break;
@@ -131,11 +133,15 @@ SDL_AppResult Application::SDL_AppIterate() {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
-    if (game) game->update(delta_time, global_event_queue);
-    if (game) game->draw_game();
-    if (current_menu) current_menu->update();
-    if (current_menu) current_menu->draw_menu();
-    music_manager->update(delta_time, static_cast<bool>(game), 1.0f);
+    if (game) {
+        game->update(delta_time, global_event_queue);
+        game->draw_game();
+    }
+    if (current_menu) {
+        current_menu->update();
+        current_menu->draw_menu();
+    }
+    music_manager->update(delta_time, static_cast<bool>(game), total_volume_coefficient);
 
     SDL_RenderPresent(renderer);
 
