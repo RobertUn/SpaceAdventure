@@ -35,7 +35,7 @@ public:
 
     ~Button();
 
-    void update();
+    void update(SDL_FPoint mouse_point);
     void handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& event_queue);
     void draw_button();
 };

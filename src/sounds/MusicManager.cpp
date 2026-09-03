@@ -5,6 +5,7 @@
 #include "MusicManager.h"
 
 #include <algorithm>
+#include <random>
 
 MusicManager::MusicManager(MIX_Mixer *application_mixer, bool is_game) : mixer(application_mixer) {
     game_audio[0] = MIX_LoadAudio(mixer, "../assets/sounds/music/game_1.mp3", false);
@@ -29,12 +30,19 @@ MusicManager::~MusicManager() {
     if (fading_track) MIX_DestroyTrack(fading_track);
 }
 
+int MusicManager::generate_random_index() {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(0, 2);
+    return distrib(gen);
+}
+
 void MusicManager::manage_track(bool is_game) {
     if (current_game_state == is_game) return;
 
     current_game_state = is_game;
     std::swap(fading_track, current_track);
-    MIX_SetTrackAudio(current_track, current_game_state ? game_audio[0] : menu_audio);
+    MIX_SetTrackAudio(current_track, current_game_state ? game_audio[generate_random_index()] : menu_audio);
 
     SDL_PropertiesID props = MIX_GetTrackProperties(current_track);
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, -1);

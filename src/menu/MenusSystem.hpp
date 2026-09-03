@@ -6,6 +6,7 @@
 #define SPACE_ADVENTURE_MENUSSYSTEM_H
 
 #include "Menus.h"
+#include "SettingsMenu.h"
 #include <array>
 #include <functional>
 #include <memory>

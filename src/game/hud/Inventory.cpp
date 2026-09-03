@@ -56,7 +56,6 @@ void Inventory::set_stat_info(std::string text, StatTexture& stat, SDL_FRect pos
     SDL_Surface *surface = TTF_RenderText_Solid(Fonts::get_little(), text.c_str(), 0, {255, 255, 255, 255});
     stat.texture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_DestroySurface(surface);
-    surface = nullptr;
     float text_w = 0, text_h = 0;
     SDL_GetTextureSize(stat.texture, &text_w, &text_h);
 

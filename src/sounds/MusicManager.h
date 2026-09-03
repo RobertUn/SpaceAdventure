@@ -27,6 +27,7 @@ private:
     bool is_fading = false;
     float max_volume = 1.0f;
 
+    int generate_random_index();
     void manage_track(bool is_game);
 
 public:
@@ -38,7 +39,6 @@ public:
     void pause() { if (current_track) MIX_PauseTrack(current_track); }
     void resume() { if (current_track) MIX_ResumeTrack(current_track); }
     void stop() { if (current_track) MIX_StopTrack(current_track, 0); }
-    void set_volume(float volume) { if (current_track) MIX_SetTrackGain(current_track, volume); }
     bool is_playing() const { return current_track ? MIX_TrackPlaying(current_track) : false; }
 };
 

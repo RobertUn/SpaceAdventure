@@ -26,6 +26,7 @@ private:
     MIX_Mixer *mixer = nullptr;
     float delta_time = 0.0f;
     Uint64 last_time = SDL_GetTicksNS();
+    float total_volume_coefficient = 1.0f;
 
     std::unique_ptr<Game> game;
     std::unique_ptr<BaseMenu> current_menu;

@@ -4,6 +4,8 @@
 
 #include "Menus.h"
 
+#include <bits/locale_facets_nonio.h>
+
 #include "../game/GameEvent.h"
 
 MainMenu::MainMenu(SDL_Renderer* renderer, int window_width, int window_height) :
@@ -22,10 +24,6 @@ GameOver::GameOver(SDL_Renderer* renderer, int window_width, int window_height) 
     BaseMenu(renderer, ApplicationState::GAME_OVER, std::vector{GlobalEvent::LOAD_GAME,
         GlobalEvent::EXIT, GlobalEvent::EXIT_APPLICATION},
         window_width, window_height) {
-}
-
-SettingsMenu::SettingsMenu(SDL_Renderer* renderer, int window_width, int window_height) :
-    BaseMenu(renderer, ApplicationState::SETTINGS , std::vector{GlobalEvent::EXIT}, window_width, window_height) {
 }
 
 RecordMenu::RecordMenu(SDL_Renderer* renderer, int window_width, int window_height) :

@@ -6,6 +6,7 @@
 #define SPACE_ADVENTURE_MENUS_H
 
 #include "BaseMenu.h"
+#include <format>
 
 class MainMenu : public BaseMenu {
 public:
@@ -20,11 +21,6 @@ public:
 class GameOver : public BaseMenu {
 public:
     GameOver(SDL_Renderer* renderer, int window_width, int window_height);
-};
-
-class SettingsMenu : public BaseMenu {
-public:
-    SettingsMenu(SDL_Renderer* renderer, int window_width, int window_height);
 };
 
 class RecordMenu : public BaseMenu {

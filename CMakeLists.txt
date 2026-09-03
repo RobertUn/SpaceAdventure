@@ -58,6 +58,8 @@ add_executable(Space_Adventure
         src/game/hud/Inventory.h
         src/Sounds/MusicManager.cpp
         src/Sounds/MusicManager.h
+        src/menu/SettingsMenu.cpp
+        src/menu/SettingsMenu.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

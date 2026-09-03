@@ -52,11 +52,7 @@ Button::~Button() {
     SDL_DestroyTexture(text_texture);
 }
 
-void Button::update() {
-    float mouse_x, mouse_y;
-    SDL_GetMouseState(&mouse_x, &mouse_y);
-    SDL_FPoint mouse_point = { mouse_x, mouse_y };
-
+void Button::update(SDL_FPoint mouse_point) {
     if (SDL_PointInRectFloat(&mouse_point, &button_position)) {
         selected = true;
     }

@@ -37,12 +37,15 @@ BaseMenu::BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<G
 }
 
 BaseMenu::~BaseMenu() {
-    SDL_DestroyTexture(title_texture);
+    if (title_texture) SDL_DestroyTexture(title_texture);
 }
 
 void BaseMenu::update() {
+    float mouse_x, mouse_y;
+    SDL_GetMouseState(&mouse_x, &mouse_y);
+    SDL_FPoint mouse_point = { mouse_x, mouse_y };
     for (auto& button : buttons_menu) {
-        button.update();
+        button.update(mouse_point);
     }
 }
 

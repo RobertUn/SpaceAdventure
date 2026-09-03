@@ -439,7 +439,7 @@ void Game::process_game_events() {
 }
 
 void Game::handle_event(SDL_Event *event) {
-    if (!is_inventory_open && event->key.key == SDLK_E) {
+    if (!is_paused && !is_bonus_menu_open && !is_inventory_open && event->key.key == SDLK_E) {
         is_inventory_open = true;
         is_paused = true;
         inventory = std::make_unique<Inventory>(renderer, window_width, window_height,
