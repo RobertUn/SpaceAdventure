@@ -27,7 +27,7 @@ protected:
     SDL_Color textColor = {255, 255, 255, 255};
 
 public:
-    BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEvent> buttons, int window_width, int window_height);
+    BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEventType> buttons, int window_width, int window_height);
     virtual ~BaseMenu();
 
     virtual void update();

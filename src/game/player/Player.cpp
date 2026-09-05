@@ -158,10 +158,12 @@ PlayerCurrentAttributes Player::get_player_attributes() const {
 
 void Player::take_damage(float damage) {
     if (player_current_attributes.current_health_shield > 0.0f) {
-        player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
+        player_current_attributes.current_health_shield = std::max(0.0f,
+            player_current_attributes.current_health_shield -= damage * (1 - player_current_attributes.damage_reduce_coefficient));
     }
     else {
-        player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce_coefficient);
+        player_current_attributes.current_health = std::max(0.0f,
+            player_current_attributes.current_health -= damage * (1 - player_current_attributes.damage_reduce_coefficient));
     }
 }
 

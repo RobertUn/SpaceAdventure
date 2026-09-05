@@ -25,7 +25,7 @@ inline const std::array<std::string, 5> TitleString = {
     "Settings", "Record menu"
 };
 
-enum class GlobalEvent {
+enum class GlobalEventType {
     START_NEW_GAME,
     SETTINGS,
     EXIT,
@@ -35,7 +35,13 @@ enum class GlobalEvent {
     LOAD_GAME,
     RECORD_MENU,
     PAUSE_MENU,
-    GAME_OVER
+    GAME_OVER,
+    CHANGE_VALUE_VOLUME
+};
+
+struct GlobalEvent {
+    GlobalEventType event_type;
+    float float_data{};
 };
 
 inline const std::array<std::string, 10> ButtonString = {

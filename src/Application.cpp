@@ -8,19 +8,19 @@
 
 void Application::process_application_events() {
     for (const auto& event : global_event_queue) {
-        switch (event) {
-            case GlobalEvent::START_NEW_GAME:
+        switch (event.event_type) {
+            case GlobalEventType::START_NEW_GAME:
                 back_state = ApplicationState::MAIN_MENU;
                 delta_time = 0.0f;
                 game = std::make_unique<Game>(renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 game->set_pause(false);
                 current_menu = nullptr;
                 break;
-            case GlobalEvent::SETTINGS:
+            case GlobalEventType::SETTINGS:
                 back_state = current_menu->get_state();
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::SETTINGS, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 break;
-            case GlobalEvent::EXIT:
+            case GlobalEventType::EXIT:
                 if (back_state == current_menu->get_state()) back_state = ApplicationState::MAIN_MENU;
                 current_menu = MenusSystem::get_instance().get_menu(back_state, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 if (current_menu->get_state() != ApplicationState::PAUSE_MENU) {
@@ -28,30 +28,34 @@ void Application::process_application_events() {
                     game = nullptr;
                 }
                 break;
-            case GlobalEvent::EXIT_APPLICATION:
+            case GlobalEventType::EXIT_APPLICATION:
                 exit_app = true;
                 break;
-            case GlobalEvent::CONTINUE_THIS_GAME:
+            case GlobalEventType::CONTINUE_THIS_GAME:
                 current_menu = nullptr;
                 game->set_pause(false);
                 break;
-            case GlobalEvent::SAVE_GAME:
+            case GlobalEventType::SAVE_GAME:
                 std::cout << "Save Game was called" << std::endl;
                 break;
-            case GlobalEvent::LOAD_GAME:
+            case GlobalEventType::LOAD_GAME:
                 std::cout << "Load Game was called" << std::endl;
                 break;
-            case GlobalEvent::RECORD_MENU:
+            case GlobalEventType::RECORD_MENU:
                 back_state = current_menu->get_state();
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::RECORD_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 break;
-            case GlobalEvent::PAUSE_MENU:
+            case GlobalEventType::PAUSE_MENU:
                 game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::PAUSE_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
-            case GlobalEvent::GAME_OVER:
+            case GlobalEventType::GAME_OVER:
                 game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::GAME_OVER, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
+                break;
+            case GlobalEventType::CHANGE_VALUE_VOLUME:
+                total_volume_coefficient = event.float_data;
+                std::cout << "Volume coefficient: " << total_volume_coefficient << std::endl;
                 break;
             default:
                 break;
@@ -101,10 +105,14 @@ SDL_AppResult Application::SDL_AppEvent(SDL_Event *event) {
         case SDL_EVENT_KEY_DOWN:
             if (game) {
                 if (event->key.key == SDLK_ESCAPE && !game->get_pause() && !game->get_bonus_menu() && !game->get_inventory()) {
-                    global_event_queue.push_back(GlobalEvent::PAUSE_MENU);
+                    GlobalEvent pause_event;
+                    pause_event.event_type = GlobalEventType::PAUSE_MENU;
+                    global_event_queue.push_back(pause_event);
                 }
                 else if (event->key.key == SDLK_ESCAPE && game->get_pause() && !game->get_bonus_menu() && !game->get_inventory()) {
-                    global_event_queue.push_back(GlobalEvent::CONTINUE_THIS_GAME);
+                    GlobalEvent pause_event;
+                    pause_event.event_type = GlobalEventType::CONTINUE_THIS_GAME;
+                    global_event_queue.push_back(pause_event);
                 }
                 game->handle_event(event);
             }

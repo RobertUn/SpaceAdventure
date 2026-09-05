@@ -197,7 +197,10 @@ void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
             enemy_shot->destroy();
             if (player->get_player_attributes().current_health <= 0.0f) {
                 //обработка конца игры
-                event_queue.push_back(GlobalEvent::GAME_OVER);
+                GlobalEvent end_game_event;
+                end_game_event.event_type = GlobalEventType::GAME_OVER;
+                // сюда же прокидываем текущие очки
+                event_queue.push_back(end_game_event);
                 return;
             }
         }

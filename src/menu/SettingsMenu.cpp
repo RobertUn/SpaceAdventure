@@ -10,7 +10,7 @@
 #include <format>
 
 SettingsMenu::SettingsMenu(SDL_Renderer* renderer, int window_width, int window_height) :
-        BaseMenu(renderer, ApplicationState::SETTINGS , std::vector{GlobalEvent::EXIT}, window_width, window_height) {
+        BaseMenu(renderer, ApplicationState::SETTINGS , std::vector{GlobalEventType::EXIT}, window_width, window_height) {
     float track_width = static_cast<float>(window_width) / 4;
     float track_height = static_cast<float>(window_height) / 120;
     track_position = {
@@ -60,6 +60,13 @@ void SettingsMenu::update_value_texture() {
     value_texture_position.h = text_h;
 }
 
+void SettingsMenu::update_value_volume(std::vector<GlobalEvent> &event_queue) {
+    GlobalEvent change_value_volume_event;
+    change_value_volume_event.event_type = GlobalEventType::CHANGE_VALUE_VOLUME;
+    change_value_volume_event.float_data = value_volume;
+    event_queue.push_back(change_value_volume_event);
+}
+
 void SettingsMenu::update_thumb_position(float mouse_x) {
     float min_x = track_position.x;
     float max_x = track_position.x + track_position.w - thumb_position.w;
@@ -83,13 +90,15 @@ void SettingsMenu::handle_event(SDL_Event *application_event, std::vector<Global
             thumb_hitbox.h += padding * 2.0f;
             if (SDL_PointInRectFloat(&click_pos, &thumb_hitbox)) {
                 is_dragging = true;
-                update_thumb_position(click_pos.x);
                 update_value_texture();
+                update_value_volume(event_queue);
+                update_thumb_position(click_pos.x);
             }
             else if (SDL_PointInRectFloat(&click_pos, &track_position)) {
                 is_dragging = true;
-                update_thumb_position(click_pos.x);
                 update_value_texture();
+                update_value_volume(event_queue);
+                update_thumb_position(click_pos.x);
             }
         }
     }
@@ -100,11 +109,11 @@ void SettingsMenu::handle_event(SDL_Event *application_event, std::vector<Global
     }
     else if (application_event->type == SDL_EVENT_MOUSE_MOTION) {
         if (is_dragging) {
-            update_thumb_position(application_event->motion.x);
             update_value_texture();
+            update_value_volume(event_queue);
+            update_thumb_position(application_event->motion.x);
         }
     }
-    std::cout << value_volume << std::endl;
 }
 
 void SettingsMenu::draw_menu() {

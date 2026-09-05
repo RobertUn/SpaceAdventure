@@ -4,7 +4,7 @@
 
 #include "Button.h"
 
-Button::Button(SDL_Renderer* renderer, SDL_FRect position, GlobalEvent type) :
+Button::Button(SDL_Renderer* renderer, SDL_FRect position, GlobalEventType type) :
             renderer(renderer), button_position(position), button_type(type) {
     SDL_Surface* text_surface = TTF_RenderText_Blended(Fonts::get_classic(), ButtonString[static_cast<size_t>(button_type)].c_str(), 0, base_color);
     if (!text_surface) {
@@ -64,7 +64,9 @@ void Button::update(SDL_FPoint mouse_point) {
 void Button::handle_event(SDL_Event *application_event, std::vector<GlobalEvent>& event_queue) {
     if (application_event->type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
         if (application_event->button.button == SDL_BUTTON_LEFT && selected) {
-            event_queue.push_back(button_type);
+            GlobalEvent button_event;
+            button_event.event_type = button_type;
+            event_queue.push_back(button_event);
         }
     }
 }

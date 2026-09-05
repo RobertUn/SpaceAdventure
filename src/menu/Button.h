@@ -17,7 +17,7 @@ class Button {
 private:
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *text_texture = nullptr;
-    GlobalEvent button_type;
+    GlobalEventType button_type;
     SDL_FRect button_position{};
     SDL_Color base_color = {255, 255, 255, 255};
     SDL_Color selected_color = {97, 97, 97, 255};
@@ -25,7 +25,7 @@ private:
     bool selected = false;
 
 public:
-    Button(SDL_Renderer *renderer, SDL_FRect position, GlobalEvent type);
+    Button(SDL_Renderer *renderer, SDL_FRect position, GlobalEventType type);
 
     Button(const Button&) = delete;
     Button& operator=(const Button&) = delete;

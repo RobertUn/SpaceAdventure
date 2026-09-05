@@ -19,7 +19,9 @@ private:
     bool is_dragging = false;
 
     void update_value_texture();
+    void update_value_volume(std::vector<GlobalEvent> &event_queue);
     void update_thumb_position(float mouse_x);
+
 public:
     SettingsMenu(SDL_Renderer* renderer, int window_width, int window_height);
     ~SettingsMenu() override;

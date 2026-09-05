@@ -49,12 +49,20 @@ void MusicManager::manage_track(bool is_game) {
     MIX_SetTrackGain(current_track, 0.0f);
     MIX_PlayTrack(current_track, 0);
     is_fading = true;
+    fade_timer = 0.0f;
 }
 
 void MusicManager::update(float delta_time, bool is_game, float total_volume_coefficient) {
     manage_track(is_game);
 
-    if (!is_fading) return;
+    if (!is_fading) {
+        float volume_in = max_volume * total_volume_coefficient;
+        if (current_track) {
+            MIX_SetTrackGain(current_track, volume_in);
+        }
+        return;
+    }
+
     fade_timer += delta_time;
     float progress = fade_timer / crossfade_duration;
     if (progress > 1.0f) progress = 1.0f;

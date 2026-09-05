@@ -5,7 +5,7 @@
 #include "BaseMenu.h"
 #include <string>
 
-BaseMenu::BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEvent> buttons, int window_width, int window_height) :
+BaseMenu::BaseMenu(SDL_Renderer *renderer, ApplicationState state, std::vector<GlobalEventType> buttons, int window_width, int window_height) :
         renderer(renderer), state(state), window_width(window_width), window_height(window_height) {
 
     SDL_Surface* text_surface;
