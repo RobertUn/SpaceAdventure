@@ -25,6 +25,7 @@ void Application::process_application_events() {
                 current_menu = MenusSystem::get_instance().get_menu(back_state, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
                 if (current_menu->get_state() != ApplicationState::PAUSE_MENU) {
                     //auto save game
+                    RecordInterface::get_instance().update_records(GameAttributes::get_instance().total_score);
                     game = nullptr;
                 }
                 break;
@@ -50,6 +51,7 @@ void Application::process_application_events() {
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::PAUSE_MENU, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;
             case GlobalEventType::GAME_OVER:
+                RecordInterface::get_instance().update_records(GameAttributes::get_instance().total_score);
                 game->set_pause(true);
                 current_menu = MenusSystem::get_instance().get_menu(ApplicationState::GAME_OVER, renderer, WINDOW_WIDTH, WINDOW_HEIGHT);;
                 break;

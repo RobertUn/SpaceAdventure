@@ -60,6 +60,9 @@ add_executable(Space_Adventure
         src/Sounds/MusicManager.h
         src/menu/SettingsMenu.cpp
         src/menu/SettingsMenu.h
+        src/interfaces/RecordInterface.hpp
+        src/menu/RecordMenu.cpp
+        src/menu/RecordMenu.h
 )
 
 target_link_libraries(Space_Adventure PRIVATE

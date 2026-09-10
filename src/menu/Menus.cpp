@@ -25,7 +25,3 @@ GameOver::GameOver(SDL_Renderer* renderer, int window_width, int window_height) 
         GlobalEventType::EXIT, GlobalEventType::EXIT_APPLICATION},
         window_width, window_height) {
 }
-
-RecordMenu::RecordMenu(SDL_Renderer* renderer, int window_width, int window_height) :
-    BaseMenu(renderer, ApplicationState::RECORD_MENU , std::vector{GlobalEventType::EXIT}, window_width, window_height) {
-}

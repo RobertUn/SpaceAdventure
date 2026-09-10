@@ -13,6 +13,7 @@
 #include "menu/BaseMenu.h"
 #include "sounds/MusicManager.h"
 #include "GlobalEvent.h"
+#include "interfaces/RecordInterface.hpp"
 #include "menu/Menus.h"
 #include "menu/MenusSystem.hpp"
 

@@ -42,6 +42,7 @@ enum class GlobalEventType {
 struct GlobalEvent {
     GlobalEventType event_type;
     float float_data{};
+    double double_data{};
 };
 
 inline const std::array<std::string, 10> ButtonString = {

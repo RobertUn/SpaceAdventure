@@ -146,7 +146,6 @@ void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
                 player_shot->destroy();
                 if (enemy->get_health() <= 0.0f) {
                     GameAttributes::get_instance().total_score += (enemy->get_score() * player->get_player_attributes().score_coefficient);
-                    //std::cout << GameAttributes::get_instance().total_score << std::endl;
                     enemy->destroy();
                 }
                 break;
@@ -199,7 +198,7 @@ void Game::update_collisions(std::vector<GlobalEvent>& event_queue) {
                 //обработка конца игры
                 GlobalEvent end_game_event;
                 end_game_event.event_type = GlobalEventType::GAME_OVER;
-                // сюда же прокидываем текущие очки
+                end_game_event.double_data = GameAttributes::get_instance().total_score;
                 event_queue.push_back(end_game_event);
                 return;
             }

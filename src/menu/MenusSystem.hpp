@@ -7,6 +7,7 @@
 
 #include "Menus.h"
 #include "SettingsMenu.h"
+#include "RecordMenu.h"
 #include <array>
 #include <functional>
 #include <memory>
