@@ -42,17 +42,17 @@ private:
     float camera_smooth_speed = 5.0f;
 
     float upgrade_spawn_timer = 0.0f;
-    float upgrade_spawn_cooldown = 1.0f;
+    float upgrade_spawn_cooldown = 60.0f;
     std::vector<Upgrade> upgrades_in_game;
 
     float healer_spawn_timer = 0.0f;
-    float healer_spawn_cooldown = 1.0f;
+    float healer_spawn_cooldown = 60.0f;
     std::vector<Healer> healers_in_game;
 
     float score_requirement_for_next_boss = 0.0f;
     std::unique_ptr<Enemy> boss;
     float enemy_spawn_timer = 0.0f;
-    float enemy_spawn_cooldown = 1.0f;
+    float enemy_spawn_cooldown = 2.0f;
     int enemy_limit = 100;
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<std::unique_ptr<Shot>> enemies_shots;

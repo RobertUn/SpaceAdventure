@@ -17,7 +17,7 @@ class Enemy {
 private:
     SDL_Renderer* renderer = nullptr;
     SDL_Texture* enemy_texture = nullptr;
-    const float spawn_dist = 150.0f;
+    const float spawn_dist = 1500.0f;
 
     SDL_FRect enemy_position;
     double enemy_angle = 0.0;

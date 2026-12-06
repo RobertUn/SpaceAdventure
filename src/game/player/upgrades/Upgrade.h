@@ -30,7 +30,7 @@ private:
 
     UpgradeType upgrade_type;
     SubtypeVariant upgrade_subtype;
-    const float spawn_dist = 150.0f;
+    const float spawn_dist = 1500.0f;
     float life_time = 120.0f;
     bool is_upgrade_dead = false;
 

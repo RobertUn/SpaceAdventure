@@ -180,7 +180,7 @@ private:
         create_upgrade(false, 17, 48,
     "../assets/player/Main Ship/upgrades/weapons/player rocket.png"));
         set_upgrade_info(UpgradeType::Weapon, WeaponType::Laser,
-        create_upgrade(true, 14, 48,
+        create_upgrade(false, 14, 48,
     "../assets/player/Main Ship/upgrades/weapons/laser.png"));
 
         // Все двигатели
@@ -227,7 +227,7 @@ private:
                 0.0f, 0.0f, 0.25f, 0.0f,
                 0.08f, 0.0f, 0.10f));
         set_upgrade_info(UpgradeType::Shield, ShieldType::God,
-        create_upgrade(true, 10, 64,
+        create_upgrade(false, 10, 64,
         "../assets/player/Main Ship/upgrades/shields/god.png",
                 -0.25f, -0.20f, 0.75f, -0.10f,
                 0.25f, 0.0f, 0.25f));
